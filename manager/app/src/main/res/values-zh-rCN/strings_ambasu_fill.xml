@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="soft_reboot_after_module_flash">刷入模块后软重启</string>
+    <string name="soft_reboot_after_module_flash_summary">刷入模块后使用模拟软重启，而不是完整设备重启。</string>
+    <string name="mount_mode_title">模块挂载模式</string>
+    <string name="mount_mode_summary">用于挂载模块的内置引擎。需要重启才能应用。</string>
+    <string name="mount_mode_overlayfs">OverlayFS（内置）</string>
+    <string name="mount_mode_magic">Magic Mount（内置）</string>
+    <string name="mount_mode_metamodule">元模块（外部）</string>
+    <string name="mount_mode_overlay_size">OverlayFS 镜像大小</string>
+    <string name="mount_mode_overlay_size_summary">保存 overlay upper/work 数据的稀疏 ext4 镜像。</string>
+    <string name="mount_mode_reboot_notice">挂载模式已更改。重启以应用。</string>
+    <string name="mount_mode_failed">更改挂载模式失败</string>
+    <string name="settings_startup_animation">启动动画</string>
+    <string name="settings_startup_animation_summary">打开应用时显示动画启动画面。</string>
+    <string name="app_label_kernelsu">KernelSU</string>
+    <string name="app_label_niggasu">NiggaSU</string>
+    <string name="app_label_amba">Amba</string>
+    <string name="app_label_kingsu">KingSU</string>
+    <string name="app_label_rootsu">RootSU</string>
+    <string name="app_label_mysu">MySU</string>
+    <string name="app_label_rootmanager">Root Manager</string>
+</resources>

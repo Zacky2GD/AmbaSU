@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- AmbaSU neutral tile: layered glass squares (public-source icon). -->
+    <path
+        android:fillColor="#60A5FA"
+        android:fillAlpha="0.55"
+        android:pathData="M38,26h32a8,8 0,0 1,8 8v32a8,8 0,0 1,-8 8H38a8,8 0,0 1,-8 -8V34a8,8 0,0 1,8 -8z"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.20"
+        android:pathData="M30,38h32a8,8 0,0 1,8 8v32a8,8 0,0 1,-8 8H30a8,8 0,0 1,-8 -8V46a8,8 0,0 1,8 -8z"
+        android:strokeWidth="4"
+        android:strokeColor="#FFFFFF"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M51,55a5,5 0,1 1,10 0a5,5 0,1 1,-10 0z"/>
+</vector>

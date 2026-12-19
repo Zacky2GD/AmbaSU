@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_preinit_no_space">preinit übersprungen: nicht genug Platz auf /metadata</string>
+    <string name="module_preinit_error">preinit übersprungen: ungültiges preinit-Verzeichnis</string>
+    <string name="module_preinit_bootloop">preinit nach wiederholten Bootfehlern deaktiviert</string>
+    <string name="module_preinit_unsupported">preinit übersprungen: vom aktuellen Kernel nicht unterstützt</string>
+    <string name="soft_reboot_after_module_flash">Soft-Neustart nach Modul-Flash</string>
+    <string name="soft_reboot_after_module_flash_summary">Nach dem Flashen von Modulen einen emulierten Soft-Neustart statt eines vollständigen Geräteneustarts verwenden.</string>
+    <string name="mount_mode_title">Modul-Mount-Modus</string>
+    <string name="mount_mode_summary">Integrierte Engine zum Mounten von Modulen. Neustart zum Anwenden erforderlich.</string>
+    <string name="mount_mode_overlayfs">OverlayFS (integriert)</string>
+    <string name="mount_mode_magic">Magic Mount (integriert)</string>
+    <string name="mount_mode_metamodule">Metamodul (extern)</string>
+    <string name="mount_mode_overlay_size">OverlayFS-Imagegröße</string>
+    <string name="mount_mode_overlay_size_summary">Sparse ext4-Image mit Overlay-Upper/Work-Daten.</string>
+    <string name="mount_mode_reboot_notice">Mount-Modus geändert. Zum Anwenden neu starten.</string>
+    <string name="mount_mode_failed">Mount-Modus konnte nicht geändert werden</string>
+    <string name="settings_startup_animation">Startanimation</string>
+    <string name="settings_startup_animation_summary">Den animierten Startbildschirm beim Öffnen der App zeigen.</string>
+    <string name="app_label_kernelsu">KernelSU</string>
+    <string name="app_label_niggasu">NiggaSU</string>
+    <string name="app_label_amba">Amba</string>
+    <string name="app_label_kingsu">KingSU</string>
+    <string name="app_label_rootsu">RootSU</string>
+    <string name="app_label_mysu">MySU</string>
+    <string name="app_label_rootmanager">Root Manager</string>
+</resources>

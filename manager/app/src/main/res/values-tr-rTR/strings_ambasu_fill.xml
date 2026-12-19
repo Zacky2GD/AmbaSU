@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_preinit_no_space">preinit atlandı: /metadata\'da yeterli alan yok</string>
+    <string name="module_preinit_error">preinit atlandı: geçersiz preinit dizini</string>
+    <string name="module_preinit_bootloop">preinit, yinelenen önyükleme hatalarından sonra devre dışı</string>
+    <string name="module_preinit_unsupported">preinit atlandı: geçerli çekirdek desteklemiyor</string>
+    <string name="soft_reboot_after_module_flash">Modül flashından sonra yumuşak yeniden başlatma</string>
+    <string name="soft_reboot_after_module_flash_summary">Modül flashından sonra tam cihaz yeniden başlatması yerine öykünülmüş yumuşak yeniden başlatma kullanın.</string>
+    <string name="mount_mode_title">Modül bağlama modu</string>
+    <string name="mount_mode_summary">Modülleri bağlamak için yerleşik motor. Uygulamak için yeniden başlatma gerekir.</string>
+    <string name="mount_mode_overlayfs">OverlayFS (yerleşik)</string>
+    <string name="mount_mode_magic">Magic Mount (yerleşik)</string>
+    <string name="mount_mode_metamodule">Metamodül (harici)</string>
+    <string name="mount_mode_overlay_size">OverlayFS görüntü boyutu</string>
+    <string name="mount_mode_overlay_size_summary">Overlay upper/work verisini tutan seyrek ext4 görüntüsü.</string>
+    <string name="mount_mode_reboot_notice">Bağlama modu değişti. Uygulamak için yeniden başlatın.</string>
+    <string name="mount_mode_failed">Bağlama modu değiştirilemedi</string>
+    <string name="settings_startup_animation">Başlangıç animasyonu</string>
+    <string name="settings_startup_animation_summary">Uygulama açılırken animasyonlu açılış ekranını göster.</string>
+    <string name="app_label_kernelsu">KernelSU</string>
+    <string name="app_label_niggasu">NiggaSU</string>
+    <string name="app_label_amba">Amba</string>
+    <string name="app_label_kingsu">KingSU</string>
+    <string name="app_label_rootsu">RootSU</string>
+    <string name="app_label_mysu">MySU</string>
+    <string name="app_label_rootmanager">Root Manager</string>
+</resources>

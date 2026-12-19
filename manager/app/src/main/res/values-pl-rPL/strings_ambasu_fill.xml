@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_preinit_no_space">preinit pominięto: za mało miejsca w /metadata</string>
+    <string name="module_preinit_error">preinit pominięto: nieprawidłowy katalog preinit</string>
+    <string name="module_preinit_bootloop">preinit wyłączono po powtarzających się błędach startu</string>
+    <string name="module_preinit_unsupported">preinit pominięto: nieobsługiwane przez bieżące jądro</string>
+    <string name="soft_reboot_after_module_flash">Miękki restart po wgraniu modułu</string>
+    <string name="soft_reboot_after_module_flash_summary">Używaj emulowanego miękkiego restartu zamiast pełnego restartu urządzenia po wgraniu modułów.</string>
+    <string name="mount_mode_title">Tryb montowania modułów</string>
+    <string name="mount_mode_summary">Wbudowany silnik montowania modułów. Wymagany restart, aby zastosować.</string>
+    <string name="mount_mode_overlayfs">OverlayFS (wbudowany)</string>
+    <string name="mount_mode_magic">Magic Mount (wbudowany)</string>
+    <string name="mount_mode_metamodule">Metamoduł (zewnętrzny)</string>
+    <string name="mount_mode_overlay_size">Rozmiar obrazu OverlayFS</string>
+    <string name="mount_mode_overlay_size_summary">Rzadki obraz ext4 z danymi upper/work nakładki.</string>
+    <string name="mount_mode_reboot_notice">Tryb montowania zmieniony. Uruchom ponownie, aby zastosować.</string>
+    <string name="mount_mode_failed">Nie udało się zmienić trybu montowania</string>
+    <string name="settings_startup_animation">Animacja startowa</string>
+    <string name="settings_startup_animation_summary">Pokazuj animowany ekran startowy przy otwieraniu aplikacji.</string>
+    <string name="app_label_kernelsu">KernelSU</string>
+    <string name="app_label_niggasu">NiggaSU</string>
+    <string name="app_label_amba">Amba</string>
+    <string name="app_label_kingsu">KingSU</string>
+    <string name="app_label_rootsu">RootSU</string>
+    <string name="app_label_mysu">MySU</string>
+    <string name="app_label_rootmanager">Root Manager</string>
+</resources>

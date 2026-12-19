@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_preinit_no_space">preinit 건너뜀: /metadata 공간 부족</string>
+    <string name="module_preinit_error">preinit 건너뜀: 잘못된 preinit 디렉터리</string>
+    <string name="module_preinit_bootloop">반복된 부팅 실패 후 preinit 비활성화됨</string>
+    <string name="module_preinit_unsupported">preinit 건너뜀: 현재 커널에서 지원되지 않음</string>
+    <string name="soft_reboot_after_module_flash">모듈 플래시 후 소프트 재부팅</string>
+    <string name="soft_reboot_after_module_flash_summary">모듈 플래시 후 전체 기기 재부팅 대신 에뮬레이션된 소프트 재부팅을 사용합니다.</string>
+    <string name="mount_mode_title">모듈 마운트 모드</string>
+    <string name="mount_mode_summary">모듈을 마운트하는 내장 엔진입니다. 적용하려면 재부팅이 필요합니다.</string>
+    <string name="mount_mode_overlayfs">OverlayFS(내장)</string>
+    <string name="mount_mode_magic">Magic Mount(내장)</string>
+    <string name="mount_mode_metamodule">메타모듈(외부)</string>
+    <string name="mount_mode_overlay_size">OverlayFS 이미지 크기</string>
+    <string name="mount_mode_overlay_size_summary">오버레이 upper/work 데이터를 담는 스파스 ext4 이미지입니다.</string>
+    <string name="mount_mode_reboot_notice">마운트 모드가 변경되었습니다. 적용하려면 재부팅하세요.</string>
+    <string name="mount_mode_failed">마운트 모드를 변경하지 못했습니다</string>
+    <string name="settings_startup_animation">시작 애니메이션</string>
+    <string name="settings_startup_animation_summary">앱을 열 때 애니메이션 스플래시 화면을 표시합니다.</string>
+    <string name="app_label_kernelsu">KernelSU</string>
+    <string name="app_label_niggasu">NiggaSU</string>
+    <string name="app_label_amba">Amba</string>
+    <string name="app_label_kingsu">KingSU</string>
+    <string name="app_label_rootsu">RootSU</string>
+    <string name="app_label_mysu">MySU</string>
+    <string name="app_label_rootmanager">Root Manager</string>
+</resources>

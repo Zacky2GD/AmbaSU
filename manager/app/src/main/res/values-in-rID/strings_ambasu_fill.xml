@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_preinit_no_space">preinit dilewati: ruang di /metadata tidak cukup</string>
+    <string name="module_preinit_error">preinit dilewati: direktori preinit tidak valid</string>
+    <string name="module_preinit_bootloop">preinit dinonaktifkan setelah kegagalan boot berulang</string>
+    <string name="module_preinit_unsupported">preinit dilewati: tidak didukung kernel saat ini</string>
+    <string name="soft_reboot_after_module_flash">Reboot lunak setelah flash modul</string>
+    <string name="soft_reboot_after_module_flash_summary">Pakai reboot lunak emulasi, bukan reboot perangkat penuh, setelah flash modul.</string>
+</resources>

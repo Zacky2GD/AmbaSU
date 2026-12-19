@@ -1,0 +1,32 @@
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+*.apk
+*.aab
+
+# Signing
+*.keystore
+*.jks
+keystore.properties
+
+# Rust
+userspace/ksud/target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and local scratch
+*.log
+
+# Fetched upstream kernel assets (scripts/fetch-upstream-assets.sh)
+userspace/ksud/bin/**
+!userspace/ksud/bin/**/.gitkeep
+manager/app/src/main/jniLibs/**/*.so
+manager/gradle/wrapper/gradle-wrapper.jar

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_preinit_no_space">preinit 已略過：/metadata 空間不足</string>
+    <string name="module_preinit_error">preinit 已略過：preinit 目錄無效</string>
+    <string name="module_preinit_bootloop">多次開機失敗後 preinit 已停用</string>
+    <string name="module_preinit_unsupported">preinit 已略過：目前核心不支援</string>
+    <string name="soft_reboot_after_module_flash">刷入模組後軟重新啟動</string>
+    <string name="soft_reboot_after_module_flash_summary">刷入模組後使用模擬軟重新啟動，而不是完整裝置重新啟動。</string>
+    <string name="mount_mode_title">模組掛載模式</string>
+    <string name="mount_mode_summary">用於掛載模組的內建引擎。需要重新啟動才能套用。</string>
+    <string name="mount_mode_overlayfs">OverlayFS（內建）</string>
+    <string name="mount_mode_magic">Magic Mount（內建）</string>
+    <string name="mount_mode_metamodule">元模組（外部）</string>
+    <string name="mount_mode_overlay_size">OverlayFS 映像大小</string>
+    <string name="mount_mode_overlay_size_summary">保存 overlay upper/work 資料的稀疏 ext4 映像。</string>
+    <string name="mount_mode_reboot_notice">掛載模式已更改。重新啟動以套用。</string>
+    <string name="mount_mode_failed">更改掛載模式失敗</string>
+    <string name="settings_startup_animation">啟動動畫</string>
+    <string name="settings_startup_animation_summary">開啟應用程式時顯示動畫啟動畫面。</string>
+    <string name="app_label_kernelsu">KernelSU</string>
+    <string name="app_label_niggasu">NiggaSU</string>
+    <string name="app_label_amba">Amba</string>
+    <string name="app_label_kingsu">KingSU</string>
+    <string name="app_label_rootsu">RootSU</string>
+    <string name="app_label_mysu">MySU</string>
+    <string name="app_label_rootmanager">Root Manager</string>
+</resources>

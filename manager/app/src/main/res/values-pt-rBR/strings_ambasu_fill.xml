@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_preinit_no_space">preinit ignorado: espaço insuficiente em /metadata</string>
+    <string name="module_preinit_error">preinit ignorado: diretório preinit inválido</string>
+    <string name="module_preinit_bootloop">preinit desativado após falhas repetidas de inicialização</string>
+    <string name="module_preinit_unsupported">preinit ignorado: não suportado pelo kernel atual</string>
+    <string name="soft_reboot_after_module_flash">Reinicialização suave após flash de módulo</string>
+    <string name="soft_reboot_after_module_flash_summary">Usar uma reinicialização suave emulada em vez de reiniciar o aparelho após flashear módulos.</string>
+    <string name="mount_mode_title">Modo de montagem de módulos</string>
+    <string name="mount_mode_summary">Motor integrado para montar módulos. Reinicialização necessária para aplicar.</string>
+    <string name="mount_mode_overlayfs">OverlayFS (integrado)</string>
+    <string name="mount_mode_magic">Magic Mount (integrado)</string>
+    <string name="mount_mode_metamodule">Metamódulo (externo)</string>
+    <string name="mount_mode_overlay_size">Tamanho da imagem OverlayFS</string>
+    <string name="mount_mode_overlay_size_summary">Imagem ext4 esparsa com dados upper/work do overlay.</string>
+    <string name="mount_mode_reboot_notice">Modo de montagem alterado. Reinicie para aplicar.</string>
+    <string name="mount_mode_failed">Falha ao mudar o modo de montagem</string>
+    <string name="settings_startup_animation">Animação de inicialização</string>
+    <string name="settings_startup_animation_summary">Mostrar a tela inicial animada ao abrir o app.</string>
+    <string name="app_label_kernelsu">KernelSU</string>
+    <string name="app_label_niggasu">NiggaSU</string>
+    <string name="app_label_amba">Amba</string>
+    <string name="app_label_kingsu">KingSU</string>
+    <string name="app_label_rootsu">RootSU</string>
+    <string name="app_label_mysu">MySU</string>
+    <string name="app_label_rootmanager">Root Manager</string>
+</resources>

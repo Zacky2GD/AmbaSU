@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_preinit_no_space">preinit bị bỏ qua: không đủ dung lượng trên /metadata</string>
+    <string name="module_preinit_error">preinit bị bỏ qua: thư mục preinit không hợp lệ</string>
+    <string name="module_preinit_bootloop">preinit bị vô hiệu hóa sau các lần khởi động thất bại lặp lại</string>
+    <string name="module_preinit_unsupported">preinit bị bỏ qua: nhân hiện tại không hỗ trợ</string>
+    <string name="soft_reboot_after_module_flash">Khởi động lại mềm sau khi nạp mô-đun</string>
+    <string name="soft_reboot_after_module_flash_summary">Sử dụng khởi động lại mềm mô phỏng thay vì khởi động lại thiết bị hoàn toàn sau khi nạp mô-đun.</string>
+    <string name="mount_mode_title">Chế độ gắn mô-đun</string>
+    <string name="mount_mode_summary">Công cụ tích hợp dùng để gắn mô-đun. Cần khởi động lại để áp dụng.</string>
+    <string name="mount_mode_overlayfs">OverlayFS (tích hợp)</string>
+    <string name="mount_mode_magic">Magic Mount (tích hợp)</string>
+    <string name="mount_mode_metamodule">Siêu mô-đun (bên ngoài)</string>
+    <string name="mount_mode_overlay_size">Kích thước hình ảnh OverlayFS</string>
+    <string name="mount_mode_overlay_size_summary">Hình ảnh ext4 thưa chứa dữ liệu upper/work của lớp phủ.</string>
+    <string name="mount_mode_reboot_notice">Đã thay đổi chế độ gắn. Khởi động lại để áp dụng.</string>
+    <string name="mount_mode_failed">Không thể thay đổi chế độ gắn</string>
+    <string name="settings_startup_animation">Hoạt ảnh khởi động</string>
+    <string name="settings_startup_animation_summary">Hiển thị màn hình chào động khi mở ứng dụng.</string>
+    <string name="app_label_kernelsu">KernelSU</string>
+    <string name="app_label_niggasu">NiggaSU</string>
+    <string name="app_label_amba">Amba</string>
+    <string name="app_label_kingsu">KingSU</string>
+    <string name="app_label_rootsu">RootSU</string>
+    <string name="app_label_mysu">MySU</string>
+    <string name="app_label_rootmanager">Root Manager</string>
+</resources>

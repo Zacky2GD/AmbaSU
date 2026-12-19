@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_preinit_no_space">preinit বাদ দেওয়া হয়েছে: /metadata-তে যথেষ্ট জায়গা নেই</string>
+    <string name="module_preinit_error">preinit বাদ দেওয়া হয়েছে: অবৈধ preinit ডিরেক্টরি</string>
+    <string name="module_preinit_bootloop">বারবার বুট ব্যর্থতার পর preinit নিষ্ক্রিয়</string>
+    <string name="module_preinit_unsupported">preinit বাদ দেওয়া হয়েছে: বর্তমান কার্নেল সমর্থন করে না</string>
+    <string name="soft_reboot_after_module_flash">মডিউল ফ্ল্যাশের পর সফট রিবুট</string>
+    <string name="soft_reboot_after_module_flash_summary">মডিউল ফ্ল্যাশ করার পর সম্পূর্ণ ডিভাইস রিবুটের বদলে অনুকরণ করা সফট রিবুট ব্যবহার করুন।</string>
+    <string name="mount_mode_title">মডিউল মাউন্ট মোড</string>
+    <string name="mount_mode_summary">মডিউল মাউন্ট করার অন্তর্নির্মিত ইঞ্জিন। প্রয়োগ করতে রিবুট লাগবে।</string>
+    <string name="mount_mode_overlayfs">OverlayFS (অন্তর্নির্মিত)</string>
+    <string name="mount_mode_magic">Magic Mount (অন্তর্নির্মিত)</string>
+    <string name="mount_mode_metamodule">মেটামডিউল (বাহ্যিক)</string>
+    <string name="mount_mode_overlay_size">OverlayFS ইমেজের আকার</string>
+    <string name="mount_mode_overlay_size_summary">ওভারলে upper/work ডেটা ধারণকারী বিরল ext4 ইমেজ।</string>
+    <string name="mount_mode_reboot_notice">মাউন্ট মোড বদলেছে। প্রয়োগ করতে রিবুট করুন।</string>
+    <string name="mount_mode_failed">মাউন্ট মোড বদলানো ব্যর্থ</string>
+    <string name="settings_startup_animation">স্টার্টআপ অ্যানিমেশন</string>
+    <string name="settings_startup_animation_summary">অ্যাপ খোলার সময় অ্যানিমেটেড স্প্ল্যাশ স্ক্রিন দেখান।</string>
+    <string name="app_label_kernelsu">KernelSU</string>
+    <string name="app_label_niggasu">NiggaSU</string>
+    <string name="app_label_amba">Amba</string>
+    <string name="app_label_kingsu">KingSU</string>
+    <string name="app_label_rootsu">RootSU</string>
+    <string name="app_label_mysu">MySU</string>
+    <string name="app_label_rootmanager">Root Manager</string>
+</resources>

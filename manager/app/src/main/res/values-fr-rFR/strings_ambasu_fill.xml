@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_preinit_no_space">preinit ignoré : espace insuffisant sur /metadata</string>
+    <string name="module_preinit_error">preinit ignoré : répertoire preinit invalide</string>
+    <string name="module_preinit_bootloop">preinit désactivé après des échecs de démarrage répétés</string>
+    <string name="module_preinit_unsupported">preinit ignoré : non pris en charge par le noyau actuel</string>
+    <string name="soft_reboot_after_module_flash">Redémarrage doux après flash de module</string>
+    <string name="soft_reboot_after_module_flash_summary">Utiliser un redémarrage doux émulé au lieu d\'un redémarrage complet après le flash de modules.</string>
+    <string name="mount_mode_title">Mode de montage des modules</string>
+    <string name="mount_mode_summary">Moteur intégré pour monter les modules. Redémarrage requis pour appliquer.</string>
+    <string name="mount_mode_overlayfs">OverlayFS (intégré)</string>
+    <string name="mount_mode_magic">Magic Mount (intégré)</string>
+    <string name="mount_mode_metamodule">Métamodule (externe)</string>
+    <string name="mount_mode_overlay_size">Taille de l\'image OverlayFS</string>
+    <string name="mount_mode_overlay_size_summary">Image ext4 sparse contenant les données upper/work de l\'overlay.</string>
+    <string name="mount_mode_reboot_notice">Mode de montage modifié. Redémarrez pour appliquer.</string>
+    <string name="mount_mode_failed">Échec du changement de mode de montage</string>
+    <string name="settings_startup_animation">Animation de démarrage</string>
+    <string name="settings_startup_animation_summary">Afficher l\'écran de démarrage animé à l\'ouverture de l\'app.</string>
+    <string name="app_label_kernelsu">KernelSU</string>
+    <string name="app_label_niggasu">NiggaSU</string>
+    <string name="app_label_amba">Amba</string>
+    <string name="app_label_kingsu">KingSU</string>
+    <string name="app_label_rootsu">RootSU</string>
+    <string name="app_label_mysu">MySU</string>
+    <string name="app_label_rootmanager">Root Manager</string>
+</resources>

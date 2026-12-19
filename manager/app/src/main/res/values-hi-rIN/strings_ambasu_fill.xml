@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_preinit_no_space">preinit छोड़ा गया: /metadata पर पर्याप्त जगह नहीं</string>
+    <string name="module_preinit_error">preinit छोड़ा गया: अमान्य preinit निर्देशिका</string>
+    <string name="module_preinit_bootloop">बार-बार बूट विफलताओं के बाद preinit अक्षम</string>
+    <string name="module_preinit_unsupported">preinit छोड़ा गया: वर्तमान कर्नेल द्वारा समर्थित नहीं</string>
+    <string name="soft_reboot_after_module_flash">मॉड्यूल फ़्लैश के बाद सॉफ़्ट रीबूट</string>
+    <string name="soft_reboot_after_module_flash_summary">मॉड्यूल फ़्लैश करने के बाद पूर्ण डिवाइस रीबूट के बजाय अनुकरणीय सॉफ़्ट रीबूट का उपयोग करें।</string>
+    <string name="mount_mode_title">मॉड्यूल माउंट मोड</string>
+    <string name="mount_mode_summary">मॉड्यूल माउंट करने का अंतर्निहित इंजन। लागू करने के लिए रीबूट आवश्यक है।</string>
+    <string name="mount_mode_overlayfs">OverlayFS (अंतर्निहित)</string>
+    <string name="mount_mode_magic">Magic Mount (अंतर्निहित)</string>
+    <string name="mount_mode_metamodule">मेटामॉड्यूल (बाहरी)</string>
+    <string name="mount_mode_overlay_size">OverlayFS छवि आकार</string>
+    <string name="mount_mode_overlay_size_summary">ओवरले upper/work डेटा रखने वाली विरल ext4 छवि।</string>
+    <string name="mount_mode_reboot_notice">माउंट मोड बदल गया। लागू करने के लिए रीबूट करें।</string>
+    <string name="mount_mode_failed">माउंट मोड बदलना असफल</string>
+    <string name="settings_startup_animation">स्टार्टअप एनिमेशन</string>
+    <string name="settings_startup_animation_summary">ऐप खुलने पर एनिमेटेड स्प्लैश स्क्रीन दिखाएँ।</string>
+    <string name="app_label_kernelsu">KernelSU</string>
+    <string name="app_label_niggasu">NiggaSU</string>
+    <string name="app_label_amba">Amba</string>
+    <string name="app_label_kingsu">KingSU</string>
+    <string name="app_label_rootsu">RootSU</string>
+    <string name="app_label_mysu">MySU</string>
+    <string name="app_label_rootmanager">Root Manager</string>
+</resources>

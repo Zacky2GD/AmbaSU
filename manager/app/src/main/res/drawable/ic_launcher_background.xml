@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AmbaSU15: warm charcoal gradient behind the durag photo tile. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="135"
+        android:startColor="#2A2320"
+        android:endColor="#0B0B0D"
+        android:type="linear" />
+</shape>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_preinit_no_space">ข้าม preinit: พื้นที่บน /metadata ไม่เพียงพอ</string>
+    <string name="module_preinit_error">ข้าม preinit: ไดเรกทอรี preinit ไม่ถูกต้อง</string>
+    <string name="module_preinit_bootloop">ปิดใช้งาน preinit หลังจากบูตล้มเหลวซ้ำๆ</string>
+    <string name="module_preinit_unsupported">ข้าม preinit: เคอร์เนลปัจจุบันไม่รองรับ</string>
+    <string name="soft_reboot_after_module_flash">รีบูตแบบซอฟต์หลังแฟลชโมดูล</string>
+    <string name="soft_reboot_after_module_flash_summary">ใช้การรีบูตแบบซอฟต์จำลองแทนการรีบูตอุปกรณ์เต็มรูปแบบหลังจากแฟลชโมดูล.</string>
+    <string name="mount_mode_title">โหมดเมานต์โมดูล</string>
+    <string name="mount_mode_summary">เอนจินในตัวที่ใช้เมานต์โมดูล ต้องรีบูตเพื่อใช้.</string>
+    <string name="mount_mode_overlayfs">OverlayFS (ในตัว)</string>
+    <string name="mount_mode_magic">Magic Mount (ในตัว)</string>
+    <string name="mount_mode_metamodule">เมตาโมดูล (ภายนอก)</string>
+    <string name="mount_mode_overlay_size">ขนาดอิมเมจ OverlayFS</string>
+    <string name="mount_mode_overlay_size_summary">อิมเมจ ext4 แบบ sparse ที่เก็บข้อมูล upper/work ของโอเวอร์เลย์.</string>
+    <string name="mount_mode_reboot_notice">เปลี่ยนโหมดเมานต์แล้ว รีบูตเพื่อใช้.</string>
+    <string name="mount_mode_failed">เปลี่ยนโหมดเมานต์ไม่สำเร็จ</string>
+    <string name="settings_startup_animation">แอนิเมชันเริ่มต้น</string>
+    <string name="settings_startup_animation_summary">แสดงหน้าจอเริ่มต้นแบบเคลื่อนไหวเมื่อเปิดแอป.</string>
+    <string name="app_label_kernelsu">KernelSU</string>
+    <string name="app_label_niggasu">NiggaSU</string>
+    <string name="app_label_amba">Amba</string>
+    <string name="app_label_kingsu">KingSU</string>
+    <string name="app_label_rootsu">RootSU</string>
+    <string name="app_label_mysu">MySU</string>
+    <string name="app_label_rootmanager">Root Manager</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_preinit_no_space">preinit رد شد: فضای کافی در /metadata نیست</string>
+    <string name="module_preinit_error">preinit رد شد: پوشه preinit نامعتبر است</string>
+    <string name="module_preinit_bootloop">preinit پس از خطاهای پی‌درپی بوت غیرفعال شد</string>
+    <string name="module_preinit_unsupported">preinit رد شد: هسته کنونی پشتیبانی نمی‌کند</string>
+    <string name="soft_reboot_after_module_flash">بازراه‌اندازی نرم پس از فلش ماژول</string>
+    <string name="soft_reboot_after_module_flash_summary">به‌جای بازراه‌اندازی کامل دستگاه پس از فلش ماژول‌ها از بازراه‌اندازی نرم شبیه‌سازی‌شده بهره بگیرید.</string>
+    <string name="mount_mode_title">حالت سوار کردن ماژول‌ها</string>
+    <string name="mount_mode_summary">موتور درونی برای سوار کردن ماژول‌ها. برای اعمال بازراه‌اندازی لازم است.</string>
+    <string name="mount_mode_overlayfs">OverlayFS (درونی)</string>
+    <string name="mount_mode_magic">Magic Mount (درونی)</string>
+    <string name="mount_mode_metamodule">فراماژول (بیرونی)</string>
+    <string name="mount_mode_overlay_size">اندازه نگاره OverlayFS</string>
+    <string name="mount_mode_overlay_size_summary">نگاره ext4 پراکنده با داده‌های upper/work هم‌پوشانی.</string>
+    <string name="mount_mode_reboot_notice">حالت سوار کردن تغییر کرد. برای اعمال بازراه‌اندازی کنید.</string>
+    <string name="mount_mode_failed">تغییر حالت سوار کردن ناموفق بود</string>
+    <string name="settings_startup_animation">پویانمایی آغاز</string>
+    <string name="settings_startup_animation_summary">نمایش صفحه آغاز پویانمایی‌دار هنگام باز شدن برنامه.</string>
+    <string name="app_label_kernelsu">KernelSU</string>
+    <string name="app_label_niggasu">NiggaSU</string>
+    <string name="app_label_amba">Amba</string>
+    <string name="app_label_kingsu">KingSU</string>
+    <string name="app_label_rootsu">RootSU</string>
+    <string name="app_label_mysu">MySU</string>
+    <string name="app_label_rootmanager">Root Manager</string>
+</resources>

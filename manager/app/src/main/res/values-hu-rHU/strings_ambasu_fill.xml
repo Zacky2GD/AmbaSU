@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_preinit_no_space">preinit kihagyva: nincs elég hely a /metadata alatt</string>
+    <string name="module_preinit_error">preinit kihagyva: érvénytelen preinit könyvtár</string>
+    <string name="module_preinit_bootloop">preinit letiltva ismételt rendszerindítási hibák után</string>
+    <string name="module_preinit_unsupported">preinit kihagyva: a jelenlegi kernel nem támogatja</string>
+    <string name="soft_reboot_after_module_flash">Lágy újraindítás modulflash után</string>
+    <string name="soft_reboot_after_module_flash_summary">Emulált lágy újraindítás használata teljes eszköz-újraindítás helyett modulok flashelése után.</string>
+    <string name="mount_mode_title">Modulcsatolási mód</string>
+    <string name="mount_mode_summary">Beépített motor a modulok csatolásához. Alkalmazáshoz újraindítás kell.</string>
+    <string name="mount_mode_overlayfs">OverlayFS (beépített)</string>
+    <string name="mount_mode_magic">Magic Mount (beépített)</string>
+    <string name="mount_mode_metamodule">Metamodul (külső)</string>
+    <string name="mount_mode_overlay_size">OverlayFS-kép mérete</string>
+    <string name="mount_mode_overlay_size_summary">Ritka ext4-kép az overlay upper/work adataival.</string>
+    <string name="mount_mode_reboot_notice">A csatolási mód megváltozott. Indítsd újra az alkalmazáshoz.</string>
+    <string name="mount_mode_failed">A csatolási mód megváltoztatása nem sikerült</string>
+    <string name="settings_startup_animation">Indítási animáció</string>
+    <string name="settings_startup_animation_summary">Az animált kezdőképernyő mutatása az app megnyitásakor.</string>
+    <string name="app_label_kernelsu">KernelSU</string>
+    <string name="app_label_niggasu">NiggaSU</string>
+    <string name="app_label_amba">Amba</string>
+    <string name="app_label_kingsu">KingSU</string>
+    <string name="app_label_rootsu">RootSU</string>
+    <string name="app_label_mysu">MySU</string>
+    <string name="app_label_rootmanager">Root Manager</string>
+</resources>

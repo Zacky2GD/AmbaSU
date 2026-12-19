@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_preinit_no_space">preinit をスキップ：/metadata の空き容量が不足しています</string>
+    <string name="module_preinit_error">preinit をスキップ：無効な preinit ディレクトリ</string>
+    <string name="module_preinit_bootloop">繰り返しの起動失敗のため preinit を無効化しました</string>
+    <string name="module_preinit_unsupported">preinit をスキップ：現在のカーネルでサポートされていません</string>
+    <string name="soft_reboot_after_module_flash">モジュールフラッシュ後のソフト再起動</string>
+    <string name="soft_reboot_after_module_flash_summary">モジュールのフラッシュ後、端末の完全な再起動ではなくエミュレートされたソフト再起動を使います。</string>
+    <string name="mount_mode_title">モジュールマウントモード</string>
+    <string name="mount_mode_summary">モジュールをマウントする内蔵エンジン。適用には再起動が必要です。</string>
+    <string name="mount_mode_overlayfs">OverlayFS（内蔵）</string>
+    <string name="mount_mode_magic">Magic Mount（内蔵）</string>
+    <string name="mount_mode_metamodule">メタモジュール（外部）</string>
+    <string name="mount_mode_overlay_size">OverlayFS イメージサイズ</string>
+    <string name="mount_mode_overlay_size_summary">オーバーレイの upper/work データを保持するスパース ext4 イメージ。</string>
+    <string name="mount_mode_reboot_notice">マウントモードを変更しました。再起動して適用してください。</string>
+    <string name="mount_mode_failed">マウントモードの変更に失敗しました</string>
+    <string name="settings_startup_animation">起動アニメーション</string>
+    <string name="settings_startup_animation_summary">アプリを開いたときにアニメーションのスプラッシュ画面を表示します。</string>
+    <string name="app_label_kernelsu">KernelSU</string>
+    <string name="app_label_niggasu">NiggaSU</string>
+    <string name="app_label_amba">Amba</string>
+    <string name="app_label_kingsu">KingSU</string>
+    <string name="app_label_rootsu">RootSU</string>
+    <string name="app_label_mysu">MySU</string>
+    <string name="app_label_rootmanager">Root Manager</string>
+</resources>
