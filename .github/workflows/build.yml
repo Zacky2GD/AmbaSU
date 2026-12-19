@@ -50,8 +50,8 @@ jobs:
         run: |
           cargo install cargo-ndk --locked || true
           cd userspace/ksud
-          cargo ndk -t arm64-v8a -t x86_64 build --release
-          cargo +nightly ndk -t riscv64 build --release -Z build-std=std,panic_abort
+          cargo ndk --platform 26 -t arm64-v8a -t x86_64 build --release
+          cargo +nightly ndk --platform 26 -t riscv64 build --release -Z build-std=std,panic_abort
           cd ../..
           mkdir -p manager/app/src/main/jniLibs/arm64-v8a manager/app/src/main/jniLibs/x86_64 manager/app/src/main/jniLibs/riscv64
           cp userspace/ksud/target/aarch64-linux-android/release/ksud manager/app/src/main/jniLibs/arm64-v8a/libksud.so
