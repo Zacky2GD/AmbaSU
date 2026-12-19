@@ -2,7 +2,7 @@
 
 # AmbaSU
 
-**KernelSU UI themed KernelSU-Next manager fork (public beta)**
+**KernelSU-Next manager fork rebuilt with KernelSU and Miuix UI libraries (public beta)**
 
 [![Latest release](https://img.shields.io/github/v/release/Zacky2GD/AmbaSU?include_prereleases&label=release)](https://github.com/Zacky2GD/AmbaSU/releases)
 [![Downloads](https://img.shields.io/github/downloads/Zacky2GD/AmbaSU/total)](https://github.com/Zacky2GD/AmbaSU/releases)
@@ -13,11 +13,11 @@
 
 > **Public beta** — AmbaSU is under active development. Expect bugs, rough edges, and frequent updates. If something breaks, please [open an issue](https://github.com/Zacky2GD/AmbaSU/issues) with your device, kernel version, and a diagnostics log from the app.
 
-AmbaSU is a fork of the [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) manager, rebuilt with the KernelSU UI. It keeps full compatibility with KernelSU-Next kernels and modules while adding a customization suite and an integrated music player.
+AmbaSU is a fork of the [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) manager, rebuilt with the KernelSU and [Miuix](https://github.com/compose-miuix-ui/miuix) UI libraries. It keeps full compatibility with KernelSU-Next kernels and modules while adding a customization suite and an integrated music player.
 
 ## Features
 
-- **KernelSU UI theme** — the entire manager UI rebuilt with KernelSU UI components, including the glass navigation bar with its sliding indicator
+- **KernelSU and Miuix theme** — the entire manager UI rebuilt with KernelSU and Miuix UI components, including the glass navigation bar with its sliding indicator
 - **Customization suite** — custom app name, theme colors, static/GIF/video wallpapers with blur, custom fonts, liquid glass surfaces, transition styles, and a custom loading animation
 - **Background effects** — rain, snow, sakura, stars, and more, with intensity control
 - **Music player** — local library plus YouTube Music streaming (Home / Explore / Radio / Search), background playback, crossfade, queue and radio
