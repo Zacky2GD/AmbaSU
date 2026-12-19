@@ -28,7 +28,7 @@ jobs:
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/29.0.14206865" >> "$GITHUB_ENV"
 
       - name: Fetch upstream kernel assets
-        run: ./scripts/fetch-upstream-assets.sh
+        run: bash ./scripts/fetch-upstream-assets.sh
 
       - name: Install Rust Android targets
         run: |
