@@ -52,22 +52,22 @@ jobs:
           SYSROOT="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/sysroot"
           export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$NDK_BIN/aarch64-linux-android26-clang"
           export CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER="$NDK_BIN/x86_64-linux-android26-clang"
-          export CARGO_TARGET_RISCV64GC_LINUX_ANDROID_LINKER="$NDK_BIN/riscv64-linux-android35-clang"
+          export CARGO_TARGET_RISCV64_LINUX_ANDROID_LINKER="$NDK_BIN/riscv64-linux-android35-clang"
           export CC_aarch64_linux_android="$NDK_BIN/aarch64-linux-android26-clang" CXX_aarch64_linux_android="$NDK_BIN/aarch64-linux-android26-clang++" AR_aarch64_linux_android="$NDK_BIN/llvm-ar"
           export CC_x86_64_linux_android="$NDK_BIN/x86_64-linux-android26-clang" CXX_x86_64_linux_android="$NDK_BIN/x86_64-linux-android26-clang++" AR_x86_64_linux_android="$NDK_BIN/llvm-ar"
-          export CC_riscv64gc_linux_android="$NDK_BIN/riscv64-linux-android35-clang" CXX_riscv64gc_linux_android="$NDK_BIN/riscv64-linux-android35-clang++" AR_riscv64gc_linux_android="$NDK_BIN/llvm-ar"
+          export CC_riscv64_linux_android="$NDK_BIN/riscv64-linux-android35-clang" CXX_riscv64_linux_android="$NDK_BIN/riscv64-linux-android35-clang++" AR_riscv64_linux_android="$NDK_BIN/llvm-ar"
           export BINDGEN_EXTRA_CLANG_ARGS_aarch64_linux_android="--sysroot=$SYSROOT -I$SYSROOT/usr/include/aarch64-linux-android -I$SYSROOT/usr/include"
           export BINDGEN_EXTRA_CLANG_ARGS_x86_64_linux_android="--sysroot=$SYSROOT -I$SYSROOT/usr/include/x86_64-linux-android -I$SYSROOT/usr/include"
-          export BINDGEN_EXTRA_CLANG_ARGS_riscv64gc_linux_android="--sysroot=$SYSROOT -I$SYSROOT/usr/include/riscv64-linux-android -I$SYSROOT/usr/include"
+          export BINDGEN_EXTRA_CLANG_ARGS_riscv64_linux_android="--sysroot=$SYSROOT -I$SYSROOT/usr/include/riscv64-linux-android -I$SYSROOT/usr/include"
           cd userspace/ksud
           cargo build --release --target aarch64-linux-android
           cargo build --release --target x86_64-linux-android
-          cargo +nightly build --release --target riscv64gc-linux-android -Z build-std=std,panic_abort
+          cargo +nightly build --release --target riscv64-linux-android -Z build-std=std,panic_abort
           cd ../..
           mkdir -p manager/app/src/main/jniLibs/arm64-v8a manager/app/src/main/jniLibs/x86_64 manager/app/src/main/jniLibs/riscv64
           cp userspace/ksud/target/aarch64-linux-android/release/ksud manager/app/src/main/jniLibs/arm64-v8a/libksud.so
           cp userspace/ksud/target/x86_64-linux-android/release/ksud manager/app/src/main/jniLibs/x86_64/libksud.so
-          cp userspace/ksud/target/riscv64gc-linux-android/release/ksud manager/app/src/main/jniLibs/riscv64/libksud.so
+          cp userspace/ksud/target/riscv64-linux-android/release/ksud manager/app/src/main/jniLibs/riscv64/libksud.so
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
