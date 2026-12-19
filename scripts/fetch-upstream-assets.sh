@@ -9,7 +9,7 @@ UPSTREAM_COMMIT="b810f4c6e78bbde8fba7a5f5d2d9c609634092ab"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TMP="$(mktemp -d)"
-trap 'rm -rf "$TMP"' EXIT
+trap 'rm -rf "$TMP" 2>/dev/null || true' EXIT
 
 echo "Fetching KernelSU-Next @ $UPSTREAM_COMMIT ..."
 git clone --filter=blob:none --no-checkout "$UPSTREAM_REPO" "$TMP/upstream"
