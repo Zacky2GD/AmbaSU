@@ -5,11 +5,14 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography as MaterialTypography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -19,8 +22,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.rifsxd.ksunext.ui.customize.CustomizeRuntime
 import com.rifsxd.ksunext.ui.customize.ThemeColorMode
 import com.rifsxd.ksunext.ui.customize.WallpaperKind
@@ -157,6 +165,62 @@ private fun MaterialTypography.withFontFamily(fontFamily: FontFamily): MaterialT
     )
 }
 
+/**
+ * AmbaSU27 type scale: measured from king ngocix's pic 1 screenshot
+ * (955x2048 capture of the 1440px-wide panel at 560dpi, his system
+ * fontScale ~1.10). Cap-height measurements (screenshot px -> code sp
+ * after dividing out panel scale 1440/955, density 3.5 and his
+ * fontScale 1.10): screen title 58px -> 32sp, section header 33px ->
+ * 18sp, row title 31px -> 17sp, row summary 28px -> 14sp, nav label
+ * 19px -> 11sp. That is exactly the Miuix default scale, so v27 sets
+ * those sizes explicitly as the LSPosed-theme default (replacing
+ * v26's compact 30/15/15/13 scale) and the text-size setting scales
+ * around them.
+ */
+private fun TextStyles.withLsposedType(): TextStyles = copy(
+    main = main.copy(fontSize = 17.sp, lineHeight = 23.sp),
+    paragraph = paragraph.copy(fontSize = 17.sp, lineHeight = 23.sp),
+    title1 = title1.copy(fontSize = 32.sp, fontWeight = FontWeight.Bold, lineHeight = 38.sp),
+    title2 = title2.copy(fontSize = 24.sp, fontWeight = FontWeight.Bold, lineHeight = 30.sp),
+    title3 = title3.copy(fontSize = 20.sp, fontWeight = FontWeight.SemiBold, lineHeight = 26.sp),
+    title4 = title4.copy(fontSize = 18.sp, fontWeight = FontWeight.SemiBold, lineHeight = 24.sp),
+    headline1 = headline1.copy(fontSize = 17.sp, fontWeight = FontWeight.Medium, lineHeight = 23.sp),
+    headline2 = headline2.copy(fontSize = 16.sp, fontWeight = FontWeight.SemiBold, lineHeight = 22.sp),
+    subtitle = subtitle.copy(fontSize = 14.sp, fontWeight = FontWeight.Bold, lineHeight = 20.sp),
+    body1 = body1.copy(fontSize = 16.sp, lineHeight = 22.sp),
+    body2 = body2.copy(fontSize = 14.sp, lineHeight = 19.sp),
+    button = button.copy(fontSize = 16.sp, fontWeight = FontWeight.SemiBold),
+    footnote1 = footnote1.copy(fontSize = 13.sp, lineHeight = 18.sp),
+    footnote2 = footnote2.copy(fontSize = 11.sp, lineHeight = 15.sp),
+)
+
+private fun MaterialTypography.withLsposedType(): MaterialTypography = copy(
+    displayLarge = displayLarge.copy(fontSize = 32.sp, fontWeight = FontWeight.Bold, lineHeight = 38.sp),
+    displayMedium = displayMedium.copy(fontSize = 28.sp, fontWeight = FontWeight.Bold, lineHeight = 34.sp),
+    displaySmall = displaySmall.copy(fontSize = 24.sp, fontWeight = FontWeight.Bold, lineHeight = 30.sp),
+    headlineLarge = headlineLarge.copy(fontSize = 24.sp, fontWeight = FontWeight.Bold, lineHeight = 30.sp),
+    headlineMedium = headlineMedium.copy(fontSize = 20.sp, fontWeight = FontWeight.SemiBold, lineHeight = 26.sp),
+    headlineSmall = headlineSmall.copy(fontSize = 18.sp, fontWeight = FontWeight.SemiBold, lineHeight = 24.sp),
+    titleLarge = titleLarge.copy(fontSize = 20.sp, fontWeight = FontWeight.SemiBold, lineHeight = 26.sp),
+    titleMedium = titleMedium.copy(fontSize = 17.sp, fontWeight = FontWeight.Medium, lineHeight = 23.sp),
+    titleSmall = titleSmall.copy(fontSize = 16.sp, fontWeight = FontWeight.SemiBold, lineHeight = 22.sp),
+    bodyLarge = bodyLarge.copy(fontSize = 16.sp, lineHeight = 22.sp),
+    bodyMedium = bodyMedium.copy(fontSize = 14.sp, lineHeight = 19.sp),
+    bodySmall = bodySmall.copy(fontSize = 13.sp, lineHeight = 18.sp),
+    labelLarge = labelLarge.copy(fontSize = 14.sp, fontWeight = FontWeight.SemiBold),
+    labelMedium = labelMedium.copy(fontSize = 12.sp, fontWeight = FontWeight.Medium),
+    labelSmall = labelSmall.copy(fontSize = 11.sp, fontWeight = FontWeight.Medium),
+)
+
+/** LSPosed M3 shapes (flat tonal cards ~20dp in the reference video). */
+private val LsposedShapes = Shapes(
+    extraSmall = RoundedCornerShape(8.dp),
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(28.dp),
+)
+
 @Composable
 fun KernelSUTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -208,6 +272,9 @@ fun KernelSUTheme(
     // Resolve concrete colors so wallpaper transparency can be applied on top
     // of whatever the controller generated (fixed, Monet system, or key-seeded).
     val resolvedColors = controller.currentColors()
+    // AmbaSU26: both variants use the controller's colors directly
+    // (LSPosed tonal surfaces come from MonetSystem; v22 never had
+    // the HyperOS tonal merge). Wallpaper transparency + AMOLED stay.
     val colors = remember(resolvedColors, wallpaperActive, amoledMode, effectiveDark) {
         var c = resolvedColors
         if (amoledMode && effectiveDark) c = c.withPureBlackBackground()
@@ -217,22 +284,45 @@ fun KernelSUTheme(
 
     val customFont = remember(fontVersion) { loadCustomFontFamily(context) }
     val textStyles = remember(customFont) {
-        val base = defaultTextStyles()
+        val base = if (ThemeVariant.isLsposed) {
+            defaultTextStyles().withLsposedType()
+        } else {
+            defaultTextStyles()
+        }
         if (customFont != null) base.withFontFamily(customFont) else base
     }
     val materialTypography = remember(customFont) {
-        if (customFont != null) Typography.withFontFamily(customFont) else Typography
+        val base = if (ThemeVariant.isLsposed) Typography.withLsposedType() else Typography
+        if (customFont != null) base.withFontFamily(customFont) else base
     }
 
-    MiuixTheme(colors = colors, textStyles = textStyles) {
-        val materialScheme = remember(colors, effectiveDark) {
-            colors.toMaterialColorScheme(effectiveDark)
+    // AmbaSU27: single LSPosed-theme build. The default scale is the
+    // pic-1-measured explicit type scale above; the text-size
+    // setting scales around it (Compact 0.92 / Standard 1.0 /
+    // Large 1.12). The v22 variant branch is kept for the build
+    // switch but is not shipped in v27.
+    val appTextFactor = if (ThemeVariant.isV22) {
+        1.0f
+    } else {
+        CustomizeRuntime.appTextSize.fontScaleFactor
+    }
+    val baseDensity = LocalDensity.current
+    val scaledDensity = remember(baseDensity, appTextFactor) {
+        Density(baseDensity.density, baseDensity.fontScale * appTextFactor)
+    }
+
+    CompositionLocalProvider(LocalDensity provides scaledDensity) {
+        MiuixTheme(colors = colors, textStyles = textStyles) {
+            val materialScheme = remember(colors, effectiveDark) {
+                colors.toMaterialColorScheme(effectiveDark)
+            }
+            MaterialTheme(
+                colorScheme = materialScheme,
+                typography = materialTypography,
+                shapes = if (ThemeVariant.isLsposed) LsposedShapes else Shapes(),
+                content = content
+            )
         }
-        MaterialTheme(
-            colorScheme = materialScheme,
-            typography = materialTypography,
-            content = content
-        )
     }
 }
 

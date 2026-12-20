@@ -39,6 +39,14 @@ pub fn on_post_fs_data() -> Result<()> {
 
     ksucalls::report_post_fs_data();
 
+    // AmbaSU23: crown the manager deterministically. The kernel's
+    // signature search expects the upstream cert and can never crown
+    // AmbaSU; without this, any throne invalidation strands the
+    // manager at "Not installed" with no root shell to self-repair.
+    if let Err(e) = crate::manager_crown::crown_manager_if_needed("post-fs-data") {
+        warn!("manager crown failed: {e:#}");
+    }
+
     if ksucalls::check_kernel_fastbootd() && request_fastbootd_reboot() {
         return Ok(());
     }
@@ -212,6 +220,12 @@ pub fn on_boot_completed() {
 
     ksucalls::report_boot_complete();
     info!("on_boot_completed triggered!");
+
+    // AmbaSU23: second crowning chance after the kernel's own
+    // boot-completed throne tracking has run.
+    if let Err(e) = crate::manager_crown::crown_manager_if_needed("boot-completed") {
+        warn!("manager crown failed: {e:#}");
+    }
 
     crate::preinit::on_boot_completed();
 

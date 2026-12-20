@@ -1185,6 +1185,7 @@ fun NowPlayingBar(
                 material = material,
                 stroke = stroke
             )
+            .ambaLiquidGlassEdge(shape, 20.dp, dark, liquid, seed)
             .clickable { onOpenPlayer() }
     ) {
         Row(

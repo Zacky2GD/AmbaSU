@@ -16,9 +16,79 @@
 #include <climits>
 #include <sys/syscall.h>
 #include <cerrno>
+#include <csignal>
+#include <sys/ucontext.h>
+#include <atomic>
 #include "ksu.h"
 
+#ifndef SYS_SECCOMP
+#define SYS_SECCOMP 1
+#endif
+
+// Bionic's ucontext headers do not export the glibc REG_* names.
+#ifndef REG_RAX
+#define REG_RAX 13
+#endif
+#ifndef REG_A0
+#define REG_A0 10
+#endif
+
 static int fd = -1;
+
+// AmbaSU23: the kernel installs the [ksu_driver] fd into our process
+// only when zygote setresuid()s to the crowned manager uid
+// (setuid_hook.c). If the crown was lost (throne invalidation during
+// a package update), no fd exists and every ioctl fails, so the
+// manager cannot even tell whether the kernel is present. The fd
+// install itself is unauthenticated (reboot-syscall magic, same
+// path ksud uses), so install it ourselves as a fallback. App
+// processes run under a seccomp filter that may block reboot(2);
+// guard the call with a SIGSYS handler that rewrites the return
+// register to -EPERM instead of killing the process, mirroring
+// ksud's with_svc_call.
+static std::atomic<bool> svc_in_flight{false};
+static std::atomic<bool> sigsys_occurred{false};
+
+static void sigsys_handler(int, siginfo_t *info, void *ctx) {
+    if (!info || !ctx || info->si_code != SYS_SECCOMP) {
+        return;
+    }
+    if (svc_in_flight.load()) {
+        sigsys_occurred.store(true);
+    }
+    auto *ucontext = static_cast<ucontext_t *>(ctx);
+#if defined(__aarch64__)
+    ucontext->uc_mcontext.regs[0] = static_cast<uint64_t>(-EPERM);
+#elif defined(__x86_64__)
+    ucontext->uc_mcontext.gregs[REG_RAX] = -EPERM;
+#elif defined(__riscv)
+    ucontext->uc_mcontext.__gregs[REG_A0] = static_cast<unsigned long>(-EPERM);
+#endif
+}
+
+static void ensure_sigsys_handler() {
+    static std::atomic<bool> installed{false};
+    if (installed.exchange(true)) {
+        return;
+    }
+    struct sigaction sa {};
+    sa.sa_flags = SA_SIGINFO;
+    sa.sa_sigaction = sigsys_handler;
+    sigemptyset(&sa.sa_mask);
+    sigaction(SIGSYS, &sa, nullptr);
+}
+
+static int install_driver_fd() {
+    ensure_sigsys_handler();
+    int new_fd = -1;
+    svc_in_flight.store(true);
+    syscall(SYS_reboot, KSU_INSTALL_MAGIC1, KSU_INSTALL_MAGIC2, 0, &new_fd);
+    svc_in_flight.store(false);
+    if (sigsys_occurred.exchange(false)) {
+        return -1;
+    }
+    return new_fd;
+}
 
 static inline int scan_driver_fd() {
     const char *kName = "[ksu_driver]";
@@ -69,6 +139,12 @@ static int ksuctl(unsigned long op, Args &&... args) {
     if (fd < 0) {
         fd = scan_driver_fd();
     }
+    if (fd < 0) {
+        // AmbaSU23: no inherited fd (crown lost or never crowned).
+        // Install one ourselves so read-only info ioctls still work
+        // and the manager can diagnose its own state.
+        fd = install_driver_fd();
+    }
 
     static_assert(sizeof...(Args) <= 1, "ioctl expects at most one extra argument");
 
@@ -84,6 +160,18 @@ struct ksu_get_info_cmd get_info() {
             g_version.uapi_version = 0;
         }
     }
+    return g_version;
+}
+
+// AmbaSU23: uncached info read for repair probing. Updates the
+// cache so is_manager() reflects a crown restored mid-session.
+struct ksu_get_info_cmd get_info_fresh() {
+    struct ksu_get_info_cmd fresh {};
+    if (ksuctl(KSU_IOCTL_GET_INFO, &fresh) < 0) {
+        ksuctl(KSU_IOCTL_GET_INFO_LEGACY, &fresh);
+        fresh.uapi_version = 0;
+    }
+    g_version = fresh;
     return g_version;
 }
 

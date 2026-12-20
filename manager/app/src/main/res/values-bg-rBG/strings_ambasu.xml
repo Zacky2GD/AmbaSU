@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="ambasu_cat_general">Общи</string>
     <string name="ambasu_cat_theme">Тема</string>
@@ -288,22 +288,26 @@
     <string name="ambasu_music_search_no_local">Няма локални песни, съответстващи на "%1$s"</string>
     <string name="ambasu_np_output">Този телефон</string>
 
-    <!-- AmbaSU13 -->
+    
     <string name="ambasu_music_auto_lyrics">Автоматично показване на текст</string>
     <string name="ambasu_music_auto_lyrics_summary">Отваря текста на цял екран автоматично, когато екранът за възпроизвеждане е неактивен</string>
     <string name="ambasu_np_lyrics_by">Текст от %1$s</string>
     <string name="ambasu_loading_title">Анимация при зареждане</string>
     <string name="ambasu_loading_summary">Показва се при стартиране и докато музиката се зарежда</string>
     <string name="ambasu_loading_original">Оригинална</string>
-    <string name="ambasu_loading_image">Персонализирано изображение</string>
-    <string name="ambasu_loading_gif">Персонализиран GIF</string>
-    <string name="ambasu_loading_video">Персонализирано видео</string>
+    <string name="ambasu_loading_image">Изображение</string>
+    <string name="ambasu_loading_gif">GIF</string>
+    <string name="ambasu_loading_video">Видео</string>
     <string name="ambasu_loading_pick_image">Избери изображение</string>
     <string name="ambasu_loading_pick_gif">Избери GIF</string>
     <string name="ambasu_loading_pick_video">Избери видео</string>
     <string name="ambasu_loading_current">Текуща: %1$s</string>
     <string name="ambasu_loading_updated">Анимацията при зареждане е обновена</string>
     <string name="ambasu_loading_failed">Файлът не можа да се зареди</string>
+    <string name="ambasu_loading_text_size">Размер на текста</string>
+    <string name="ambasu_loading_text_small">Малък</string>
+    <string name="ambasu_loading_text_default">Стандартен</string>
+    <string name="ambasu_loading_text_large">Голям</string>
     <string name="ambasu_np_share">Споделяне</string>
     <string name="ambasu_np_lyrics_source">Смяна на източника на текста</string>
     <string name="ambasu_np_translation">Показване на превод</string>
@@ -317,7 +321,7 @@
     <string name="ambasu_search_filter_albums">Албуми</string>
     <string name="ambasu_search_filter_artists">Изпълнители</string>
 
-    <!-- AmbaSU15: Play Integrity status checker (read-only) -->
+    
     <string name="ambasu_integrity_title">Play Integrity</string>
     <string name="ambasu_integrity_summary">Проверка на присъдите за цялостност (само четене)</string>
     <string name="ambasu_integrity_desc">Requests a Play Integrity verdict token from Google Play services and shows the request result plus the device environment facts behind the verdict. This checker only reads — it never spoofs or alters verdicts.</string>
@@ -376,7 +380,7 @@
     <string name="ambasu_integrity_project_current">Текущ проект: %1$s</string>
     <string name="ambasu_integrity_setup_title">Настройте облачен проект</string>
     <string name="ambasu_integrity_setup_step1">1. Създайте безплатен проект в Google Cloud на console.cloud.google.com</string>
-    <string name="ambasu_integrity_setup_step2">2. Активирайте &quot;Play Integrity API&quot; за този проект</string>
+    <string name="ambasu_integrity_setup_step2">2. Активирайте "Play Integrity API" за този проект</string>
     <string name="ambasu_integrity_setup_step3">3. Поставете номера на проекта (само цифри) по-горе и натиснете Запази</string>
     <string name="ambasu_integrity_setup_note">Това приложение не се разпространява чрез Play Console, затова оценките за разпознаване на приложението може да са неоценени. Оценките за устройството остават смислени.</string>
     <string name="ambasu_integrity_need_project">Добавете номер на облачен проект по-горе, за да стартирате проверката.</string>
@@ -425,4 +429,77 @@
     <string name="ambasu_onboard_music_title">Музика, вградена</string>
     <string name="ambasu_onboard_music_sub">Локални файлове и YouTube Music със синхронизирани текстове, кръстосано преливане и фоново възпроизвеждане - без допълнително приложение.</string>
     <string name="ambasu_onboard_root_title">Root остава KernelSU-Next</string>
+
+    
+    <string name="ambasu_conflict_check">Проверка за конфликти</string>
+    <string name="ambasu_conflict_title">Конфликти на модули</string>
+    <string name="ambasu_conflict_scanning">Сканиране на модули...</string>
+    <string name="ambasu_conflict_rescan">Провери отново</string>
+    <string name="ambasu_conflict_summary">%1$s, %2$s, %3$s</string>
+    <plurals name="ambasu_conflict_error_count">
+        <item quantity="one">%d грешка</item>
+        <item quantity="other">%d грешки</item>
+    </plurals>
+    <plurals name="ambasu_conflict_warning_count">
+        <item quantity="one">%d предупреждение</item>
+        <item quantity="other">%d предупреждения</item>
+    </plurals>
+    <plurals name="ambasu_conflict_note_count">
+        <item quantity="one">%d бележка</item>
+        <item quantity="other">%d бележки</item>
+    </plurals>
+    <string name="ambasu_conflict_checked">Проверени модули: %1$d</string>
+    <string name="ambasu_conflict_mode">Режим на монтиране: %1$s</string>
+    <string name="ambasu_conflict_clear_title">Не са намерени конфликти</string>
+    <string name="ambasu_conflict_clear_desc">Включените модули не влизат в конфликт помежду си или с двигателя за монтиране.</string>
+    <string name="ambasu_conflict_no_root">Състоянието на модулите не можа да се прочете. Уверете се, че root достъпът е разрешен, и проверете отново.</string>
+    <string name="ambasu_conflict_sev_error">Грешка</string>
+    <string name="ambasu_conflict_sev_warning">Предупреждение</string>
+    <string name="ambasu_conflict_sev_info">Бележка</string>
+    <string name="ambasu_conflict_modules">Модули: %1$s</string>
+    <string name="ambasu_conflict_files">Файлове: %1$s</string>
+    <string name="ambasu_conflict_files_more">и още %1$d файла</string>
+    <string name="ambasu_conflict_fix">Предложена поправка: %1$s</string>
+    <string name="ambasu_conflict_t_metamodules">Няколко метамодула</string>
+    <string name="ambasu_conflict_t_overlap">Модулите заменят едни и същи файлове</string>
+    <string name="ambasu_conflict_t_selfmount_early">Модулът сам монтира файлове при стартиране</string>
+    <string name="ambasu_conflict_t_selfmount_late">Модулът сам монтира файлове след стартиране</string>
+    <string name="ambasu_conflict_t_zygisk">Няколко реализации на Zygisk</string>
+    <string name="ambasu_conflict_t_never_mounts">Файловете на модула никога няма да се монтират</string>
+    <string name="ambasu_conflict_t_no_protector">Няма защита от bootloop</string>
+    <string name="ambasu_conflict_t_remove">Модулът очаква премахване</string>
+    <string name="ambasu_conflict_t_duplicate">Дублиран id на модул</string>
+    <string name="ambasu_conflict_t_id_mismatch">Id на модула не съвпада</string>
+    <string name="ambasu_conflict_t_blocking">Бавен или блокиращ стартиращ скрипт</string>
+    <string name="ambasu_conflict_d_metamodules">Само един метамодул може да управлява монтирането на модулите. При няколко инсталирани не може да се предвиди кой печели, а модулите може да се монтират грешно или изобщо да не се монтират.</string>
+    <string name="ambasu_conflict_d_overlap">Тези модули предоставят едни и същи системни файлове. При стартиране може да спечели само една версия, затова промените на другия модул се игнорират мълчаливо, а поведението може да се промени след актуализации.</string>
+    <string name="ambasu_conflict_d_selfmount_early">Този модул казва на двигателя за монтиране да го пропусне, а после сам монтира файлове в post-fs-data.sh. Това се изпълнява преди Android да стартира, така че повреда или застой там може да зацикли стартовия екран и телефонът никога да не стартира.</string>
+    <string name="ambasu_conflict_d_selfmount_late">Този модул казва на двигателя за монтиране да го пропусне, а после сам монтира файлове в service.sh. Монтиранията му могат да влизат в конфликт с тези на двигателя и да изчезват или да се дублират след актуализации.</string>
+    <string name="ambasu_conflict_d_zygisk">Включена е повече от една реализация на Zygisk. Те се инжектират в едни и същи процеси, което причинява сривове, повредени модули и проблеми при стартиране.</string>
+    <string name="ambasu_conflict_d_never_mounts">Режимът на монтиране е метамодул, но никой метамодул не е инсталиран и включен. Системните файлове на този модул никога не се монтират, затова модулът не прави нищо.</string>
+    <string name="ambasu_conflict_d_no_protector">Режимът на монтиране OverlayFS е активен и никой модул за защита от bootloop не е включен. Ако модул счупи стартирането, нищо няма да го изключи автоматично и телефонът може да зацикли на стартовия екран.</string>
+    <string name="ambasu_conflict_d_remove">Този модул е маркиран за премахване. Спира да се монтира сега и ще бъде изтрит при следващото рестартиране.</string>
+    <string name="ambasu_conflict_d_duplicate">Две папки на модули претендират за един и същ id. Мениджърът и двигателят за монтиране не могат да ги различат, затова превключвателите и актуализациите може да засегнат грешния модул.</string>
+    <string name="ambasu_conflict_d_id_mismatch">Id в module.prop не съвпада с името на папката на модула. Актуализациите и превключвателите може да засегнат грешния модул.</string>
+    <string name="ambasu_conflict_d_blocking">post-fs-data.sh на този модул чака дълго или зацикля по време на ранното стартиране. Всичко след него също чака, затова стартирането се забавя или застива на стартовия екран.</string>
+    <string name="ambasu_conflict_f_metamodules">Оставете включен само един метамодул и деинсталирайте останалите.</string>
+    <string name="ambasu_conflict_f_overlap">Изключете един от модулите или премахнете споделените файлове от един от тях.</string>
+    <string name="ambasu_conflict_f_selfmount_early">Актуализирайте модула така, че файловете му да се монтират от двигателя за монтиране (без skip_mount и без команди mount в post-fs-data.sh), или го изключете преди рестартиране.</string>
+    <string name="ambasu_conflict_f_selfmount_late">Актуализирайте модула така, че файловете му да се монтират от двигателя за монтиране, или го изключете.</string>
+    <string name="ambasu_conflict_f_zygisk">Оставете включена само една реализация на Zygisk и изключете останалите.</string>
+    <string name="ambasu_conflict_f_never_mounts">Инсталирайте и включете метамодул или превключете режима на монтиране на OverlayFS или Magic Mount в Настройки.</string>
+    <string name="ambasu_conflict_f_no_protector">Инсталирайте и включете модул за защита от bootloop преди рестартиране с OverlayFS.</string>
+    <string name="ambasu_conflict_f_remove">Рестартирайте, за да завършите премахването, или възстановете модула от екрана Модули.</string>
+    <string name="ambasu_conflict_f_duplicate">Деинсталирайте един от модулите с дублирания id.</string>
+    <string name="ambasu_conflict_f_id_mismatch">Инсталирайте модула отново, така че името на папката и id в module.prop да съвпадат.</string>
+    <string name="ambasu_conflict_f_blocking">Актуализирайте модула или преместете дългите изчаквания от post-fs-data.sh в service.sh.</string>
+<string name="ambasu_repair_button">Поправка</string><string name="ambasu_repair_title">Поправка на KernelSU</string><string name="ambasu_repair_explain">AmbaSU загуби короната си на мениджър, затова ядрото не разпознава това приложение. Поправката преинсталира и проверява демона и възстановява короната без друго мениджър приложение.</string><string name="ambasu_repair_probing">Проверка на демона и короната...</string><string name="ambasu_repair_kernel_present">Драйвер на ядрото: наличен</string><string name="ambasu_repair_kernel_absent">Драйвер на ядрото: не е открит</string><string name="ambasu_repair_crown_ok">Корона на мениджъра: активна</string><string name="ambasu_repair_crown_lost">Корона на мениджъра: загубена</string><string name="ambasu_repair_daemon_ok">Файл на демона: изправен</string><string name="ambasu_repair_daemon_bad">Файл на демона: нужна е преинсталация</string><string name="ambasu_repair_daemon_unknown">Файл на демона: неизвестен (няма root обвивка)</string><string name="ambasu_repair_run">Поправи сега</string><string name="ambasu_repair_running">Поправка...</string><string name="ambasu_repair_done_ok">Поправката е завършена. KernelSU работи отново.</string><string name="ambasu_repair_done_reboot">Поправката е подготвена. Рестартирайте, за да завършите: демонът коронясва AmbaSU при зареждане.</string><string name="ambasu_repair_reboot_now">Рестартирай сега</string><string name="ambasu_repair_reboot_manual">Рестартирайте телефона ръчно, за да завършите поправката.</string><string name="ambasu_repair_failed">Поправката не можа да завърши тук. Рестартирайте веднъж; ако продължи, отворете Инсталиране.</string><string name="ambasu_repair_open_install">Отвори Инсталиране</string><string name="ambasu_repair_close">Затвори</string>    <string name="ambasu_lsposed_credit">Theme and fixes merged from LSPosed manager — thanks to the LSPosed Developers</string>
+    <string name="ambasu_splash_tagline">KernelSU-Next manager fork</string>
+    <string name="ambasu_transition_blur">Размиване</string>
+    <string name="ambasu_transition_blur_summary">Екраните се размиват един в друг, като LSPosed</string>
+    <string name="ambasu_text_size">Размер на текста</string>
+    <string name="ambasu_text_size_summary">Компактният съответства на плътността на LSPosed. Важи за цялото приложение.</string>
+    <string name="ambasu_text_compact">Компактен</string>
+    <string name="ambasu_text_standard">Стандартен</string>
+    <string name="ambasu_text_large">Голям</string>
 </resources>

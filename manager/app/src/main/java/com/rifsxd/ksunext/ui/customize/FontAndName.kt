@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.sp
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -280,6 +282,47 @@ fun FontSection() {
                     )
                 }
             }
+        )
+    }
+}
+
+/**
+ * AmbaSU25: global app text size. COMPACT (0.85x) is the LSPosed
+ * video-matched default; the factor multiplies fontScale in
+ * KernelSUTheme, so every screen rescales live.
+ */
+@Composable
+fun AppTextSizeSection() {
+    // AmbaSU26: the v22 variant has no global text scale (v22 shipped
+    // without one), so the section is hidden there.
+    if (com.rifsxd.ksunext.ui.theme.ThemeVariant.isV22) return
+    val context = LocalContext.current
+    val size = CustomizeRuntime.appTextSize
+    Column(modifier = Modifier.padding(vertical = 8.dp)) {
+        Text(
+            text = stringResource(R.string.ambasu_text_size),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+            fontSize = 13.sp,
+            color = MiuixTheme.colorScheme.onBackground.copy(alpha = 0.65f)
+        )
+        com.rifsxd.ksunext.ui.component.HyperOsPillSegmented(
+            options = listOf(
+                stringResource(R.string.ambasu_text_compact),
+                stringResource(R.string.ambasu_text_standard),
+                stringResource(R.string.ambasu_text_large),
+            ),
+            selectedIndex = size.ordinal,
+            fontSize = 12.sp,
+            modifier = Modifier.padding(horizontal = 16.dp),
+            onSelect = { index ->
+                CustomizeRuntime.setAppTextSize(context, AppTextSize.entries[index])
+            }
+        )
+        Text(
+            text = stringResource(R.string.ambasu_text_size_summary),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+            fontSize = 12.sp,
+            color = MiuixTheme.colorScheme.onBackground.copy(alpha = 0.6f)
         )
     }
 }

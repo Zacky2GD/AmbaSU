@@ -30,6 +30,10 @@ bool is_late_load_mode();
 
 bool is_manager();
 
+// AmbaSU23: uncached kernel info read (repair probing); also
+// refreshes the cached info behind is_manager().
+struct ksu_get_info_cmd get_info_fresh();
+
 using p_key_t = char[KSU_MAX_PACKAGE_NAME];
 
 bool set_app_profile(const app_profile *profile);

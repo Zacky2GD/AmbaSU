@@ -55,6 +55,14 @@ object Natives {
     val isManager: Boolean
         external get
 
+    /**
+     * AmbaSU23: uncached kernel probe for the repair flow.
+     * Returns [version, flags]; version > 0 means the kernel driver
+     * answered even if this app is not the crowned manager.
+     * flags bit 1 (KSU_GET_INFO_FLAG_MANAGER) = crowned.
+     */
+    external fun probeKernelInfo(): IntArray
+
     external fun uidShouldUmount(uid: Int): Boolean
 
     /**

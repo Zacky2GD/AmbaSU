@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="ambasu_cat_general">সাধারণ</string>
     <string name="ambasu_cat_theme">থিম</string>
@@ -288,22 +288,26 @@
     <string name="ambasu_music_search_no_local">"%1$s" এর সাথে মেলে এমন কোনো স্থানীয় ট্র্যাক নেই</string>
     <string name="ambasu_np_output">এই ফোন</string>
 
-    <!-- AmbaSU13 -->
+    
     <string name="ambasu_music_auto_lyrics">স্বয়ংক্রিয়ভাবে গানের কথা দেখান</string>
     <string name="ambasu_music_auto_lyrics_summary">Now Playing নিষ্ক্রিয় থাকলে স্বয়ংক্রিয়ভাবে পূর্ণ স্ক্রিনে গানের কথা খুলুন</string>
     <string name="ambasu_np_lyrics_by">গানের কথা: %1$s</string>
     <string name="ambasu_loading_title">লোডিং অ্যানিমেশন</string>
     <string name="ambasu_loading_summary">স্টার্টআপ স্প্ল্যাশে এবং গান লোড হওয়ার সময় দেখানো হয়</string>
     <string name="ambasu_loading_original">আসল</string>
-    <string name="ambasu_loading_image">কাস্টম ছবি</string>
-    <string name="ambasu_loading_gif">কাস্টম GIF</string>
-    <string name="ambasu_loading_video">কাস্টম ভিডিও</string>
+    <string name="ambasu_loading_image">ছবি</string>
+    <string name="ambasu_loading_gif">GIF</string>
+    <string name="ambasu_loading_video">ভিডিও</string>
     <string name="ambasu_loading_pick_image">ছবি বাছুন</string>
     <string name="ambasu_loading_pick_gif">GIF বাছুন</string>
     <string name="ambasu_loading_pick_video">ভিডিও বাছুন</string>
     <string name="ambasu_loading_current">বর্তমান: %1$s</string>
     <string name="ambasu_loading_updated">লোডিং অ্যানিমেশন আপডেট হয়েছে</string>
     <string name="ambasu_loading_failed">ফাইলটি লোড করা যায়নি</string>
+    <string name="ambasu_loading_text_size">লেখার আকার</string>
+    <string name="ambasu_loading_text_small">ছোট</string>
+    <string name="ambasu_loading_text_default">ডিফল্ট</string>
+    <string name="ambasu_loading_text_large">বড়</string>
     <string name="ambasu_np_share">শেয়ার করুন</string>
     <string name="ambasu_np_lyrics_source">গানের কথার উৎস বদলান</string>
     <string name="ambasu_np_translation">অনুবাদ দেখান</string>
@@ -317,7 +321,7 @@
     <string name="ambasu_search_filter_albums">অ্যালবাম</string>
     <string name="ambasu_search_filter_artists">শিল্পী</string>
 
-    <!-- AmbaSU15: Play Integrity status checker (read-only) -->
+    
     <string name="ambasu_integrity_title">Play Integrity</string>
     <string name="ambasu_integrity_summary">ডিভাইসের অখণ্ডতার রায় যাচাই করুন (শুধু পড়া)</string>
     <string name="ambasu_integrity_desc">Requests a Play Integrity verdict token from Google Play services and shows the request result plus the device environment facts behind the verdict. This checker only reads — it never spoofs or alters verdicts.</string>
@@ -376,7 +380,7 @@
     <string name="ambasu_integrity_project_current">বর্তমান প্রকল্প: %1$s</string>
     <string name="ambasu_integrity_setup_title">ক্লাউড প্রকল্প সেট আপ করুন</string>
     <string name="ambasu_integrity_setup_step1">1. console.cloud.google.com-এ একটি ফ্রি Google Cloud প্রকল্প তৈরি করুন</string>
-    <string name="ambasu_integrity_setup_step2">2. ওই প্রকল্পের জন্য &quot;Play Integrity API&quot; চালু করুন</string>
+    <string name="ambasu_integrity_setup_step2">2. ওই প্রকল্পের জন্য "Play Integrity API" চালু করুন</string>
     <string name="ambasu_integrity_setup_step3">3. উপরে প্রকল্প নম্বর (শুধু অঙ্ক) বসিয়ে সংরক্ষণ চাপুন</string>
     <string name="ambasu_integrity_setup_note">এই অ্যাপ Play Console দিয়ে বিতরণ হয় না, তাই অ্যাপ-শনাক্তকরণের রায় অনির্ধারিত থাকতে পারে। ডিভাইসের রায় তবু অর্থবহ।</string>
     <string name="ambasu_integrity_need_project">পরীক্ষা চালাতে উপরে ক্লাউড প্রকল্প নম্বর যোগ করুন।</string>
@@ -425,4 +429,77 @@
     <string name="ambasu_onboard_music_title">মিউজিক, বিল্ট-ইন</string>
     <string name="ambasu_onboard_music_sub">সিঙ্ক করা লিরিক্স, ক্রসফেড আর ব্যাকগ্রাউন্ড প্লেব্যাকসহ লোকাল ফাইল ও YouTube Music - আলাদা প্লেয়ার অ্যাপ লাগবে না।</string>
     <string name="ambasu_onboard_root_title">রুট থাকে KernelSU-Next</string>
+
+    
+    <string name="ambasu_conflict_check">দ্বন্দ্ব পরীক্ষা করুন</string>
+    <string name="ambasu_conflict_title">মডিউল দ্বন্দ্ব</string>
+    <string name="ambasu_conflict_scanning">মডিউল স্ক্যান হচ্ছে...</string>
+    <string name="ambasu_conflict_rescan">আবার পরীক্ষা করুন</string>
+    <string name="ambasu_conflict_summary">%1$s, %2$s, %3$s</string>
+    <plurals name="ambasu_conflict_error_count">
+        <item quantity="one">%d ত্রুটি</item>
+        <item quantity="other">%d ত্রুটি</item>
+    </plurals>
+    <plurals name="ambasu_conflict_warning_count">
+        <item quantity="one">%d সতর্কতা</item>
+        <item quantity="other">%d সতর্কতা</item>
+    </plurals>
+    <plurals name="ambasu_conflict_note_count">
+        <item quantity="one">%d নোট</item>
+        <item quantity="other">%d নোট</item>
+    </plurals>
+    <string name="ambasu_conflict_checked">%1$d মডিউল পরীক্ষা হয়েছে</string>
+    <string name="ambasu_conflict_mode">মাউন্ট মোড: %1$s</string>
+    <string name="ambasu_conflict_clear_title">কোনো দ্বন্দ্ব পাওয়া যায়নি</string>
+    <string name="ambasu_conflict_clear_desc">আপনার সক্রিয় মডিউলগুলো একে অপরের বা মাউন্ট ইঞ্জিনের সঙ্গে দ্বন্দ্ব করে না।</string>
+    <string name="ambasu_conflict_no_root">মডিউলের অবস্থা পড়া যায়নি। রুট অ্যাক্সেস দেওয়া আছে কিনা নিশ্চিত করুন, তারপর আবার পরীক্ষা করুন।</string>
+    <string name="ambasu_conflict_sev_error">ত্রুটি</string>
+    <string name="ambasu_conflict_sev_warning">সতর্কতা</string>
+    <string name="ambasu_conflict_sev_info">নোট</string>
+    <string name="ambasu_conflict_modules">মডিউল: %1$s</string>
+    <string name="ambasu_conflict_files">ফাইল: %1$s</string>
+    <string name="ambasu_conflict_files_more">এবং আরও %1$d ফাইল</string>
+    <string name="ambasu_conflict_fix">প্রস্তাবিত সমাধান: %1$s</string>
+    <string name="ambasu_conflict_t_metamodules">একাধিক মেটামডিউল</string>
+    <string name="ambasu_conflict_t_overlap">মডিউলগুলো একই ফাইল প্রতিস্থাপন করে</string>
+    <string name="ambasu_conflict_t_selfmount_early">মডিউল বুটের সময় নিজেই ফাইল মাউন্ট করে</string>
+    <string name="ambasu_conflict_t_selfmount_late">মডিউল বুটের পরে নিজেই ফাইল মাউন্ট করে</string>
+    <string name="ambasu_conflict_t_zygisk">একাধিক Zygisk বাস্তবায়ন</string>
+    <string name="ambasu_conflict_t_never_mounts">মডিউলের ফাইল কখনো মাউন্ট হবে না</string>
+    <string name="ambasu_conflict_t_no_protector">বুটলুপ সুরক্ষা নেই</string>
+    <string name="ambasu_conflict_t_remove">মডিউল মুছে ফেলার অপেক্ষায়</string>
+    <string name="ambasu_conflict_t_duplicate">ডুপ্লিকেট মডিউল id</string>
+    <string name="ambasu_conflict_t_id_mismatch">মডিউল id মেলে না</string>
+    <string name="ambasu_conflict_t_blocking">ধীর বা ব্লকিং বুট স্ক্রিপ্ট</string>
+    <string name="ambasu_conflict_d_metamodules">শুধু একটি মেটামডিউল মডিউল মাউন্ট নিয়ন্ত্রণ করতে পারে। একাধিক ইনস্টল থাকলে কোনটি জিতবে তা অনুমান করা যায় না এবং মডিউল ভুলভাবে মাউন্ট হতে পারে বা একেবারেই না হতে পারে।</string>
+    <string name="ambasu_conflict_d_overlap">এই মডিউলগুলো একই সিস্টেম ফাইল দেয়। বুটের সময় শুধু একটি সংস্করণ জিততে পারে, তাই অন্য মডিউলের পরিবর্তন নীরবে উপেক্ষা করা হয় এবং আপডেটের পর আচরণ বদলে যেতে পারে।</string>
+    <string name="ambasu_conflict_d_selfmount_early">এই মডিউল মাউন্ট ইঞ্জিনকে এটিকে এড়িয়ে যেতে বলে, তারপর post-fs-data.sh-তে নিজেই ফাইল মাউন্ট করে। এটি Android শুরুর আগে চলে, তাই সেখানে ব্যর্থতা বা আটকে যাওয়া স্প্ল্যাশ স্ক্রিন লুপ করতে পারে এবং ফোন কখনো বুট হবে না।</string>
+    <string name="ambasu_conflict_d_selfmount_late">এই মডিউল মাউন্ট ইঞ্জিনকে এটিকে এড়িয়ে যেতে বলে, তারপর service.sh-তে নিজেই ফাইল মাউন্ট করে। এর মাউন্ট ইঞ্জিনের মাউন্টের সঙ্গে সংঘর্ষ করতে পারে এবং আপডেটের পর হারিয়ে যেতে বা দ্বিগুণ হতে পারে।</string>
+    <string name="ambasu_conflict_d_zygisk">একাধিক Zygisk বাস্তবায়ন সক্রিয়। তারা একই প্রসেসে ইনজেক্ট করে, যা ক্র্যাশ, ভাঙা মডিউল এবং বুট সমস্যা ঘটায়।</string>
+    <string name="ambasu_conflict_d_never_mounts">মাউন্ট মোড মেটামডিউলে সেট করা, কিন্তু কোনো মেটামডিউল ইনস্টল ও সক্রিয় নেই। এই মডিউলের সিস্টেম ফাইল কখনো মাউন্ট হয় না, তাই মডিউল কিছুই করে না।</string>
+    <string name="ambasu_conflict_d_no_protector">OverlayFS মাউন্ট মোড সক্রিয় এবং কোনো বুটলুপ সুরক্ষা মডিউল সক্রিয় নেই। কোনো মডিউল বুট ভাঙলে কিছুই এটিকে স্বয়ংক্রিয়ভাবে নিষ্ক্রিয় করবে না এবং ফোন স্প্ল্যাশ স্ক্রিনে লুপ করতে পারে।</string>
+    <string name="ambasu_conflict_d_remove">এই মডিউল মুছে ফেলার জন্য চিহ্নিত। এটি এখন মাউন্ট বন্ধ করে এবং পরের রিবুটে মুছে যায়।</string>
+    <string name="ambasu_conflict_d_duplicate">দুটি মডিউল ফোল্ডার একই মডিউল id দাবি করে। ম্যানেজার ও মাউন্ট ইঞ্জিন তাদের আলাদা করতে পারে না, তাই টগল ও আপডেট ভুল মডিউলে লাগতে পারে।</string>
+    <string name="ambasu_conflict_d_id_mismatch">module.prop-এর id মডিউল ফোল্ডারের নামের সঙ্গে মেলে না। আপডেট ও টগল ভুল মডিউলে লাগতে পারে।</string>
+    <string name="ambasu_conflict_d_blocking">এই মডিউলের post-fs-data.sh প্রাথমিক বুটের সময় অনেকক্ষণ অপেক্ষা করে বা লুপ করে। এর পরের সবকিছুও অপেক্ষা করে, তাই বুট ধীর হয় বা স্প্ল্যাশ স্ক্রিনে আটকে যায়।</string>
+    <string name="ambasu_conflict_f_metamodules">শুধু একটি মেটামডিউল সক্রিয় রাখুন এবং বাকিগুলো আনইনস্টল করুন।</string>
+    <string name="ambasu_conflict_f_overlap">একটি মডিউল নিষ্ক্রিয় করুন, বা একটি থেকে ভাগ করা ফাইলগুলো সরান।</string>
+    <string name="ambasu_conflict_f_selfmount_early">মডিউল আপডেট করুন যাতে মাউন্ট ইঞ্জিন এর ফাইল মাউন্ট করে (skip_mount নেই, post-fs-data.sh-তে mount কমান্ড নেই), বা রিবুটের আগে এটি নিষ্ক্রিয় করুন।</string>
+    <string name="ambasu_conflict_f_selfmount_late">মডিউল আপডেট করুন যাতে মাউন্ট ইঞ্জিন এর ফাইল মাউন্ট করে, বা এটি নিষ্ক্রিয় করুন।</string>
+    <string name="ambasu_conflict_f_zygisk">শুধু একটি Zygisk বাস্তবায়ন সক্রিয় রাখুন এবং বাকিগুলো নিষ্ক্রিয় করুন।</string>
+    <string name="ambasu_conflict_f_never_mounts">একটি মেটামডিউল ইনস্টল ও সক্রিয় করুন, বা সেটিংসে মাউন্ট মোড OverlayFS বা Magic Mount-এ বদলান।</string>
+    <string name="ambasu_conflict_f_no_protector">OverlayFS দিয়ে রিবুটের আগে একটি বুটলুপ সুরক্ষা মডিউল ইনস্টল ও সক্রিয় করুন।</string>
+    <string name="ambasu_conflict_f_remove">মুছে ফেলা শেষ করতে রিবুট করুন, বা মডিউল স্ক্রিন থেকে মডিউলটি পুনরুদ্ধার করুন।</string>
+    <string name="ambasu_conflict_f_duplicate">ডুপ্লিকেট id-সহ মডিউলগুলোর একটি আনইনস্টল করুন।</string>
+    <string name="ambasu_conflict_f_id_mismatch">মডিউল পুনরায় ইনস্টল করুন যাতে ফোল্ডারের নাম ও module.prop id মেলে।</string>
+    <string name="ambasu_conflict_f_blocking">মডিউল আপডেট করুন, বা দীর্ঘ অপেক্ষা post-fs-data.sh থেকে service.sh-তে সরান।</string>
+<string name="ambasu_repair_button">মেরামত</string><string name="ambasu_repair_title">KernelSU মেরামত</string><string name="ambasu_repair_explain">AmbaSU তার ম্যানেজার মুকুট হারিয়েছে, তাই কার্নেল এই অ্যাপটিকে চিনতে পারে না। মেরামত ডেমন পুনরায় ইনস্টল ও যাচাই করে এবং অন্য ম্যানেজার অ্যাপ ছাড়াই মুকুট পুনরুদ্ধার করে।</string><string name="ambasu_repair_probing">ডেমন ও মুকুটের অবস্থা পরীক্ষা করা হচ্ছে...</string><string name="ambasu_repair_kernel_present">কার্নেল ড্রাইভার: উপস্থিত</string><string name="ambasu_repair_kernel_absent">কার্নেল ড্রাইভার: সনাক্ত হয়নি</string><string name="ambasu_repair_crown_ok">ম্যানেজার মুকুট: সক্রিয়</string><string name="ambasu_repair_crown_lost">ম্যানেজার মুকুট: হারিয়ে গেছে</string><string name="ambasu_repair_daemon_ok">ডেমন ফাইল: সুস্থ</string><string name="ambasu_repair_daemon_bad">ডেমন ফাইল: পুনরায় ইনস্টল প্রয়োজন</string><string name="ambasu_repair_daemon_unknown">ডেমন ফাইল: অজানা (রুট শেল নেই)</string><string name="ambasu_repair_run">এখনই মেরামত করুন</string><string name="ambasu_repair_running">মেরামত করা হচ্ছে...</string><string name="ambasu_repair_done_ok">মেরামত সম্পূর্ণ। KernelSU আবার কাজ করছে।</string><string name="ambasu_repair_done_reboot">মেরামত প্রস্তুত। শেষ করতে রিবুট করুন: ডেমন বুটের সময় AmbaSU-কে আবার মুকুট পরায়।</string><string name="ambasu_repair_reboot_now">এখনই রিবুট করুন</string><string name="ambasu_repair_reboot_manual">মেরামত শেষ করতে ফোনটি ম্যানুয়ালি রিস্টার্ট করুন।</string><string name="ambasu_repair_failed">মেরামত এখানে শেষ করা যায়নি। একবার রিবুট করুন; থাকলে ইনস্টল খুলুন।</string><string name="ambasu_repair_open_install">ইনস্টল খুলুন</string><string name="ambasu_repair_close">বন্ধ করুন</string>    <string name="ambasu_lsposed_credit">Theme and fixes merged from LSPosed manager — thanks to the LSPosed Developers</string>
+    <string name="ambasu_splash_tagline">KernelSU-Next manager fork</string>
+    <string name="ambasu_transition_blur">ব্লার মর্ফ</string>
+    <string name="ambasu_transition_blur_summary">স্ক্রিনগুলো LSPosed-এর মতো ব্লার হয়ে বদলায়</string>
+    <string name="ambasu_text_size">টেক্সটের আকার</string>
+    <string name="ambasu_text_size_summary">কমপ্যাক্ট LSPosed-এর ঘনত্বের সাথে মেলে। পুরো অ্যাপে প্রযোজ্য।</string>
+    <string name="ambasu_text_compact">কমপ্যাক্ট</string>
+    <string name="ambasu_text_standard">স্ট্যান্ডার্ড</string>
+    <string name="ambasu_text_large">বড়</string>
 </resources>

@@ -36,6 +36,7 @@ mod lkm_image;
 mod lkm_image_btf;
 #[cfg(target_os = "android")]
 mod magic_mount;
+mod manager_crown;
 #[cfg(target_os = "android")]
 mod metamodule;
 #[cfg(target_os = "android")]

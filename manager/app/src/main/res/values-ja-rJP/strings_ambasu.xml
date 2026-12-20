@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="ambasu_cat_general">一般</string>
     <string name="ambasu_cat_theme">テーマ</string>
@@ -288,22 +288,26 @@
     <string name="ambasu_music_search_no_local">"%1$s" に一致するローカル曲はありません</string>
     <string name="ambasu_np_output">この端末</string>
 
-    <!-- AmbaSU13 -->
+    
     <string name="ambasu_music_auto_lyrics">歌詞を自動表示</string>
     <string name="ambasu_music_auto_lyrics_summary">再生画面が待機中になったら歌詞を自動で全画面表示</string>
     <string name="ambasu_np_lyrics_by">歌詞提供: %1$s</string>
     <string name="ambasu_loading_title">読み込みアニメーション</string>
     <string name="ambasu_loading_summary">起動時と音楽の読み込み中に表示されます</string>
     <string name="ambasu_loading_original">オリジナル</string>
-    <string name="ambasu_loading_image">カスタム画像</string>
-    <string name="ambasu_loading_gif">カスタムGIF</string>
-    <string name="ambasu_loading_video">カスタム動画</string>
+    <string name="ambasu_loading_image">画像</string>
+    <string name="ambasu_loading_gif">GIF</string>
+    <string name="ambasu_loading_video">動画</string>
     <string name="ambasu_loading_pick_image">画像を選択</string>
     <string name="ambasu_loading_pick_gif">GIFを選択</string>
     <string name="ambasu_loading_pick_video">動画を選択</string>
     <string name="ambasu_loading_current">現在: %1$s</string>
     <string name="ambasu_loading_updated">読み込みアニメーションを更新しました</string>
     <string name="ambasu_loading_failed">そのファイルを読み込めませんでした</string>
+    <string name="ambasu_loading_text_size">文字サイズ</string>
+    <string name="ambasu_loading_text_small">小</string>
+    <string name="ambasu_loading_text_default">標準</string>
+    <string name="ambasu_loading_text_large">大</string>
     <string name="ambasu_np_share">共有</string>
     <string name="ambasu_np_lyrics_source">歌詞ソースを切り替え</string>
     <string name="ambasu_np_translation">翻訳を表示</string>
@@ -317,7 +321,7 @@
     <string name="ambasu_search_filter_albums">アルバム</string>
     <string name="ambasu_search_filter_artists">アーティスト</string>
 
-    <!-- AmbaSU15: Play Integrity status checker (read-only) -->
+    
     <string name="ambasu_integrity_title">Play Integrity</string>
     <string name="ambasu_integrity_summary">デバイス整合性判定を確認（読み取り専用）</string>
     <string name="ambasu_integrity_desc">Requests a Play Integrity verdict token from Google Play services and shows the request result plus the device environment facts behind the verdict. This checker only reads — it never spoofs or alters verdicts.</string>
@@ -425,4 +429,74 @@
     <string name="ambasu_onboard_music_title">音楽を内蔵</string>
     <string name="ambasu_onboard_music_sub">ローカルファイルと YouTube Music を、同期歌詞・クロスフェード・バックグラウンド再生で。追加のプレーヤーアプリは不要です。</string>
     <string name="ambasu_onboard_root_title">Root は KernelSU-Next のまま</string>
+
+    
+    <string name="ambasu_conflict_check">競合をチェック</string>
+    <string name="ambasu_conflict_title">モジュールの競合</string>
+    <string name="ambasu_conflict_scanning">モジュールをスキャン中...</string>
+    <string name="ambasu_conflict_rescan">再チェック</string>
+    <string name="ambasu_conflict_summary">%1$s、%2$s、%3$s</string>
+    <plurals name="ambasu_conflict_error_count">
+        <item quantity="other">エラー %d 件</item>
+    </plurals>
+    <plurals name="ambasu_conflict_warning_count">
+        <item quantity="other">警告 %d 件</item>
+    </plurals>
+    <plurals name="ambasu_conflict_note_count">
+        <item quantity="other">注記 %d 件</item>
+    </plurals>
+    <string name="ambasu_conflict_checked">%1$d 個のモジュールをチェック</string>
+    <string name="ambasu_conflict_mode">マウントモード: %1$s</string>
+    <string name="ambasu_conflict_clear_title">競合は見つかりませんでした</string>
+    <string name="ambasu_conflict_clear_desc">有効なモジュール同士やマウントエンジンとの競合はありません。</string>
+    <string name="ambasu_conflict_no_root">モジュールの状態を読み取れませんでした。root アクセスが許可されていることを確認して、再チェックしてください。</string>
+    <string name="ambasu_conflict_sev_error">エラー</string>
+    <string name="ambasu_conflict_sev_warning">警告</string>
+    <string name="ambasu_conflict_sev_info">注記</string>
+    <string name="ambasu_conflict_modules">モジュール: %1$s</string>
+    <string name="ambasu_conflict_files">ファイル: %1$s</string>
+    <string name="ambasu_conflict_files_more">他 %1$d 件のファイル</string>
+    <string name="ambasu_conflict_fix">推奨される修正: %1$s</string>
+    <string name="ambasu_conflict_t_metamodules">複数のメタモジュール</string>
+    <string name="ambasu_conflict_t_overlap">モジュールが同じファイルを置き換えています</string>
+    <string name="ambasu_conflict_t_selfmount_early">モジュールが起動時に自分でファイルをマウントします</string>
+    <string name="ambasu_conflict_t_selfmount_late">モジュールが起動後に自分でファイルをマウントします</string>
+    <string name="ambasu_conflict_t_zygisk">複数の Zygisk 実装</string>
+    <string name="ambasu_conflict_t_never_mounts">モジュールのファイルは決してマウントされません</string>
+    <string name="ambasu_conflict_t_no_protector">ブートループ保護がありません</string>
+    <string name="ambasu_conflict_t_remove">モジュールは削除待ちです</string>
+    <string name="ambasu_conflict_t_duplicate">モジュール id の重複</string>
+    <string name="ambasu_conflict_t_id_mismatch">モジュール id が一致しません</string>
+    <string name="ambasu_conflict_t_blocking">遅い、またはブロックする起動スクリプト</string>
+    <string name="ambasu_conflict_d_metamodules">モジュールのマウントを制御できるメタモジュールは 1 つだけです。複数インストールされていると、どれが勝つか予測できず、モジュールが誤ってマウントされたり、まったくマウントされなかったりします。</string>
+    <string name="ambasu_conflict_d_overlap">これらのモジュールは同じシステムファイルを提供しています。起動時に勝てるのは 1 つのバージョンだけなので、もう一方のモジュールの変更は黙って無視され、更新後に動作が変わることがあります。</string>
+    <string name="ambasu_conflict_d_selfmount_early">このモジュールはマウントエンジンにスキップを指示し、post-fs-data.sh で自分でファイルをマウントします。これは Android の起動前に実行されるため、そこで失敗や停止が起きるとスプラッシュ画面がループし、端末が起動しなくなります。</string>
+    <string name="ambasu_conflict_d_selfmount_late">このモジュールはマウントエンジンにスキップを指示し、service.sh で自分でファイルをマウントします。そのマウントはエンジンのマウントと衝突し、更新後に消えたり重複したりすることがあります。</string>
+    <string name="ambasu_conflict_d_zygisk">複数の Zygisk 実装が有効になっています。同じプロセスに注入するため、クラッシュやモジュールの破損、起動の問題を引き起こします。</string>
+    <string name="ambasu_conflict_d_never_mounts">マウントモードはメタモジュールに設定されていますが、インストールされ有効なメタモジュールがありません。このモジュールのシステムファイルは決してマウントされないため、モジュールは何もしません。</string>
+    <string name="ambasu_conflict_d_no_protector">OverlayFS マウントモードが有効で、ブートループ保護モジュールが有効になっていません。モジュールが起動を壊しても自動で無効化されず、端末がスプラッシュ画面でループすることがあります。</string>
+    <string name="ambasu_conflict_d_remove">このモジュールは削除対象にマークされています。今すぐマウントを停止し、次回再起動時に削除されます。</string>
+    <string name="ambasu_conflict_d_duplicate">2 つのモジュールフォルダが同じモジュール id を主張しています。マネージャーとマウントエンジンは区別できないため、トグルや更新が誤ったモジュールに作用することがあります。</string>
+    <string name="ambasu_conflict_d_id_mismatch">module.prop の id がモジュールフォルダ名と一致しません。更新やトグルが誤ったモジュールに作用することがあります。</string>
+    <string name="ambasu_conflict_d_blocking">このモジュールの post-fs-data.sh は起動初期に長時間待機したりループしたりします。後続のすべても待つため、起動が遅くなったりスプラッシュ画面で止まったりします。</string>
+    <string name="ambasu_conflict_f_metamodules">メタモジュールは 1 つだけ有効にし、他はアンインストールしてください。</string>
+    <string name="ambasu_conflict_f_overlap">一方のモジュールを無効にするか、共有ファイルをどちらかから削除してください。</string>
+    <string name="ambasu_conflict_f_selfmount_early">マウントエンジンがファイルをマウントするようモジュールを更新する（skip_mount なし、post-fs-data.sh に mount コマンドなし）か、再起動前に無効にしてください。</string>
+    <string name="ambasu_conflict_f_selfmount_late">マウントエンジンがファイルをマウントするようモジュールを更新するか、無効にしてください。</string>
+    <string name="ambasu_conflict_f_zygisk">Zygisk 実装は 1 つだけ有効にし、他は無効にしてください。</string>
+    <string name="ambasu_conflict_f_never_mounts">メタモジュールをインストールして有効にするか、設定でマウントモードを OverlayFS または Magic Mount に切り替えてください。</string>
+    <string name="ambasu_conflict_f_no_protector">OverlayFS で再起動する前に、ブートループ保護モジュールをインストールして有効にしてください。</string>
+    <string name="ambasu_conflict_f_remove">再起動して削除を完了するか、モジュール画面からモジュールを復元してください。</string>
+    <string name="ambasu_conflict_f_duplicate">重複した id を持つモジュールの一方をアンインストールしてください。</string>
+    <string name="ambasu_conflict_f_id_mismatch">フォルダ名と module.prop の id が一致するようモジュールを再インストールしてください。</string>
+    <string name="ambasu_conflict_f_blocking">モジュールを更新するか、長い待機を post-fs-data.sh から service.sh に移してください。</string>
+<string name="ambasu_repair_button">修復</string><string name="ambasu_repair_title">KernelSU を修復</string><string name="ambasu_repair_explain">AmbaSU はマネージャーの冠を失ったため、カーネルがこのアプリを認識しません。修復ではデーモンを再インストールして検証し、別のマネージャーアプリなしで冠を復元します。</string><string name="ambasu_repair_probing">デーモンと冠の状態を確認中...</string><string name="ambasu_repair_kernel_present">カーネルドライバー: 存在</string><string name="ambasu_repair_kernel_absent">カーネルドライバー: 未検出</string><string name="ambasu_repair_crown_ok">マネージャーの冠: 有効</string><string name="ambasu_repair_crown_lost">マネージャーの冠: 喪失</string><string name="ambasu_repair_daemon_ok">デーモンファイル: 正常</string><string name="ambasu_repair_daemon_bad">デーモンファイル: 再インストールが必要</string><string name="ambasu_repair_daemon_unknown">デーモンファイル: 不明（rootシェルなし）</string><string name="ambasu_repair_run">今すぐ修復</string><string name="ambasu_repair_running">修復中...</string><string name="ambasu_repair_done_ok">修復完了。KernelSU が再び動作しています。</string><string name="ambasu_repair_done_reboot">修復の準備完了。完了するには再起動してください。デーモンが起動時に AmbaSU を再び冠します。</string><string name="ambasu_repair_reboot_now">今すぐ再起動</string><string name="ambasu_repair_reboot_manual">修復を完了するには、電話を手動で再起動してください。</string><string name="ambasu_repair_failed">ここでは修復を完了できませんでした。一度再起動し、それでも続く場合はインストールを開いてください。</string><string name="ambasu_repair_open_install">インストールを開く</string><string name="ambasu_repair_close">閉じる</string>    <string name="ambasu_lsposed_credit">LSPosedマネージャーのテーマと修正を統合 — LSPosed開発者の皆様に感謝します</string>
+    <string name="ambasu_splash_tagline">KernelSU-Next manager fork</string>
+    <string name="ambasu_transition_blur">ブラーモーフ</string>
+    <string name="ambasu_transition_blur_summary">LSPosedのように画面がぼやけて切り替わります</string>
+    <string name="ambasu_text_size">文字サイズ</string>
+    <string name="ambasu_text_size_summary">コンパクトはLSPosedの密度に合わせます。アプリ全体に適用。</string>
+    <string name="ambasu_text_compact">コンパクト</string>
+    <string name="ambasu_text_standard">標準</string>
+    <string name="ambasu_text_large">大</string>
 </resources>

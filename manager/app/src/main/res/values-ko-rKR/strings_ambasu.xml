@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="ambasu_cat_general">일반</string>
     <string name="ambasu_cat_theme">테마</string>
@@ -288,22 +288,26 @@
     <string name="ambasu_music_search_no_local">"%1$s"와 일치하는 로컬 트랙이 없습니다</string>
     <string name="ambasu_np_output">이 기기</string>
 
-    <!-- AmbaSU13 -->
+    
     <string name="ambasu_music_auto_lyrics">가사 자동 표시</string>
     <string name="ambasu_music_auto_lyrics_summary">재생 화면이 대기 상태일 때 가사를 자동으로 전체 화면으로 열기</string>
     <string name="ambasu_np_lyrics_by">가사 제공: %1$s</string>
     <string name="ambasu_loading_title">로딩 애니메이션</string>
     <string name="ambasu_loading_summary">시작 화면과 음악 로딩 중에 표시됩니다</string>
     <string name="ambasu_loading_original">기본</string>
-    <string name="ambasu_loading_image">사용자 이미지</string>
-    <string name="ambasu_loading_gif">사용자 GIF</string>
-    <string name="ambasu_loading_video">사용자 동영상</string>
+    <string name="ambasu_loading_image">이미지</string>
+    <string name="ambasu_loading_gif">GIF</string>
+    <string name="ambasu_loading_video">동영상</string>
     <string name="ambasu_loading_pick_image">이미지 선택</string>
     <string name="ambasu_loading_pick_gif">GIF 선택</string>
     <string name="ambasu_loading_pick_video">동영상 선택</string>
     <string name="ambasu_loading_current">현재: %1$s</string>
     <string name="ambasu_loading_updated">로딩 애니메이션이 업데이트되었습니다</string>
     <string name="ambasu_loading_failed">해당 파일을 불러올 수 없습니다</string>
+    <string name="ambasu_loading_text_size">텍스트 크기</string>
+    <string name="ambasu_loading_text_small">작게</string>
+    <string name="ambasu_loading_text_default">기본</string>
+    <string name="ambasu_loading_text_large">크게</string>
     <string name="ambasu_np_share">공유</string>
     <string name="ambasu_np_lyrics_source">가사 소스 전환</string>
     <string name="ambasu_np_translation">번역 표시</string>
@@ -317,7 +321,7 @@
     <string name="ambasu_search_filter_albums">앨범</string>
     <string name="ambasu_search_filter_artists">아티스트</string>
 
-    <!-- AmbaSU15: Play Integrity status checker (read-only) -->
+    
     <string name="ambasu_integrity_title">Play Integrity</string>
     <string name="ambasu_integrity_summary">기기 무결성 판정 확인(읽기 전용)</string>
     <string name="ambasu_integrity_desc">Requests a Play Integrity verdict token from Google Play services and shows the request result plus the device environment facts behind the verdict. This checker only reads — it never spoofs or alters verdicts.</string>
@@ -376,7 +380,7 @@
     <string name="ambasu_integrity_project_current">현재 프로젝트: %1$s</string>
     <string name="ambasu_integrity_setup_title">클라우드 프로젝트 설정</string>
     <string name="ambasu_integrity_setup_step1">1. console.cloud.google.com에서 무료 Google Cloud 프로젝트 만들기</string>
-    <string name="ambasu_integrity_setup_step2">2. 해당 프로젝트에서 &quot;Play Integrity API&quot; 활성화</string>
+    <string name="ambasu_integrity_setup_step2">2. 해당 프로젝트에서 "Play Integrity API" 활성화</string>
     <string name="ambasu_integrity_setup_step3">3. 위에 프로젝트 번호(숫자만)를 붙여넣고 저장을 누르세요</string>
     <string name="ambasu_integrity_setup_note">이 앱은 Play Console로 배포되지 않아 앱 인식 판정이 미평가로 나올 수 있습니다. 기기 판정은 여전히 의미가 있습니다.</string>
     <string name="ambasu_integrity_need_project">검사를 실행하려면 위에 클라우드 프로젝트 번호를 추가하세요.</string>
@@ -425,4 +429,74 @@
     <string name="ambasu_onboard_music_title">음악, 내장</string>
     <string name="ambasu_onboard_music_sub">동기화 가사, 크로스페이드, 백그라운드 재생을 갖춘 로컬 파일과 YouTube Music - 별도 플레이어 앱이 필요 없습니다.</string>
     <string name="ambasu_onboard_root_title">루트는 KernelSU-Next 그대로</string>
+
+    
+    <string name="ambasu_conflict_check">충돌 검사</string>
+    <string name="ambasu_conflict_title">모듈 충돌</string>
+    <string name="ambasu_conflict_scanning">모듈 검사 중...</string>
+    <string name="ambasu_conflict_rescan">다시 검사</string>
+    <string name="ambasu_conflict_summary">%1$s, %2$s, %3$s</string>
+    <plurals name="ambasu_conflict_error_count">
+        <item quantity="other">오류 %d개</item>
+    </plurals>
+    <plurals name="ambasu_conflict_warning_count">
+        <item quantity="other">경고 %d개</item>
+    </plurals>
+    <plurals name="ambasu_conflict_note_count">
+        <item quantity="other">참고 %d개</item>
+    </plurals>
+    <string name="ambasu_conflict_checked">모듈 %1$d개 검사됨</string>
+    <string name="ambasu_conflict_mode">마운트 모드: %1$s</string>
+    <string name="ambasu_conflict_clear_title">충돌이 없습니다</string>
+    <string name="ambasu_conflict_clear_desc">활성화된 모듈이 서로 또는 마운트 엔진과 충돌하지 않습니다.</string>
+    <string name="ambasu_conflict_no_root">모듈 상태를 읽을 수 없습니다. 루트 액세스가 허용됐는지 확인한 뒤 다시 검사하세요.</string>
+    <string name="ambasu_conflict_sev_error">오류</string>
+    <string name="ambasu_conflict_sev_warning">경고</string>
+    <string name="ambasu_conflict_sev_info">참고</string>
+    <string name="ambasu_conflict_modules">모듈: %1$s</string>
+    <string name="ambasu_conflict_files">파일: %1$s</string>
+    <string name="ambasu_conflict_files_more">외 파일 %1$d개</string>
+    <string name="ambasu_conflict_fix">권장 수정: %1$s</string>
+    <string name="ambasu_conflict_t_metamodules">메타모듈이 여러 개입니다</string>
+    <string name="ambasu_conflict_t_overlap">모듈이 같은 파일을 교체합니다</string>
+    <string name="ambasu_conflict_t_selfmount_early">모듈이 부팅 시 스스로 파일을 마운트합니다</string>
+    <string name="ambasu_conflict_t_selfmount_late">모듈이 부팅 후 스스로 파일을 마운트합니다</string>
+    <string name="ambasu_conflict_t_zygisk">Zygisk 구현이 여러 개입니다</string>
+    <string name="ambasu_conflict_t_never_mounts">모듈 파일이 절대 마운트되지 않습니다</string>
+    <string name="ambasu_conflict_t_no_protector">부트루프 보호가 없습니다</string>
+    <string name="ambasu_conflict_t_remove">모듈 삭제 대기 중</string>
+    <string name="ambasu_conflict_t_duplicate">모듈 id 중복</string>
+    <string name="ambasu_conflict_t_id_mismatch">모듈 id 불일치</string>
+    <string name="ambasu_conflict_t_blocking">느리거나 차단하는 부팅 스크립트</string>
+    <string name="ambasu_conflict_d_metamodules">모듈 마운트를 제어할 수 있는 메타모듈은 하나뿐입니다. 여러 개 설치되면 어느 것이 이길지 예측할 수 없고, 모듈이 잘못 마운트되거나 전혀 마운트되지 않을 수 있습니다.</string>
+    <string name="ambasu_conflict_d_overlap">이 모듈들은 같은 시스템 파일을 제공합니다. 부팅 시 하나의 버전만 이길 수 있어 다른 모듈의 변경 사항은 조용히 무시되고, 업데이트 후 동작이 바뀔 수 있습니다.</string>
+    <string name="ambasu_conflict_d_selfmount_early">이 모듈은 마운트 엔진에게 자신을 건너뛰라고 한 뒤 post-fs-data.sh에서 스스로 파일을 마운트합니다. 이는 Android가 시작되기 전에 실행되므로, 거기서 실패하거나 멈추면 스플래시 화면이 반복되고 휴대폰이 부팅되지 않습니다.</string>
+    <string name="ambasu_conflict_d_selfmount_late">이 모듈은 마운트 엔진에게 자신을 건너뛰라고 한 뒤 service.sh에서 스스로 파일을 마운트합니다. 그 마운트는 엔진의 마운트와 충돌할 수 있고 업데이트 후 사라지거나 중복될 수 있습니다.</string>
+    <string name="ambasu_conflict_d_zygisk">Zygisk 구현이 두 개 이상 활성화돼 있습니다. 같은 프로세스에 주입되므로 충돌, 모듈 손상, 부팅 문제를 일으킵니다.</string>
+    <string name="ambasu_conflict_d_never_mounts">마운트 모드가 메타모듈로 설정됐지만 설치·활성화된 메타모듈이 없습니다. 이 모듈의 시스템 파일은 절대 마운트되지 않으므로 모듈은 아무 일도 하지 않습니다.</string>
+    <string name="ambasu_conflict_d_no_protector">OverlayFS 마운트 모드가 활성화됐고 부트루프 보호 모듈이 활성화되지 않았습니다. 모듈이 부팅을 망가뜨려도 자동으로 비활성화되지 않아 휴대폰이 스플래시 화면에서 반복될 수 있습니다.</string>
+    <string name="ambasu_conflict_d_remove">이 모듈은 삭제 대상으로 표시됐습니다. 지금 마운트가 중단되고 다음 재부팅 시 삭제됩니다.</string>
+    <string name="ambasu_conflict_d_duplicate">두 모듈 폴더가 같은 모듈 id를 주장합니다. 관리자와 마운트 엔진은 이를 구분할 수 없어 토글과 업데이트가 잘못된 모듈에 적용될 수 있습니다.</string>
+    <string name="ambasu_conflict_d_id_mismatch">module.prop의 id가 모듈 폴더 이름과 일치하지 않습니다. 업데이트와 토글이 잘못된 모듈에 적용될 수 있습니다.</string>
+    <string name="ambasu_conflict_d_blocking">이 모듈의 post-fs-data.sh는 초기 부팅 중 오래 기다리거나 반복됩니다. 뒤의 모든 것도 기다리므로 부팅이 느려지거나 스플래시 화면에서 멈춥니다.</string>
+    <string name="ambasu_conflict_f_metamodules">메타모듈 하나만 활성화하고 나머지는 제거하세요.</string>
+    <string name="ambasu_conflict_f_overlap">모듈 중 하나를 비활성화하거나, 공유 파일을 한쪽에서 제거하세요.</string>
+    <string name="ambasu_conflict_f_selfmount_early">마운트 엔진이 파일을 마운트하도록 모듈을 업데이트하거나(skip_mount 없음, post-fs-data.sh에 mount 명령 없음) 재부팅 전에 비활성화하세요.</string>
+    <string name="ambasu_conflict_f_selfmount_late">마운트 엔진이 파일을 마운트하도록 모듈을 업데이트하거나 비활성화하세요.</string>
+    <string name="ambasu_conflict_f_zygisk">Zygisk 구현 하나만 활성화하고 나머지는 비활성화하세요.</string>
+    <string name="ambasu_conflict_f_never_mounts">메타모듈을 설치하고 활성화하거나, 설정에서 마운트 모드를 OverlayFS 또는 Magic Mount로 바꾸세요.</string>
+    <string name="ambasu_conflict_f_no_protector">OverlayFS로 재부팅하기 전에 부트루프 보호 모듈을 설치하고 활성화하세요.</string>
+    <string name="ambasu_conflict_f_remove">재부팅해 삭제를 완료하거나 모듈 화면에서 모듈을 복원하세요.</string>
+    <string name="ambasu_conflict_f_duplicate">중복 id를 가진 모듈 중 하나를 제거하세요.</string>
+    <string name="ambasu_conflict_f_id_mismatch">폴더 이름과 module.prop id가 일치하도록 모듈을 다시 설치하세요.</string>
+    <string name="ambasu_conflict_f_blocking">모듈을 업데이트하거나 긴 대기를 post-fs-data.sh에서 service.sh로 옮기세요.</string>
+<string name="ambasu_repair_button">복구</string><string name="ambasu_repair_title">KernelSU 복구</string><string name="ambasu_repair_explain">AmbaSU가 관리자 크라운을 잃어 커널이 이 앱을 인식하지 못합니다. 복구는 데몬을 다시 설치하고 검증하며 다른 관리자 앱 없이 크라운을 복원합니다.</string><string name="ambasu_repair_probing">데몬 및 크라운 상태 확인 중...</string><string name="ambasu_repair_kernel_present">커널 드라이버: 있음</string><string name="ambasu_repair_kernel_absent">커널 드라이버: 감지되지 않음</string><string name="ambasu_repair_crown_ok">관리자 크라운: 활성</string><string name="ambasu_repair_crown_lost">관리자 크라운: 상실</string><string name="ambasu_repair_daemon_ok">데몬 파일: 정상</string><string name="ambasu_repair_daemon_bad">데몬 파일: 재설치 필요</string><string name="ambasu_repair_daemon_unknown">데몬 파일: 알 수 없음 (루트 셸 없음)</string><string name="ambasu_repair_run">지금 복구</string><string name="ambasu_repair_running">복구 중...</string><string name="ambasu_repair_done_ok">복구 완료. KernelSU가 다시 작동합니다.</string><string name="ambasu_repair_done_reboot">복구 준비 완료. 완료하려면 재부팅하세요. 데몬이 부팅 시 AmbaSU를 다시 크라운합니다.</string><string name="ambasu_repair_reboot_now">지금 재부팅</string><string name="ambasu_repair_reboot_manual">복구를 완료하려면 휴대폰을 수동으로 다시 시작하세요.</string><string name="ambasu_repair_failed">여기서 복구를 완료할 수 없습니다. 한 번 재부팅하고, 계속되면 설치를 여세요.</string><string name="ambasu_repair_open_install">설치 열기</string><string name="ambasu_repair_close">닫기</string>    <string name="ambasu_lsposed_credit">LSPosed 관리자의 테마와 수정을 병합했습니다 — LSPosed 개발자분들께 감사드립니다</string>
+    <string name="ambasu_splash_tagline">KernelSU-Next manager fork</string>
+    <string name="ambasu_transition_blur">블러 모프</string>
+    <string name="ambasu_transition_blur_summary">LSPosed처럼 화면이 블러로 전환됩니다</string>
+    <string name="ambasu_text_size">글자 크기</string>
+    <string name="ambasu_text_size_summary">컴팩트는 LSPosed 밀도와 같습니다. 앱 전체에 적용됩니다.</string>
+    <string name="ambasu_text_compact">컴팩트</string>
+    <string name="ambasu_text_standard">표준</string>
+    <string name="ambasu_text_large">크게</string>
 </resources>

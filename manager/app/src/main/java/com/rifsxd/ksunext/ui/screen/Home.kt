@@ -111,12 +111,22 @@ fun HomeScreen(navigator: DestinationsNavigator) {
     val kernelVersion = getKernelVersion()
     val scrollBehavior = MiuixScrollBehavior(rememberTopAppBarState())
 
-    val isManager = Natives.isManager
-    val fullFeatured = Natives.isFullFeatured()
+    // AmbaSU23: re-read crown state after a repair completes.
+    var homeRefresh by remember { mutableIntStateOf(0) }
+    var showRepair by rememberSaveable { mutableStateOf(false) }
+    val isManager = remember(homeRefresh) { Natives.isManager }
+    val fullFeatured = remember(homeRefresh) { Natives.isFullFeatured() }
     val ksuVersion = if (isManager) Natives.version else null
     val ksuVersionTag = if (isManager) Natives.getVersionTag() else null
     val kernelUAPIVersion = if (isManager) Natives.kernelUAPIVersion else null
     val managerUAPIVersion = Natives.managerUAPIVersion
+
+    // AmbaSU23: retry daemon refresh/crown repair on Home entry
+    // (guarded inside refreshDaemonIfNeeded against hammering).
+    LaunchedEffect(Unit) {
+        com.rifsxd.ksunext.ui.util.refreshDaemonIfNeeded(isManager)
+        homeRefresh++
+    }
 
     val context = LocalContext.current
     val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
@@ -191,9 +201,23 @@ fun HomeScreen(navigator: DestinationsNavigator) {
                 ksuVersion,
                 kernelUAPIVersion,
                 lkmMode,
-                ksuVersionTagParam = ksuVersionTag
+                ksuVersionTagParam = ksuVersionTag,
+                onRepairClick = { showRepair = true }
             ) {
                 navigator.navigate(InstallScreenDestination)
+            }
+
+            if (showRepair) {
+                DaemonRepairDialog(
+                    onDismiss = {
+                        showRepair = false
+                        homeRefresh++
+                    },
+                    onOpenInstall = {
+                        navigator.navigate(InstallScreenDestination)
+                    },
+                    onRepaired = { homeRefresh++ },
+                )
             }
 
             val homeDestination = BottomBarDestination.entries.firstOrNull()
@@ -304,11 +328,9 @@ fun HomeScreen(navigator: DestinationsNavigator) {
 @Composable
 private fun SuperuserCard(onClick: (() -> Unit)? = null) {
     val count = getSuperuserCount()
-    Card(
-        colors = CardDefaults.defaultColors(
-            color = MiuixTheme.colorScheme.secondaryContainer,
-            contentColor = MiuixTheme.colorScheme.onSecondaryContainer
-        ),
+    com.rifsxd.ksunext.ui.component.HyperOsCard(
+        color = MiuixTheme.colorScheme.secondaryContainer,
+        contentColor = MiuixTheme.colorScheme.onSecondaryContainer,
         modifier = Modifier.height(IntrinsicSize.Min),
         onClick = onClick
     ) {
@@ -364,11 +386,9 @@ private fun ModuleCard(onClick: (() -> Unit)? = null) {
         }
     }
 
-    Card(
-        colors = CardDefaults.defaultColors(
-            color = MiuixTheme.colorScheme.secondaryContainer,
-            contentColor = MiuixTheme.colorScheme.onSecondaryContainer
-        ),
+    com.rifsxd.ksunext.ui.component.HyperOsCard(
+        color = MiuixTheme.colorScheme.secondaryContainer,
+        contentColor = MiuixTheme.colorScheme.onSecondaryContainer,
         modifier = Modifier.height(IntrinsicSize.Min),
         onClick = onClick
     ) {
@@ -780,23 +800,22 @@ private fun StatusCard(
     lkmModeParam: Boolean?,
     moduleUpdateCount: Int = 0,
     ksuVersionTagParam: String? = null,
+    onRepairClick: () -> Unit = {},
     onClickInstall: () -> Unit = {}
 ) {
     val context = LocalContext.current
 
-    Card(
-        colors = CardDefaults.defaultColors(
-            color = when {
-                ksuVersionParam != null -> MiuixTheme.colorScheme.primary
-                kernelVersionParam.isGKI() -> MiuixTheme.colorScheme.secondaryContainer
-                else -> MiuixTheme.colorScheme.errorContainer
-            },
-            contentColor = when {
-                ksuVersionParam != null -> MiuixTheme.colorScheme.onPrimary
-                kernelVersionParam.isGKI() -> MiuixTheme.colorScheme.onSecondaryContainer
-                else -> MiuixTheme.colorScheme.onErrorContainer
-            }
-        ),
+    com.rifsxd.ksunext.ui.component.HyperOsCard(
+        color = when {
+            ksuVersionParam != null -> MiuixTheme.colorScheme.primary
+            kernelVersionParam.isGKI() -> MiuixTheme.colorScheme.secondaryContainer
+            else -> MiuixTheme.colorScheme.errorContainer
+        },
+        contentColor = when {
+            ksuVersionParam != null -> MiuixTheme.colorScheme.onPrimary
+            kernelVersionParam.isGKI() -> MiuixTheme.colorScheme.onSecondaryContainer
+            else -> MiuixTheme.colorScheme.onErrorContainer
+        },
         onClick = if (ksuVersionParam == null) onClickInstall else null
     ) {
         Row(
@@ -952,6 +971,10 @@ private fun StatusCard(
                             text = stringResource(R.string.home_click_to_install),
                             style = MiuixTheme.textStyles.body1
                         )
+                        Spacer(Modifier.height(12.dp))
+                        Button(onClick = onRepairClick) {
+                            Text(stringResource(R.string.ambasu_repair_button))
+                        }
                     }
                 }
 
@@ -1266,7 +1289,7 @@ data class Contributor(
     val githubUrl: String,
     val role: String,
     val donationUrl: String,
-    val avatarUrl: String? = null
+    val avatarRes: Int? = null
 )
 
 @Composable
@@ -1279,7 +1302,7 @@ fun ContributorsCard() {
             githubUrl = "https://github.com/Zacky2GD",
             role = stringResource(R.string.contributor_ambasu_author),
             donationUrl = "https://github.com/Zacky2GD/AmbaSU",
-            avatarUrl = "https://avatars.githubusercontent.com/u/206833497?v=4&s=80"
+            avatarRes = R.drawable.ambasu_contributor_zynx
         ),
         Contributor(
             login = "rifsxd",
@@ -1375,10 +1398,17 @@ private fun ContributorRow(
                     ),
                 contentAlignment = Alignment.Center
             ) {
-                if (!imageLoadFailed) {
+                if (contributor.avatarRes != null) {
+                    Image(
+                        painter = painterResource(contributor.avatarRes),
+                        contentDescription = contributor.login,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                } else if (!imageLoadFailed) {
                     AsyncImage(
                         model = ImageRequest.Builder(LocalContext.current)
-                            .data(contributor.avatarUrl ?: "https://avatars.githubusercontent.com/${contributor.login}?s=80")
+                            .data("https://avatars.githubusercontent.com/${contributor.login}?s=80")
                             .crossfade(true)
                             .build(),
                         contentDescription = contributor.login,

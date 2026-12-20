@@ -75,6 +75,9 @@ enum Commands {
     /// Unload KernelSU Next kernel module (LKM Only)
     Unload,
 
+    /// Crown the AmbaSU manager if the kernel has not (AmbaSU23 self-repair)
+    CrownManager,
+
     /// Uninstall KernelSU Next modules and itself(LKM Only)
     Uninstall {
         #[arg(long, default_value_t = String::from("com.rifsxd.ksunext"))]
@@ -744,6 +747,7 @@ pub fn run() -> Result<()> {
         }
         Commands::Install { libadbroot } => utils::install(libadbroot),
         Commands::Unload => crate::unload::unload(),
+        Commands::CrownManager => crate::manager_crown::crown_manager_if_needed("cli"),
         Commands::Uninstall { package_name } => utils::uninstall(&package_name),
         Commands::Sepolicy { command } => match command {
             Sepolicy::Patch { sepolicy } => crate::sepolicy::live_patch(&sepolicy),

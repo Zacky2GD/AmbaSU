@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="ambasu_cat_general">Genel</string>
     <string name="ambasu_cat_theme">Tema</string>
@@ -288,22 +288,26 @@
     <string name="ambasu_music_search_no_local">"%1$s" ile eşleşen yerel parça yok</string>
     <string name="ambasu_np_output">Bu telefon</string>
 
-    <!-- AmbaSU13 -->
+    
     <string name="ambasu_music_auto_lyrics">Şarkı sözlerini otomatik göster</string>
     <string name="ambasu_music_auto_lyrics_summary">Çalma ekranı boştayken şarkı sözlerini otomatik olarak tam ekran aç</string>
     <string name="ambasu_np_lyrics_by">Şarkı sözleri: %1$s</string>
     <string name="ambasu_loading_title">Yükleme animasyonu</string>
     <string name="ambasu_loading_summary">Başlangıçta ve müzik yüklenirken gösterilir</string>
     <string name="ambasu_loading_original">Orijinal</string>
-    <string name="ambasu_loading_image">Özel resim</string>
-    <string name="ambasu_loading_gif">Özel GIF</string>
-    <string name="ambasu_loading_video">Özel video</string>
+    <string name="ambasu_loading_image">Görüntü</string>
+    <string name="ambasu_loading_gif">GIF</string>
+    <string name="ambasu_loading_video">Video</string>
     <string name="ambasu_loading_pick_image">Resim seç</string>
     <string name="ambasu_loading_pick_gif">GIF seç</string>
     <string name="ambasu_loading_pick_video">Video seç</string>
     <string name="ambasu_loading_current">Geçerli: %1$s</string>
     <string name="ambasu_loading_updated">Yükleme animasyonu güncellendi</string>
     <string name="ambasu_loading_failed">Bu dosya yüklenemedi</string>
+    <string name="ambasu_loading_text_size">Metin boyutu</string>
+    <string name="ambasu_loading_text_small">Küçük</string>
+    <string name="ambasu_loading_text_default">Varsayılan</string>
+    <string name="ambasu_loading_text_large">Büyük</string>
     <string name="ambasu_np_share">Paylaş</string>
     <string name="ambasu_np_lyrics_source">Söz kaynağını değiştir</string>
     <string name="ambasu_np_translation">Çeviriyi göster</string>
@@ -317,7 +321,7 @@
     <string name="ambasu_search_filter_albums">Albümler</string>
     <string name="ambasu_search_filter_artists">Sanatçılar</string>
 
-    <!-- AmbaSU15: Play Integrity status checker (read-only) -->
+    
     <string name="ambasu_integrity_title">Play Integrity</string>
     <string name="ambasu_integrity_summary">Cihaz bütünlüğü kararlarını kontrol et (salt okunur)</string>
     <string name="ambasu_integrity_desc">Requests a Play Integrity verdict token from Google Play services and shows the request result plus the device environment facts behind the verdict. This checker only reads — it never spoofs or alters verdicts.</string>
@@ -376,7 +380,7 @@
     <string name="ambasu_integrity_project_current">Geçerli proje: %1$s</string>
     <string name="ambasu_integrity_setup_title">Bulut projesi kur</string>
     <string name="ambasu_integrity_setup_step1">1. console.cloud.google.com adresinde ücretsiz bir Google Cloud projesi oluşturun</string>
-    <string name="ambasu_integrity_setup_step2">2. O proje için &quot;Play Integrity API&quot;yi etkinleştirin</string>
+    <string name="ambasu_integrity_setup_step2">2. O proje için "Play Integrity API"yi etkinleştirin</string>
     <string name="ambasu_integrity_setup_step3">3. Proje numarasını (yalnızca rakam) yukarıya yapıştırıp Kaydet\'e dokunun</string>
     <string name="ambasu_integrity_setup_note">Bu uygulama Play Console üzerinden dağıtılmıyor, bu yüzden uygulama tanıma kararları değerlendirilmemiş olabilir. Cihaz kararları yine de anlamlıdır.</string>
     <string name="ambasu_integrity_need_project">Kontrolü çalıştırmak için yukarıya bir bulut proje numarası ekleyin.</string>
@@ -425,4 +429,77 @@
     <string name="ambasu_onboard_music_title">Müzik, yerleşik</string>
     <string name="ambasu_onboard_music_sub">Senkronize sözler, çapraz geçiş ve arka plan çalma ile yerel dosyalar ve YouTube Music - ekstra çalar uygulaması gerekmez.</string>
     <string name="ambasu_onboard_root_title">Root, KernelSU-Next olarak kalır</string>
+
+    
+    <string name="ambasu_conflict_check">Çakışmaları denetle</string>
+    <string name="ambasu_conflict_title">Modül çakışmaları</string>
+    <string name="ambasu_conflict_scanning">Modüller taranıyor...</string>
+    <string name="ambasu_conflict_rescan">Tekrar denetle</string>
+    <string name="ambasu_conflict_summary">%1$s, %2$s, %3$s</string>
+    <plurals name="ambasu_conflict_error_count">
+        <item quantity="one">%d hata</item>
+        <item quantity="other">%d hata</item>
+    </plurals>
+    <plurals name="ambasu_conflict_warning_count">
+        <item quantity="one">%d uyarı</item>
+        <item quantity="other">%d uyarı</item>
+    </plurals>
+    <plurals name="ambasu_conflict_note_count">
+        <item quantity="one">%d not</item>
+        <item quantity="other">%d not</item>
+    </plurals>
+    <string name="ambasu_conflict_checked">%1$d modül denetlendi</string>
+    <string name="ambasu_conflict_mode">Bağlama modu: %1$s</string>
+    <string name="ambasu_conflict_clear_title">Çakışma bulunamadı</string>
+    <string name="ambasu_conflict_clear_desc">Etkin modülleriniz birbiriyle veya bağlama motoruyla çakışmıyor.</string>
+    <string name="ambasu_conflict_no_root">Modül durumu okunamadı. Root erişiminin verildiğinden emin olun, sonra tekrar denetleyin.</string>
+    <string name="ambasu_conflict_sev_error">Hata</string>
+    <string name="ambasu_conflict_sev_warning">Uyarı</string>
+    <string name="ambasu_conflict_sev_info">Not</string>
+    <string name="ambasu_conflict_modules">Modüller: %1$s</string>
+    <string name="ambasu_conflict_files">Dosyalar: %1$s</string>
+    <string name="ambasu_conflict_files_more">ve %1$d dosya daha</string>
+    <string name="ambasu_conflict_fix">Önerilen düzeltme: %1$s</string>
+    <string name="ambasu_conflict_t_metamodules">Birden fazla metamodül</string>
+    <string name="ambasu_conflict_t_overlap">Modüller aynı dosyaları değiştiriyor</string>
+    <string name="ambasu_conflict_t_selfmount_early">Modül açılışta dosyaları kendisi bağlıyor</string>
+    <string name="ambasu_conflict_t_selfmount_late">Modül açılıştan sonra dosyaları kendisi bağlıyor</string>
+    <string name="ambasu_conflict_t_zygisk">Birden fazla Zygisk uygulaması</string>
+    <string name="ambasu_conflict_t_never_mounts">Modül dosyaları asla bağlanmayacak</string>
+    <string name="ambasu_conflict_t_no_protector">Bootloop koruyucusu yok</string>
+    <string name="ambasu_conflict_t_remove">Modül kaldırılmayı bekliyor</string>
+    <string name="ambasu_conflict_t_duplicate">Yinelenen modül id</string>
+    <string name="ambasu_conflict_t_id_mismatch">Modül id uyumsuzluğu</string>
+    <string name="ambasu_conflict_t_blocking">Yavaş veya engelleyici açılış betiği</string>
+    <string name="ambasu_conflict_d_metamodules">Modül bağlamayı yalnızca bir metamodül denetleyebilir. Birden fazlası kuruluysa hangisinin kazanacağı öngörülemez ve modüller yanlış bağlanabilir veya hiç bağlanmayabilir.</string>
+    <string name="ambasu_conflict_d_overlap">Bu modüller aynı sistem dosyalarını sağlıyor. Açılışta yalnızca bir sürüm kazanabilir, bu yüzden diğer modülün değişiklikleri sessizce yok sayılır ve davranış güncellemelerden sonra değişebilir.</string>
+    <string name="ambasu_conflict_d_selfmount_early">Bu modül, bağlama motoruna kendisini atlamasını söylüyor, sonra post-fs-data.sh içinde dosyaları kendisi bağlıyor. Bu, Android başlamadan önce çalışır; oradaki bir hata veya takılma açılış ekranını döngüye sokabilir ve telefon hiç açılmaz.</string>
+    <string name="ambasu_conflict_d_selfmount_late">Bu modül, bağlama motoruna kendisini atlamasını söylüyor, sonra service.sh içinde dosyaları kendisi bağlıyor. Bağlamaları motorunkilerle çakışabilir ve güncellemelerden sonra kaybolabilir veya çoğalabilir.</string>
+    <string name="ambasu_conflict_d_zygisk">Birden fazla Zygisk uygulaması etkin. Aynı işlemlere enjekte olurlar; bu da çökmelere, bozuk modüllere ve açılış sorunlarına yol açar.</string>
+    <string name="ambasu_conflict_d_never_mounts">Bağlama modu metamodül olarak ayarlı, ancak kurulu ve etkin bir metamodül yok. Bu modülün sistem dosyaları hiç bağlanmıyor, bu yüzden modül hiçbir şey yapmıyor.</string>
+    <string name="ambasu_conflict_d_no_protector">OverlayFS bağlama modu etkin ve hiçbir bootloop koruyucu modül etkin değil. Bir modül açılışı bozarsa hiçbir şey onu otomatik devre dışı bırakmaz ve telefon açılış ekranında döngüye girebilir.</string>
+    <string name="ambasu_conflict_d_remove">Bu modül kaldırılmak üzere işaretli. Bağlanması şimdi duruyor ve bir sonraki yeniden başlatmada siliniyor.</string>
+    <string name="ambasu_conflict_d_duplicate">İki modül klasörü aynı modül id\'sini sahipleniyor. Yönetici ve bağlama motoru bunları ayırt edemez; bu yüzden anahtarlar ve güncellemeler yanlış modülü etkileyebilir.</string>
+    <string name="ambasu_conflict_d_id_mismatch">module.prop içindeki id, modül klasörü adıyla uyuşmuyor. Güncellemeler ve anahtarlar yanlış modülü etkileyebilir.</string>
+    <string name="ambasu_conflict_d_blocking">Bu modülün post-fs-data.sh betiği erken açılışta uzun süre bekliyor veya döngüye giriyor. Ondan sonraki her şey de beklediği için açılış yavaşlıyor veya açılış ekranında takılıyor.</string>
+    <string name="ambasu_conflict_f_metamodules">Yalnızca bir metamodülü etkin bırakın ve diğerlerini kaldırın.</string>
+    <string name="ambasu_conflict_f_overlap">Modüllerden birini devre dışı bırakın veya paylaşılan dosyaları birinden kaldırın.</string>
+    <string name="ambasu_conflict_f_selfmount_early">Modülü, dosyalarını bağlama motoru bağlayacak şekilde güncelleyin (skip_mount yok, post-fs-data.sh içinde mount komutu yok) veya yeniden başlatmadan önce devre dışı bırakın.</string>
+    <string name="ambasu_conflict_f_selfmount_late">Modülü, dosyalarını bağlama motoru bağlayacak şekilde güncelleyin veya devre dışı bırakın.</string>
+    <string name="ambasu_conflict_f_zygisk">Yalnızca bir Zygisk uygulamasını etkin bırakın ve geri kalanını devre dışı bırakın.</string>
+    <string name="ambasu_conflict_f_never_mounts">Bir metamodül kurup etkinleştirin veya Ayarlar\'dan bağlama modunu OverlayFS ya da Magic Mount olarak değiştirin.</string>
+    <string name="ambasu_conflict_f_no_protector">OverlayFS ile yeniden başlatmadan önce bir bootloop koruyucu modül kurup etkinleştirin.</string>
+    <string name="ambasu_conflict_f_remove">Kaldırmayı tamamlamak için yeniden başlatın veya modülü Modüller ekranından geri yükleyin.</string>
+    <string name="ambasu_conflict_f_duplicate">Yinelenen id\'ye sahip modüllerden birini kaldırın.</string>
+    <string name="ambasu_conflict_f_id_mismatch">Klasör adı ile module.prop id\'si uyuşacak şekilde modülü yeniden kurun.</string>
+    <string name="ambasu_conflict_f_blocking">Modülü güncelleyin veya uzun beklemeleri post-fs-data.sh içinden service.sh içine taşıyın.</string>
+<string name="ambasu_repair_button">Onar</string><string name="ambasu_repair_title">KernelSU\'yu Onar</string><string name="ambasu_repair_explain">AmbaSU yönetici tacını kaybetti, bu yüzden çekirdek bu uygulamayı tanımıyor. Onarım, arka plan hizmetini yeniden kurup doğrular ve başka bir yönetici uygulamasına gerek kalmadan tacı geri yükler.</string><string name="ambasu_repair_probing">Arka plan hizmeti ve taç durumu kontrol ediliyor...</string><string name="ambasu_repair_kernel_present">Çekirdek sürücüsü: mevcut</string><string name="ambasu_repair_kernel_absent">Çekirdek sürücüsü: algılanamadı</string><string name="ambasu_repair_crown_ok">Yönetici tacı: etkin</string><string name="ambasu_repair_crown_lost">Yönetici tacı: kayboldu</string><string name="ambasu_repair_daemon_ok">Arka plan hizmeti dosyası: sağlıklı</string><string name="ambasu_repair_daemon_bad">Arka plan hizmeti dosyası: yeniden kurulum gerekli</string><string name="ambasu_repair_daemon_unknown">Arka plan hizmeti dosyası: bilinmiyor (kök kabuğu yok)</string><string name="ambasu_repair_run">Şimdi onar</string><string name="ambasu_repair_running">Onarılıyor...</string><string name="ambasu_repair_done_ok">Onarım tamamlandı. KernelSU yeniden çalışıyor.</string><string name="ambasu_repair_done_reboot">Onarım hazırlandı. Bitirmek için yeniden başlatın: arka plan hizmeti açılışta AmbaSU\'yu yeniden taçlandırır.</string><string name="ambasu_repair_reboot_now">Şimdi yeniden başlat</string><string name="ambasu_repair_reboot_manual">Onarımı bitirmek için telefonu manuel olarak yeniden başlatın.</string><string name="ambasu_repair_failed">Onarım burada tamamlanamadı. Bir kez yeniden başlatın; devam ederse Kur\'u açın.</string><string name="ambasu_repair_open_install">Kur\'u Aç</string><string name="ambasu_repair_close">Kapat</string>    <string name="ambasu_lsposed_credit">LSPosed yöneticisinden tema ve düzeltmeler birleştirildi — LSPosed geliştiricilerine teşekkürler</string>
+    <string name="ambasu_splash_tagline">KernelSU-Next manager fork</string>
+    <string name="ambasu_transition_blur">Bulanık geçiş</string>
+    <string name="ambasu_transition_blur_summary">Ekranlar LSPosed gibi bulanık geçiş yapar</string>
+    <string name="ambasu_text_size">Metin boyutu</string>
+    <string name="ambasu_text_size_summary">Kompakt, LSPosed yoğunluğuna uyar. Tüm uygulamaya uygulanır.</string>
+    <string name="ambasu_text_compact">Kompakt</string>
+    <string name="ambasu_text_standard">Standart</string>
+    <string name="ambasu_text_large">Büyük</string>
 </resources>

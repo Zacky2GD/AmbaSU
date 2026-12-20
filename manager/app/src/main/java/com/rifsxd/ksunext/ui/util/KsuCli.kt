@@ -132,7 +132,7 @@ fun install() {
     Log.w(TAG, "install result: $result, cost: ${SystemClock.elapsedRealtime() - start}ms")
 }
 
-private fun sha256Hex(file: File): String? = runCatching {
+internal fun sha256Hex(file: File): String? = runCatching {
     val digest = java.security.MessageDigest.getInstance("SHA-256")
     file.inputStream().use { input ->
         val buffer = ByteArray(64 * 1024)
@@ -161,8 +161,16 @@ private fun sha256Hex(file: File): String? = runCatching {
  * no root shell we log and leave recovery to the Install screen
  * (direct install). Every outcome lands in DiagLog.
  */
+@Volatile
+private var lastDaemonRefreshMs: Long = 0L
+
 suspend fun refreshDaemonIfNeeded(isManager: Boolean) = withContext(Dispatchers.IO) {
     val diag = com.rifsxd.ksunext.ui.customize.DiagLog
+    // AmbaSU23: Home re-entry retries the refresh, but avoid
+    // hammering root shells on every recomposition.
+    val now = SystemClock.elapsedRealtime()
+    if (now - lastDaemonRefreshMs < 15_000L) return@withContext
+    lastDaemonRefreshMs = now
     runCatching {
         diag.init(ksuApp)
         val bundled = File(getKsuDaemonPath())
@@ -171,6 +179,18 @@ suspend fun refreshDaemonIfNeeded(isManager: Boolean) = withContext(Dispatchers.
             return@withContext
         }
         val bundledHash = sha256Hex(bundled)
+
+        // Crown probe first: it works without a root shell and
+        // tells us whether this process is the crowned manager.
+        val probe = runCatching { Natives.probeKernelInfo() }.getOrNull()
+        val kernelVersion = probe?.getOrNull(0) ?: 0
+        val crowned = kernelVersion > 0 &&
+            ((probe?.getOrNull(1) ?: 0) and DaemonRepair.FLAG_MANAGER) != 0
+        diag.log(
+            "daemon",
+            "probe: kernelVersion=$kernelVersion crowned=$crowned isManagerArg=$isManager"
+        )
+
         val shell = createRootShell(true)
         val uidOut = shell.newJob().add("id -u").to(ArrayList<String>(), null).exec().out
         val isRoot = uidOut.firstOrNull()?.trim() == "0"
@@ -185,8 +205,24 @@ suspend fun refreshDaemonIfNeeded(isManager: Boolean) = withContext(Dispatchers.
             ?.takeIf { it.length == 64 }
         when {
             bundledHash == null -> diag.log("daemon", "bundled hash failed")
-            installedHash == bundledHash ->
+            installedHash == bundledHash -> {
                 diag.log("daemon", "daemon up to date (sha256 match)")
+                // AmbaSU23: a healthy daemon file does not mean a
+                // healthy crown. The 2026-12-20 cycle had a perfect
+                // ksud file and a lost crown; repair the crown here
+                // instead of doing nothing on hash match.
+                if (kernelVersion > 0 && !crowned) {
+                    diag.log("daemon", "crown lost with healthy daemon, crowning via ksud")
+                    val out = ArrayList<String>()
+                    shell.newJob()
+                        .add("${getKsuDaemonPath()} crown-manager 2>&1")
+                        .to(out, null).exec()
+                    diag.log("daemon", "crown-manager: ${out.joinToString(" | ")}")
+                    val after = runCatching { Natives.probeKernelInfo() }.getOrNull()
+                    val crownedAfter = ((after?.getOrNull(1) ?: 0) and DaemonRepair.FLAG_MANAGER) != 0
+                    diag.log("daemon", "crown after repair: $crownedAfter")
+                }
+            }
             else -> {
                 diag.log(
                     "daemon",
@@ -196,11 +232,47 @@ suspend fun refreshDaemonIfNeeded(isManager: Boolean) = withContext(Dispatchers.
                 val libadbroot = File(
                     ksuApp.applicationInfo.nativeLibraryDir, "libadbroot.so"
                 ).absolutePath
-                val ok = execKsud("install --libadbroot $libadbroot", true)
+                var ok = execKsud("install --libadbroot $libadbroot", true)
                 diag.log("daemon", "daemon refresh install result=$ok")
+                if (ok) {
+                    ok = verifyInstalledDaemon(shell, bundledHash, diag)
+                    if (!ok) {
+                        diag.log("daemon", "verify failed, retrying install once")
+                        ok = execKsud("install --libadbroot $libadbroot", true)
+                        diag.log("daemon", "daemon refresh retry result=$ok")
+                        if (ok) ok = verifyInstalledDaemon(shell, bundledHash, diag)
+                    }
+                }
+                diag.log("daemon", "daemon refresh final=$ok (reboot applies the new daemon)")
             }
         }
     }.onFailure { e -> diag.logError("daemon", "refresh failed", e) }
+}
+
+/** AmbaSU23: post-install verification of /data/adb/ksud. */
+private fun verifyInstalledDaemon(
+    shell: Shell,
+    bundledHash: String?,
+    diag: com.rifsxd.ksunext.ui.customize.DiagLog
+): Boolean {
+    fun lines(command: String): List<String> {
+        val out = ArrayList<String>()
+        shell.newJob().add(command).to(out, null).exec()
+        return out
+    }
+    val hash = lines("sha256sum /data/adb/ksud 2>/dev/null | cut -d' ' -f1")
+        .firstOrNull()?.trim()?.lowercase()?.takeIf { it.length == 64 }
+    val hashOk = bundledHash != null && hash == bundledHash
+    val execOk = lines("/data/adb/ksud --version 2>&1 | head -1")
+        .firstOrNull()?.contains("ksud") == true
+    val ls = lines("ls -lZ /data/adb/ksud 2>/dev/null").firstOrNull() ?: ""
+    val contextOk = ls.contains(DaemonRepair.EXPECTED_CONTEXT)
+    val permsOk = ls.startsWith("-rwx")
+    diag.log(
+        "daemon",
+        "verify: hashOk=$hashOk execOk=$execOk contextOk=$contextOk permsOk=$permsOk"
+    )
+    return hashOk && execOk && contextOk && permsOk
 }
 
 fun listModules(): String {

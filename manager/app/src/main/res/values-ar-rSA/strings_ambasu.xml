@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="ambasu_cat_general">عام</string>
     <string name="ambasu_cat_theme">المظهر</string>
@@ -288,22 +288,26 @@
     <string name="ambasu_music_search_no_local">لا توجد مقاطع محلية تطابق "%1$s"</string>
     <string name="ambasu_np_output">هذا الهاتف</string>
 
-    <!-- AmbaSU13 -->
+    
     <string name="ambasu_music_auto_lyrics">إظهار كلمات الأغنية تلقائيًا</string>
     <string name="ambasu_music_auto_lyrics_summary">فتح كلمات الأغنية بملء الشاشة تلقائيًا عند خمول شاشة التشغيل</string>
     <string name="ambasu_np_lyrics_by">كلمات الأغنية بواسطة %1$s</string>
     <string name="ambasu_loading_title">رسوم التحميل المتحركة</string>
     <string name="ambasu_loading_summary">تظهر في شاشة البدء وأثناء تحميل الموسيقى</string>
     <string name="ambasu_loading_original">الأصلية</string>
-    <string name="ambasu_loading_image">صورة مخصصة</string>
-    <string name="ambasu_loading_gif">GIF مخصص</string>
-    <string name="ambasu_loading_video">فيديو مخصص</string>
+    <string name="ambasu_loading_image">صورة</string>
+    <string name="ambasu_loading_gif">GIF</string>
+    <string name="ambasu_loading_video">فيديو</string>
     <string name="ambasu_loading_pick_image">اختر صورة</string>
     <string name="ambasu_loading_pick_gif">اختر GIF</string>
     <string name="ambasu_loading_pick_video">اختر فيديو</string>
     <string name="ambasu_loading_current">الحالي: %1$s</string>
     <string name="ambasu_loading_updated">تم تحديث رسوم التحميل</string>
     <string name="ambasu_loading_failed">تعذر تحميل هذا الملف</string>
+    <string name="ambasu_loading_text_size">حجم النص</string>
+    <string name="ambasu_loading_text_small">صغير</string>
+    <string name="ambasu_loading_text_default">افتراضي</string>
+    <string name="ambasu_loading_text_large">كبير</string>
     <string name="ambasu_np_share">مشاركة</string>
     <string name="ambasu_np_lyrics_source">تبديل مصدر كلمات الأغنية</string>
     <string name="ambasu_np_translation">إظهار الترجمة</string>
@@ -317,7 +321,7 @@
     <string name="ambasu_search_filter_albums">ألبومات</string>
     <string name="ambasu_search_filter_artists">فنانون</string>
 
-    <!-- AmbaSU15: Play Integrity status checker (read-only) -->
+    
     <string name="ambasu_integrity_title">Play Integrity</string>
     <string name="ambasu_integrity_summary">التحقق من أحكام سلامة الجهاز (للقراءة فقط)</string>
     <string name="ambasu_integrity_desc">Requests a Play Integrity verdict token from Google Play services and shows the request result plus the device environment facts behind the verdict. This checker only reads — it never spoofs or alters verdicts.</string>
@@ -376,7 +380,7 @@
     <string name="ambasu_integrity_project_current">المشروع الحالي: %1$s</string>
     <string name="ambasu_integrity_setup_title">إعداد مشروع سحابي</string>
     <string name="ambasu_integrity_setup_step1">1. أنشئ مشروع Google Cloud مجانيًا على console.cloud.google.com</string>
-    <string name="ambasu_integrity_setup_step2">2. فعّل &quot;Play Integrity API&quot; لهذا المشروع</string>
+    <string name="ambasu_integrity_setup_step2">2. فعّل "Play Integrity API" لهذا المشروع</string>
     <string name="ambasu_integrity_setup_step3">3. الصق رقم المشروع (أرقام فقط) أعلاه واضغط حفظ</string>
     <string name="ambasu_integrity_setup_note">هذا التطبيق غير موزع عبر Play Console، لذا قد تظهر أحكام التعرف على التطبيق غير مُقيّمة. أحكام الجهاز ما تزال ذات معنى.</string>
     <string name="ambasu_integrity_need_project">أضف رقم مشروع سحابي أعلاه لتشغيل الفحص.</string>
@@ -425,4 +429,89 @@
     <string name="ambasu_onboard_music_title">موسيقى مدمجة</string>
     <string name="ambasu_onboard_music_sub">ملفات محلية وYouTube Music مع كلمات متزامنة وتلاشي متداخل وتشغيل في الخلفية - بدون تطبيق مشغل إضافي.</string>
     <string name="ambasu_onboard_root_title">الروت يبقى KernelSU-Next</string>
+
+    
+    <string name="ambasu_conflict_check">فحص التعارضات</string>
+    <string name="ambasu_conflict_title">تعارضات الوحدات</string>
+    <string name="ambasu_conflict_scanning">جارٍ فحص الوحدات...</string>
+    <string name="ambasu_conflict_rescan">الفحص مجددًا</string>
+    <string name="ambasu_conflict_summary">%1$s، %2$s، %3$s</string>
+    <plurals name="ambasu_conflict_error_count">
+        <item quantity="zero">%d أخطاء</item>
+        <item quantity="one">%d خطأ</item>
+        <item quantity="two">%d خطآن</item>
+        <item quantity="few">%d أخطاء</item>
+        <item quantity="many">%d خطأ</item>
+        <item quantity="other">%d خطأ</item>
+    </plurals>
+    <plurals name="ambasu_conflict_warning_count">
+        <item quantity="zero">%d تحذيرات</item>
+        <item quantity="one">%d تحذير</item>
+        <item quantity="two">%d تحذيران</item>
+        <item quantity="few">%d تحذيرات</item>
+        <item quantity="many">%d تحذير</item>
+        <item quantity="other">%d تحذير</item>
+    </plurals>
+    <plurals name="ambasu_conflict_note_count">
+        <item quantity="zero">%d ملاحظات</item>
+        <item quantity="one">%d ملاحظة</item>
+        <item quantity="two">%d ملاحظتان</item>
+        <item quantity="few">%d ملاحظات</item>
+        <item quantity="many">%d ملاحظة</item>
+        <item quantity="other">%d ملاحظة</item>
+    </plurals>
+    <string name="ambasu_conflict_checked">تم فحص %1$d وحدة</string>
+    <string name="ambasu_conflict_mode">وضع التحميل: %1$s</string>
+    <string name="ambasu_conflict_clear_title">لا توجد تعارضات</string>
+    <string name="ambasu_conflict_clear_desc">وحداتك المفعّلة لا تتعارض مع بعضها ولا مع محرك التحميل.</string>
+    <string name="ambasu_conflict_no_root">تعذّرت قراءة حالة الوحدات. تأكد من منح صلاحية الروت ثم افحص مجددًا.</string>
+    <string name="ambasu_conflict_sev_error">خطأ</string>
+    <string name="ambasu_conflict_sev_warning">تحذير</string>
+    <string name="ambasu_conflict_sev_info">ملاحظة</string>
+    <string name="ambasu_conflict_modules">الوحدات: %1$s</string>
+    <string name="ambasu_conflict_files">الملفات: %1$s</string>
+    <string name="ambasu_conflict_files_more">و%1$d ملفًا إضافيًا</string>
+    <string name="ambasu_conflict_fix">الإصلاح المقترح: %1$s</string>
+    <string name="ambasu_conflict_t_metamodules">وحدات وصفية متعددة</string>
+    <string name="ambasu_conflict_t_overlap">الوحدات تستبدل الملفات نفسها</string>
+    <string name="ambasu_conflict_t_selfmount_early">الوحدة تحمّل الملفات بنفسها عند الإقلاع</string>
+    <string name="ambasu_conflict_t_selfmount_late">الوحدة تحمّل الملفات بنفسها بعد الإقلاع</string>
+    <string name="ambasu_conflict_t_zygisk">تطبيقات Zygisk متعددة</string>
+    <string name="ambasu_conflict_t_never_mounts">ملفات الوحدة لن تُحمّل أبدًا</string>
+    <string name="ambasu_conflict_t_no_protector">لا يوجد حامي من حلقة الإقلاع</string>
+    <string name="ambasu_conflict_t_remove">الوحدة بانتظار الإزالة</string>
+    <string name="ambasu_conflict_t_duplicate">معرّف وحدة مكرر</string>
+    <string name="ambasu_conflict_t_id_mismatch">معرّف الوحدة غير متطابق</string>
+    <string name="ambasu_conflict_t_blocking">سكربت إقلاع بطيء أو معطّل</string>
+    <string name="ambasu_conflict_d_metamodules">وحدة وصفية واحدة فقط يمكنها التحكم في تحميل الوحدات. مع تثبيت أكثر من واحدة، لا يمكن التنبؤ بالفائزة، وقد تُحمّل الوحدات بشكل خاطئ أو لا تُحمّل إطلاقًا.</string>
+    <string name="ambasu_conflict_d_overlap">هذه الوحدات تقدّم ملفات النظام نفسها. نسخة واحدة فقط يمكن أن تفوز عند الإقلاع، لذا تُتجاهل تغييرات الوحدة الأخرى بصمت وقد يتغير السلوك بعد التحديثات.</string>
+    <string name="ambasu_conflict_d_selfmount_early">هذه الوحدة تطلب من محرك التحميل تخطيها ثم تحمّل الملفات بنفسها في post-fs-data.sh. يعمل ذلك قبل بدء أندرويد، فأي فشل أو تعليق هناك قد يجعل شاشة البداية تدور في حلقة ولا يقلع الهاتف أبدًا.</string>
+    <string name="ambasu_conflict_d_selfmount_late">هذه الوحدة تطلب من محرك التحميل تخطيها ثم تحمّل الملفات بنفسها في service.sh. قد تتصادم تحميلاتها مع تحميلات المحرك وتختفي أو تتضاعف بعد التحديثات.</string>
+    <string name="ambasu_conflict_d_zygisk">أكثر من تطبيق Zygisk واحد مفعّل. تحقن نفسها في العمليات نفسها، ما يسبب أعطالًا ووحدات معطوبة ومشاكل إقلاع.</string>
+    <string name="ambasu_conflict_d_never_mounts">وضع التحميل مضبوط على الوحدة الوصفية، لكن لا توجد وحدة وصفية مثبّتة ومفعّلة. ملفات نظام هذه الوحدة لا تُحمّل أبدًا، لذا الوحدة لا تفعل شيئًا.</string>
+    <string name="ambasu_conflict_d_no_protector">وضع تحميل OverlayFS نشط ولا توجد وحدة حامية من حلقة الإقلاع مفعّلة. إذا كسرت وحدةٌ الإقلاع فلن يعطّلها شيء تلقائيًا وقد يدور الهاتف في حلقة على شاشة البداية.</string>
+    <string name="ambasu_conflict_d_remove">هذه الوحدة موسومة للإزالة. تتوقف عن التحميل الآن وتُحذف عند إعادة التشغيل التالية.</string>
+    <string name="ambasu_conflict_d_duplicate">مجلدا وحدتين يدّعيان معرّف الوحدة نفسه. لا يستطيع المدير ومحرك التحميل التمييز بينهما، لذا قد تصيب المفاتيح والتحديثات الوحدة الخاطئة.</string>
+    <string name="ambasu_conflict_d_id_mismatch">المعرّف في module.prop لا يطابق اسم مجلد الوحدة. قد تصيب التحديثات والمفاتيح الوحدة الخاطئة.</string>
+    <string name="ambasu_conflict_d_blocking">ملف post-fs-data.sh لهذه الوحدة ينتظر طويلًا أو يدور في حلقة أثناء الإقلاع المبكر. كل ما بعده ينتظر أيضًا، فيصبح الإقلاع بطيئًا أو يعلق على شاشة البداية.</string>
+    <string name="ambasu_conflict_f_metamodules">أبقِ وحدة وصفية واحدة مفعّلة وأزل تثبيت البقية.</string>
+    <string name="ambasu_conflict_f_overlap">عطّل إحدى الوحدات، أو أزل الملفات المشتركة من إحداها.</string>
+    <string name="ambasu_conflict_f_selfmount_early">حدّث الوحدة بحيث يحمّل محرك التحميل ملفاتها (بدون skip_mount وبدون أوامر mount في post-fs-data.sh)، أو عطّلها قبل إعادة التشغيل.</string>
+    <string name="ambasu_conflict_f_selfmount_late">حدّث الوحدة بحيث يحمّل محرك التحميل ملفاتها، أو عطّلها.</string>
+    <string name="ambasu_conflict_f_zygisk">أبقِ تطبيق Zygisk واحدًا مفعّلًا وعطّل البقية.</string>
+    <string name="ambasu_conflict_f_never_mounts">ثبّت وفعّل وحدة وصفية، أو بدّل وضع التحميل إلى OverlayFS أو Magic Mount في الإعدادات.</string>
+    <string name="ambasu_conflict_f_no_protector">ثبّت وفعّل وحدة حامية من حلقة الإقلاع قبل إعادة التشغيل مع OverlayFS.</string>
+    <string name="ambasu_conflict_f_remove">أعد التشغيل لإتمام الإزالة، أو استعد الوحدة من شاشة الوحدات.</string>
+    <string name="ambasu_conflict_f_duplicate">أزل تثبيت إحدى الوحدات ذات المعرّف المكرر.</string>
+    <string name="ambasu_conflict_f_id_mismatch">أعد تثبيت الوحدة بحيث يتطابق اسم المجلد ومعرّف module.prop.</string>
+    <string name="ambasu_conflict_f_blocking">حدّث الوحدة، أو انقل الانتظارات الطويلة من post-fs-data.sh إلى service.sh.</string>
+<string name="ambasu_repair_button">إصلاح</string><string name="ambasu_repair_title">إصلاح KernelSU</string><string name="ambasu_repair_explain">فقد AmbaSU تاج المدير، لذلك لا يتعرف النواة على هذا التطبيق. تقوم الإصلاح بإعادة تثبيت البرنامج الخفي والتحقق منه واستعادة التاج دون الحاجة إلى تطبيق مدير آخر.</string><string name="ambasu_repair_probing">جارٍ فحص حالة البرنامج الخفي والتاج...</string><string name="ambasu_repair_kernel_present">مشغل النواة: موجود</string><string name="ambasu_repair_kernel_absent">مشغل النواة: غير مكتشف</string><string name="ambasu_repair_crown_ok">تاج المدير: نشط</string><string name="ambasu_repair_crown_lost">تاج المدير: مفقود</string><string name="ambasu_repair_daemon_ok">ملف البرنامج الخفي: سليم</string><string name="ambasu_repair_daemon_bad">ملف البرنامج الخفي: يحتاج إلى إعادة تثبيت</string><string name="ambasu_repair_daemon_unknown">ملف البرنامج الخفي: غير معروف (لا توجد صدفة جذر)</string><string name="ambasu_repair_run">إصلاح الآن</string><string name="ambasu_repair_running">جارٍ الإصلاح...</string><string name="ambasu_repair_done_ok">اكتمل الإصلاح. عاد KernelSU للعمل.</string><string name="ambasu_repair_done_reboot">تم تجهيز الإصلاح. أعد التشغيل للإنهاء: يعيد البرنامج الخفي تتويج AmbaSU عند الإقلاع.</string><string name="ambasu_repair_reboot_now">إعادة التشغيل الآن</string><string name="ambasu_repair_reboot_manual">أعد تشغيل الهاتف يدويًا لإنهاء الإصلاح.</string><string name="ambasu_repair_failed">تعذر إنهاء الإصلاح هنا. أعد التشغيل مرة واحدة؛ وإذا استمر، افتح التثبيت.</string><string name="ambasu_repair_open_install">فتح التثبيت</string><string name="ambasu_repair_close">إغلاق</string>    <string name="ambasu_lsposed_credit">تم دمج السمة والإصلاحات من مدير LSPosed — شكرًا لمطوري LSPosed</string>
+    <string name="ambasu_splash_tagline">KernelSU-Next manager fork</string>
+    <string name="ambasu_transition_blur">تحول ضبابي</string>
+    <string name="ambasu_transition_blur_summary">تتحول الشاشات بضبابية مثل مدير LSPosed</string>
+    <string name="ambasu_text_size">حجم النص</string>
+    <string name="ambasu_text_size_summary">المدمج يطابق كثافة مدير LSPosed. ينطبق على التطبيق كله.</string>
+    <string name="ambasu_text_compact">مدمج</string>
+    <string name="ambasu_text_standard">قياسي</string>
+    <string name="ambasu_text_large">كبير</string>
 </resources>

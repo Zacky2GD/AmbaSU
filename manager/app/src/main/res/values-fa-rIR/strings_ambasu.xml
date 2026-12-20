@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="ambasu_cat_general">عمومی</string>
     <string name="ambasu_cat_theme">پوسته</string>
@@ -288,22 +288,26 @@
     <string name="ambasu_music_search_no_local">هیچ آهنگ محلی با "%1$s" مطابقت ندارد</string>
     <string name="ambasu_np_output">این گوشی</string>
 
-    <!-- AmbaSU13 -->
+    
     <string name="ambasu_music_auto_lyrics">نمایش خودکار متن ترانه</string>
     <string name="ambasu_music_auto_lyrics_summary">باز کردن خودکار متن ترانه در حالت تمام‌صفحه هنگام بی‌کار بودن پخش</string>
     <string name="ambasu_np_lyrics_by">متن ترانه از %1$s</string>
     <string name="ambasu_loading_title">پویانمایی بارگذاری</string>
     <string name="ambasu_loading_summary">در صفحه شروع و هنگام بارگذاری موسیقی نمایش داده می‌شود</string>
     <string name="ambasu_loading_original">اصلی</string>
-    <string name="ambasu_loading_image">تصویر سفارشی</string>
-    <string name="ambasu_loading_gif">GIF سفارشی</string>
-    <string name="ambasu_loading_video">ویدیوی سفارشی</string>
+    <string name="ambasu_loading_image">تصویر</string>
+    <string name="ambasu_loading_gif">GIF</string>
+    <string name="ambasu_loading_video">ویدیو</string>
     <string name="ambasu_loading_pick_image">انتخاب تصویر</string>
     <string name="ambasu_loading_pick_gif">انتخاب GIF</string>
     <string name="ambasu_loading_pick_video">انتخاب ویدیو</string>
     <string name="ambasu_loading_current">فعلی: %1$s</string>
     <string name="ambasu_loading_updated">پویانمایی بارگذاری به‌روز شد</string>
     <string name="ambasu_loading_failed">بارگذاری آن فایل ممکن نشد</string>
+    <string name="ambasu_loading_text_size">اندازه متن</string>
+    <string name="ambasu_loading_text_small">کوچک</string>
+    <string name="ambasu_loading_text_default">پیش‌فرض</string>
+    <string name="ambasu_loading_text_large">بزرگ</string>
     <string name="ambasu_np_share">اشتراک‌گذاری</string>
     <string name="ambasu_np_lyrics_source">تغییر منبع متن ترانه</string>
     <string name="ambasu_np_translation">نمایش ترجمه</string>
@@ -317,7 +321,7 @@
     <string name="ambasu_search_filter_albums">آلبوم‌ها</string>
     <string name="ambasu_search_filter_artists">هنرمندان</string>
 
-    <!-- AmbaSU15: Play Integrity status checker (read-only) -->
+    
     <string name="ambasu_integrity_title">Play Integrity</string>
     <string name="ambasu_integrity_summary">بررسی احکام یکپارچگی دستگاه (فقط خواندنی)</string>
     <string name="ambasu_integrity_desc">Requests a Play Integrity verdict token from Google Play services and shows the request result plus the device environment facts behind the verdict. This checker only reads — it never spoofs or alters verdicts.</string>
@@ -425,4 +429,77 @@
     <string name="ambasu_onboard_music_title">موسیقی، داخلی</string>
     <string name="ambasu_onboard_music_sub">فایل‌های محلی و YouTube Music با متن همگام، محو متقاطع و پخش در پس‌زمینه - بدون برنامه پخش‌کننده اضافی.</string>
     <string name="ambasu_onboard_root_title">روت همان KernelSU-Next می‌ماند</string>
+
+    
+    <string name="ambasu_conflict_check">بررسی تداخل‌ها</string>
+    <string name="ambasu_conflict_title">تداخل ماژول‌ها</string>
+    <string name="ambasu_conflict_scanning">در حال بررسی ماژول‌ها...</string>
+    <string name="ambasu_conflict_rescan">بررسی دوباره</string>
+    <string name="ambasu_conflict_summary">%1$s، %2$s، %3$s</string>
+    <plurals name="ambasu_conflict_error_count">
+        <item quantity="one">%d خطا</item>
+        <item quantity="other">%d خطا</item>
+    </plurals>
+    <plurals name="ambasu_conflict_warning_count">
+        <item quantity="one">%d هشدار</item>
+        <item quantity="other">%d هشدار</item>
+    </plurals>
+    <plurals name="ambasu_conflict_note_count">
+        <item quantity="one">%d یادداشت</item>
+        <item quantity="other">%d یادداشت</item>
+    </plurals>
+    <string name="ambasu_conflict_checked">%1$d ماژول بررسی شد</string>
+    <string name="ambasu_conflict_mode">حالت اتصال: %1$s</string>
+    <string name="ambasu_conflict_clear_title">تداخلی یافت نشد</string>
+    <string name="ambasu_conflict_clear_desc">ماژول‌های فعال شما با یکدیگر یا با موتور اتصال تداخل ندارند.</string>
+    <string name="ambasu_conflict_no_root">خواندن وضعیت ماژول‌ها ممکن نشد. مطمئن شوید دسترسی روت داده شده است، سپس دوباره بررسی کنید.</string>
+    <string name="ambasu_conflict_sev_error">خطا</string>
+    <string name="ambasu_conflict_sev_warning">هشدار</string>
+    <string name="ambasu_conflict_sev_info">یادداشت</string>
+    <string name="ambasu_conflict_modules">ماژول‌ها: %1$s</string>
+    <string name="ambasu_conflict_files">فایل‌ها: %1$s</string>
+    <string name="ambasu_conflict_files_more">و %1$d فایل دیگر</string>
+    <string name="ambasu_conflict_fix">راه‌حل پیشنهادی: %1$s</string>
+    <string name="ambasu_conflict_t_metamodules">چند متاماژول</string>
+    <string name="ambasu_conflict_t_overlap">ماژول‌ها فایل‌های یکسانی را جایگزین می‌کنند</string>
+    <string name="ambasu_conflict_t_selfmount_early">ماژول هنگام راه‌اندازی خودش فایل‌ها را متصل می‌کند</string>
+    <string name="ambasu_conflict_t_selfmount_late">ماژول پس از راه‌اندازی خودش فایل‌ها را متصل می‌کند</string>
+    <string name="ambasu_conflict_t_zygisk">چند پیاده‌سازی Zygisk</string>
+    <string name="ambasu_conflict_t_never_mounts">فایل‌های ماژول هرگز متصل نمی‌شوند</string>
+    <string name="ambasu_conflict_t_no_protector">بدون محافظ بوت‌لوپ</string>
+    <string name="ambasu_conflict_t_remove">ماژول در انتظار حذف</string>
+    <string name="ambasu_conflict_t_duplicate">شناسه ماژول تکراری</string>
+    <string name="ambasu_conflict_t_id_mismatch">شناسه ماژول مطابقت ندارد</string>
+    <string name="ambasu_conflict_t_blocking">اسکریپت راه‌اندازی کند یا مسدودکننده</string>
+    <string name="ambasu_conflict_d_metamodules">فقط یک متاماژول می‌تواند اتصال ماژول‌ها را کنترل کند. با نصب چند متاماژول، برنده قابل پیش‌بینی نیست و ماژول‌ها ممکن است اشتباه متصل شوند یا اصلاً متصل نشوند.</string>
+    <string name="ambasu_conflict_d_overlap">این ماژول‌ها فایل‌های سیستمی یکسانی ارائه می‌دهند. هنگام راه‌اندازی فقط یک نسخه می‌تواند برنده شود، پس تغییرات ماژول دیگر بی‌سروصدا نادیده گرفته می‌شود و رفتار ممکن است پس از به‌روزرسانی تغییر کند.</string>
+    <string name="ambasu_conflict_d_selfmount_early">این ماژول از موتور اتصال می‌خواهد آن را رد کند، سپس در post-fs-data.sh خودش فایل‌ها را متصل می‌کند. این پیش از شروع اندروید اجرا می‌شود، پس خرابی یا گیر کردن در آنجا می‌تواند صفحه شروع را در حلقه بیندازد و گوشی هرگز روشن نشود.</string>
+    <string name="ambasu_conflict_d_selfmount_late">این ماژول از موتور اتصال می‌خواهد آن را رد کند، سپس در service.sh خودش فایل‌ها را متصل می‌کند. اتصال‌هایش ممکن است با اتصال‌های موتور درگیر شود و پس از به‌روزرسانی ناپدید یا دوبرابر شود.</string>
+    <string name="ambasu_conflict_d_zygisk">بیش از یک پیاده‌سازی Zygisk فعال است. آن‌ها به فرایندهای یکسانی تزریق می‌شوند و باعث خرابی، ماژول‌های معیوب و مشکلات راه‌اندازی می‌شوند.</string>
+    <string name="ambasu_conflict_d_never_mounts">حالت اتصال روی متاماژول تنظیم شده، اما هیچ متاماژولی نصب و فعال نیست. فایل‌های سیستمی این ماژول هرگز متصل نمی‌شوند، پس ماژول هیچ کاری نمی‌کند.</string>
+    <string name="ambasu_conflict_d_no_protector">حالت اتصال OverlayFS فعال است و هیچ ماژول محافظ بوت‌لوپی فعال نیست. اگر ماژولی راه‌اندازی را خراب کند، چیزی آن را خودکار غیرفعال نمی‌کند و گوشی ممکن است روی صفحه شروع حلقه شود.</string>
+    <string name="ambasu_conflict_d_remove">این ماژول برای حذف علامت خورده است. اتصالش اکنون متوقف می‌شود و در راه‌اندازی بعدی حذف می‌شود.</string>
+    <string name="ambasu_conflict_d_duplicate">دو پوشه ماژول شناسه یکسانی را ادعا می‌کنند. مدیر و موتور اتصال نمی‌توانند آن‌ها را تشخیص دهند، پس کلیدها و به‌روزرسانی‌ها ممکن است به ماژول اشتباه برسند.</string>
+    <string name="ambasu_conflict_d_id_mismatch">شناسه در module.prop با نام پوشه ماژول مطابقت ندارد. به‌روزرسانی‌ها و کلیدها ممکن است به ماژول اشتباه برسند.</string>
+    <string name="ambasu_conflict_d_blocking">فایل post-fs-data.sh این ماژول در راه‌اندازی زودهنگام مدت زیادی منتظر می‌ماند یا حلقه می‌زند. همه چیز پس از آن هم منتظر می‌ماند، پس راه‌اندازی کند می‌شود یا روی صفحه شروع گیر می‌کند.</string>
+    <string name="ambasu_conflict_f_metamodules">فقط یک متاماژول را فعال نگه دارید و بقیه را حذف کنید.</string>
+    <string name="ambasu_conflict_f_overlap">یکی از ماژول‌ها را غیرفعال کنید، یا فایل‌های مشترک را از یکی از آن‌ها حذف کنید.</string>
+    <string name="ambasu_conflict_f_selfmount_early">ماژول را به‌روزرسانی کنید تا موتور اتصال فایل‌هایش را متصل کند (بدون skip_mount و بدون فرمان mount در post-fs-data.sh)، یا پیش از راه‌اندازی مجدد آن را غیرفعال کنید.</string>
+    <string name="ambasu_conflict_f_selfmount_late">ماژول را به‌روزرسانی کنید تا موتور اتصال فایل‌هایش را متصل کند، یا آن را غیرفعال کنید.</string>
+    <string name="ambasu_conflict_f_zygisk">فقط یک پیاده‌سازی Zygisk را فعال نگه دارید و بقیه را غیرفعال کنید.</string>
+    <string name="ambasu_conflict_f_never_mounts">یک متاماژول نصب و فعال کنید، یا حالت اتصال را در تنظیمات به OverlayFS یا Magic Mount تغییر دهید.</string>
+    <string name="ambasu_conflict_f_no_protector">پیش از راه‌اندازی مجدد با OverlayFS، یک ماژول محافظ بوت‌لوپ نصب و فعال کنید.</string>
+    <string name="ambasu_conflict_f_remove">برای تکمیل حذف راه‌اندازی مجدد کنید، یا ماژول را از صفحه ماژول‌ها بازیابی کنید.</string>
+    <string name="ambasu_conflict_f_duplicate">یکی از ماژول‌های با شناسه تکراری را حذف کنید.</string>
+    <string name="ambasu_conflict_f_id_mismatch">ماژول را دوباره نصب کنید تا نام پوشه و شناسه module.prop مطابقت داشته باشند.</string>
+    <string name="ambasu_conflict_f_blocking">ماژول را به‌روزرسانی کنید، یا انتظارهای طولانی را از post-fs-data.sh به service.sh منتقل کنید.</string>
+<string name="ambasu_repair_button">تعمیر</string><string name="ambasu_repair_title">تعمیر KernelSU</string><string name="ambasu_repair_explain">AmbaSU تاج مدیریت خود را از دست داده است، بنابراین هسته این برنامه را نمی‌شناسد. تعمیر، دیمن را دوباره نصب و بررسی می‌کند و تاج را بدون نیاز به برنامه مدیریت دیگر بازیابی می‌کند.</string><string name="ambasu_repair_probing">در حال بررسی وضعیت دیمن و تاج...</string><string name="ambasu_repair_kernel_present">درایور هسته: موجود</string><string name="ambasu_repair_kernel_absent">درایور هسته: یافت نشد</string><string name="ambasu_repair_crown_ok">تاج مدیریت: فعال</string><string name="ambasu_repair_crown_lost">تاج مدیریت: از دست رفته</string><string name="ambasu_repair_daemon_ok">فایل دیمن: سالم</string><string name="ambasu_repair_daemon_bad">فایل دیمن: نیازمند نصب مجدد</string><string name="ambasu_repair_daemon_unknown">فایل دیمن: نامشخص (پوسته روت نیست)</string><string name="ambasu_repair_run">همین حالا تعمیر کن</string><string name="ambasu_repair_running">در حال تعمیر...</string><string name="ambasu_repair_done_ok">تعمیر کامل شد. KernelSU دوباره کار می‌کند.</string><string name="ambasu_repair_done_reboot">تعمیر آماده است. برای پایان راه‌اندازی مجدد کنید: دیمن هنگام بوت AmbaSU را دوباره تاج‌گذاری می‌کند.</string><string name="ambasu_repair_reboot_now">همین حالا راه‌اندازی مجدد</string><string name="ambasu_repair_reboot_manual">برای پایان تعمیر، تلفن را دستی راه‌اندازی مجدد کنید.</string><string name="ambasu_repair_failed">تعمیر در اینجا به پایان نرسید. یک بار راه‌اندازی مجدد کنید؛ اگر ادامه داشت، نصب را باز کنید.</string><string name="ambasu_repair_open_install">باز کردن نصب</string><string name="ambasu_repair_close">بستن</string>    <string name="ambasu_lsposed_credit">تم و رفع اشکال‌ها از مدیر LSPosed ادغام شد — با تشکر از توسعه‌دهندگان LSPosed</string>
+    <string name="ambasu_splash_tagline">KernelSU-Next manager fork</string>
+    <string name="ambasu_transition_blur">محو تدریجی</string>
+    <string name="ambasu_transition_blur_summary">صفحه‌ها مانند LSPosed در هم محو می‌شوند</string>
+    <string name="ambasu_text_size">اندازه متن</string>
+    <string name="ambasu_text_size_summary">فشرده با تراکم LSPosed مطابقت دارد. در کل برنامه اعمال می‌شود.</string>
+    <string name="ambasu_text_compact">فشرده</string>
+    <string name="ambasu_text_standard">استاندارد</string>
+    <string name="ambasu_text_large">بزرگ</string>
 </resources>

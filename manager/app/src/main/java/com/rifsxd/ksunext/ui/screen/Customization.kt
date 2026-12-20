@@ -147,7 +147,7 @@ fun CustomizationScreen(navigator: DestinationsNavigator) {
             ArrowPreference(
                 title = language,
                 summary = currentLanguageDisplay,
-                startAction = { Icon(Icons.Filled.Translate, language) },
+                startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.Translate, language) },
                 onClick = { showLanguageSheet = true }
             )
 
@@ -242,6 +242,7 @@ fun CustomizationScreen(navigator: DestinationsNavigator) {
 
           CategoryCard(stringResource(R.string.ambasu_cat_font)) {
                 com.rifsxd.ksunext.ui.customize.FontSection()
+                com.rifsxd.ksunext.ui.customize.AppTextSizeSection()
           }
 
           CategoryCard(stringResource(R.string.ambasu_cat_music)) {
@@ -283,12 +284,9 @@ fun CustomizationScreen(navigator: DestinationsNavigator) {
 /** AmbaSU7: labeled category group for the Customization menu. */
 @Composable
 private fun CategoryCard(title: String, content: @Composable () -> Unit) {
-    Text(
-        text = title,
-        color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
-        modifier = Modifier.padding(start = 4.dp, top = 16.dp, bottom = 8.dp)
-    )
-    Card(modifier = Modifier.fillMaxWidth()) {
+    // AmbaSU23: HyperOS big-title group header + grouped rounded card.
+    com.rifsxd.ksunext.ui.component.HyperOsSectionTitle(title)
+    com.rifsxd.ksunext.ui.component.HyperOsCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(vertical = 4.dp)) {
             content()
         }

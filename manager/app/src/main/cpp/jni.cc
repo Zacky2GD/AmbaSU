@@ -114,6 +114,20 @@ Java_com_rifsxd_ksunext_Natives_isManager(JNIEnv *env, jclass clazz) {
     return is_manager();
 }
 
+extern "C"
+JNIEXPORT jintArray JNICALL
+Java_com_rifsxd_ksunext_Natives_probeKernelInfo(JNIEnv *env, jclass clazz) {
+    // AmbaSU23: [version, flags] from an uncached GET_INFO. Works
+    // even when uncrowned (fd self-install + always_allow ioctl),
+    // so the repair flow can tell "kernel absent" apart from
+    // "crown lost". flags bit KSU_GET_INFO_FLAG_MANAGER = crowned.
+    auto info = get_info_fresh();
+    jint values[2] = {static_cast<jint>(info.version), static_cast<jint>(info.flags)};
+    jintArray result = env->NewIntArray(2);
+    env->SetIntArrayRegion(result, 0, 2, values);
+    return result;
+}
+
 static void fillIntArray(JNIEnv *env, jobject list, int *data, int count) {
     auto cls = env->GetObjectClass(list);
     auto add = env->GetMethodID(cls, "add", "(Ljava/lang/Object;)Z");

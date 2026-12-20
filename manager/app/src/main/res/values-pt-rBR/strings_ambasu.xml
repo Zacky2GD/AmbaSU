@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="ambasu_cat_general">Geral</string>
     <string name="ambasu_cat_theme">Tema</string>
@@ -288,22 +288,26 @@
     <string name="ambasu_music_search_no_local">Nenhuma faixa local corresponde a "%1$s"</string>
     <string name="ambasu_np_output">Este telefone</string>
 
-    <!-- AmbaSU13 -->
+    
     <string name="ambasu_music_auto_lyrics">Mostrar letras automaticamente</string>
     <string name="ambasu_music_auto_lyrics_summary">Abrir as letras em tela cheia automaticamente quando a reprodução estiver ociosa</string>
     <string name="ambasu_np_lyrics_by">Letra de %1$s</string>
     <string name="ambasu_loading_title">Animação de carregamento</string>
     <string name="ambasu_loading_summary">Exibida na inicialização e enquanto a música carrega</string>
     <string name="ambasu_loading_original">Original</string>
-    <string name="ambasu_loading_image">Imagem personalizada</string>
-    <string name="ambasu_loading_gif">GIF personalizado</string>
-    <string name="ambasu_loading_video">Vídeo personalizado</string>
+    <string name="ambasu_loading_image">Imagem</string>
+    <string name="ambasu_loading_gif">GIF</string>
+    <string name="ambasu_loading_video">Vídeo</string>
     <string name="ambasu_loading_pick_image">Escolher uma imagem</string>
     <string name="ambasu_loading_pick_gif">Escolher um GIF</string>
     <string name="ambasu_loading_pick_video">Escolher um vídeo</string>
     <string name="ambasu_loading_current">Atual: %1$s</string>
     <string name="ambasu_loading_updated">Animação de carregamento atualizada</string>
     <string name="ambasu_loading_failed">Não foi possível carregar esse arquivo</string>
+    <string name="ambasu_loading_text_size">Tamanho do texto</string>
+    <string name="ambasu_loading_text_small">Pequeno</string>
+    <string name="ambasu_loading_text_default">Padrão</string>
+    <string name="ambasu_loading_text_large">Grande</string>
     <string name="ambasu_np_share">Compartilhar</string>
     <string name="ambasu_np_lyrics_source">Trocar fonte da letra</string>
     <string name="ambasu_np_translation">Mostrar tradução</string>
@@ -317,7 +321,7 @@
     <string name="ambasu_search_filter_albums">Álbuns</string>
     <string name="ambasu_search_filter_artists">Artistas</string>
 
-    <!-- AmbaSU15: Play Integrity status checker (read-only) -->
+    
     <string name="ambasu_integrity_title">Play Integrity</string>
     <string name="ambasu_integrity_summary">Verificar veredictos de integridade (somente leitura)</string>
     <string name="ambasu_integrity_desc">Requests a Play Integrity verdict token from Google Play services and shows the request result plus the device environment facts behind the verdict. This checker only reads — it never spoofs or alters verdicts.</string>
@@ -376,7 +380,7 @@
     <string name="ambasu_integrity_project_current">Projeto atual: %1$s</string>
     <string name="ambasu_integrity_setup_title">Configurar um projeto na nuvem</string>
     <string name="ambasu_integrity_setup_step1">1. Crie um projeto gratuito do Google Cloud em console.cloud.google.com</string>
-    <string name="ambasu_integrity_setup_step2">2. Ative a &quot;API Play Integrity&quot; para esse projeto</string>
+    <string name="ambasu_integrity_setup_step2">2. Ative a "API Play Integrity" para esse projeto</string>
     <string name="ambasu_integrity_setup_step3">3. Cole o número do projeto (só dígitos) acima e toque em Salvar</string>
     <string name="ambasu_integrity_setup_note">Este app não é distribuído pela Play Console, então os vereditos de reconhecimento do app podem vir sem avaliação. Os vereditos do aparelho continuam válidos.</string>
     <string name="ambasu_integrity_need_project">Adicione acima um número de projeto na nuvem para rodar a verificação.</string>
@@ -425,4 +429,77 @@
     <string name="ambasu_onboard_music_title">Música integrada</string>
     <string name="ambasu_onboard_music_sub">Arquivos locais e YouTube Music com letras sincronizadas, crossfade e reprodução em segundo plano, sem app extra.</string>
     <string name="ambasu_onboard_root_title">O root continua KernelSU-Next</string>
+
+    
+    <string name="ambasu_conflict_check">Verificar conflitos</string>
+    <string name="ambasu_conflict_title">Conflitos de módulos</string>
+    <string name="ambasu_conflict_scanning">Analisando módulos...</string>
+    <string name="ambasu_conflict_rescan">Verificar de novo</string>
+    <string name="ambasu_conflict_summary">%1$s, %2$s, %3$s</string>
+    <plurals name="ambasu_conflict_error_count">
+        <item quantity="one">%d erro</item>
+        <item quantity="other">%d erros</item>
+    </plurals>
+    <plurals name="ambasu_conflict_warning_count">
+        <item quantity="one">%d aviso</item>
+        <item quantity="other">%d avisos</item>
+    </plurals>
+    <plurals name="ambasu_conflict_note_count">
+        <item quantity="one">%d nota</item>
+        <item quantity="other">%d notas</item>
+    </plurals>
+    <string name="ambasu_conflict_checked">%1$d módulos verificados</string>
+    <string name="ambasu_conflict_mode">Modo de montagem: %1$s</string>
+    <string name="ambasu_conflict_clear_title">Nenhum conflito encontrado</string>
+    <string name="ambasu_conflict_clear_desc">Seus módulos ativados não entram em conflito entre si nem com o mecanismo de montagem.</string>
+    <string name="ambasu_conflict_no_root">Não foi possível ler o estado dos módulos. Confirme que o acesso root foi concedido e verifique de novo.</string>
+    <string name="ambasu_conflict_sev_error">Erro</string>
+    <string name="ambasu_conflict_sev_warning">Aviso</string>
+    <string name="ambasu_conflict_sev_info">Nota</string>
+    <string name="ambasu_conflict_modules">Módulos: %1$s</string>
+    <string name="ambasu_conflict_files">Arquivos: %1$s</string>
+    <string name="ambasu_conflict_files_more">e mais %1$d arquivos</string>
+    <string name="ambasu_conflict_fix">Correção sugerida: %1$s</string>
+    <string name="ambasu_conflict_t_metamodules">Vários metamódulos</string>
+    <string name="ambasu_conflict_t_overlap">Módulos substituem os mesmos arquivos</string>
+    <string name="ambasu_conflict_t_selfmount_early">O módulo monta arquivos por conta própria na inicialização</string>
+    <string name="ambasu_conflict_t_selfmount_late">O módulo monta arquivos por conta própria após a inicialização</string>
+    <string name="ambasu_conflict_t_zygisk">Várias implementações do Zygisk</string>
+    <string name="ambasu_conflict_t_never_mounts">Os arquivos do módulo nunca serão montados</string>
+    <string name="ambasu_conflict_t_no_protector">Sem protetor contra bootloop</string>
+    <string name="ambasu_conflict_t_remove">Módulo aguardando remoção</string>
+    <string name="ambasu_conflict_t_duplicate">Id de módulo duplicado</string>
+    <string name="ambasu_conflict_t_id_mismatch">Id do módulo não confere</string>
+    <string name="ambasu_conflict_t_blocking">Script de inicialização lento ou bloqueante</string>
+    <string name="ambasu_conflict_d_metamodules">Apenas um metamódulo pode controlar a montagem dos módulos. Com mais de um instalado, não dá para prever qual vence, e os módulos podem ser montados errado ou nem ser montados.</string>
+    <string name="ambasu_conflict_d_overlap">Estes módulos fornecem os mesmos arquivos do sistema. Só uma versão pode vencer na inicialização, então as mudanças do outro módulo são ignoradas em silêncio e o comportamento pode mudar após atualizações.</string>
+    <string name="ambasu_conflict_d_selfmount_early">Este módulo pede para o mecanismo de montagem ignorá-lo e depois monta arquivos por conta própria no post-fs-data.sh. Isso roda antes de o Android iniciar, então uma falha ou travamento ali pode travar a tela inicial em loop e o celular nunca liga.</string>
+    <string name="ambasu_conflict_d_selfmount_late">Este módulo pede para o mecanismo de montagem ignorá-lo e depois monta arquivos por conta própria no service.sh. As montagens dele podem brigar com as do mecanismo e sumir ou duplicar após atualizações.</string>
+    <string name="ambasu_conflict_d_zygisk">Mais de uma implementação do Zygisk está ativada. Elas injetam nos mesmos processos, o que causa travamentos, módulos quebrados e problemas de inicialização.</string>
+    <string name="ambasu_conflict_d_never_mounts">O modo de montagem é metamódulo, mas nenhum metamódulo está instalado e ativado. Os arquivos de sistema deste módulo nunca são montados, então o módulo não faz nada.</string>
+    <string name="ambasu_conflict_d_no_protector">O modo de montagem OverlayFS está ativo e nenhum módulo protetor contra bootloop está ativado. Se um módulo quebrar a inicialização, nada o desativará automaticamente e o celular pode travar em loop na tela inicial.</string>
+    <string name="ambasu_conflict_d_remove">Este módulo está marcado para remoção. Ele para de montar agora e é apagado na próxima reinicialização.</string>
+    <string name="ambasu_conflict_d_duplicate">Duas pastas de módulo reivindicam o mesmo id. O gerenciador e o mecanismo de montagem não conseguem diferenciá-las, então interruptores e atualizações podem atingir o módulo errado.</string>
+    <string name="ambasu_conflict_d_id_mismatch">O id no module.prop não confere com o nome da pasta do módulo. Atualizações e interruptores podem atingir o módulo errado.</string>
+    <string name="ambasu_conflict_d_blocking">O post-fs-data.sh deste módulo espera muito tempo ou entra em loop no início da inicialização. Tudo depois dele também espera, então a inicialização fica lenta ou trava na tela inicial.</string>
+    <string name="ambasu_conflict_f_metamodules">Mantenha apenas um metamódulo ativado e desinstale os outros.</string>
+    <string name="ambasu_conflict_f_overlap">Desative um dos módulos, ou remova os arquivos compartilhados de um deles.</string>
+    <string name="ambasu_conflict_f_selfmount_early">Atualize o módulo para que o mecanismo de montagem monte os arquivos dele (sem skip_mount, sem comandos mount no post-fs-data.sh), ou desative-o antes de reiniciar.</string>
+    <string name="ambasu_conflict_f_selfmount_late">Atualize o módulo para que o mecanismo de montagem monte os arquivos dele, ou desative-o.</string>
+    <string name="ambasu_conflict_f_zygisk">Mantenha apenas uma implementação do Zygisk ativada e desative o resto.</string>
+    <string name="ambasu_conflict_f_never_mounts">Instale e ative um metamódulo, ou mude o modo de montagem para OverlayFS ou Magic Mount nas Configurações.</string>
+    <string name="ambasu_conflict_f_no_protector">Instale e ative um módulo protetor contra bootloop antes de reiniciar com OverlayFS.</string>
+    <string name="ambasu_conflict_f_remove">Reinicie para concluir a remoção, ou restaure o módulo na tela de Módulos.</string>
+    <string name="ambasu_conflict_f_duplicate">Desinstale um dos módulos com o id duplicado.</string>
+    <string name="ambasu_conflict_f_id_mismatch">Reinstale o módulo para que o nome da pasta e o id do module.prop confiram.</string>
+    <string name="ambasu_conflict_f_blocking">Atualize o módulo, ou mova esperas longas do post-fs-data.sh para o service.sh.</string>
+<string name="ambasu_repair_button">Reparar</string><string name="ambasu_repair_title">Reparar KernelSU</string><string name="ambasu_repair_explain">O AmbaSU perdeu sua coroa de gerenciador, por isso o kernel não reconhece este app. O reparo reinstala e verifica o daemon e restaura a coroa sem precisar de outro app gerenciador.</string><string name="ambasu_repair_probing">Verificando o estado do daemon e da coroa...</string><string name="ambasu_repair_kernel_present">Driver do kernel: presente</string><string name="ambasu_repair_kernel_absent">Driver do kernel: não detectado</string><string name="ambasu_repair_crown_ok">Coroa de gerenciador: ativa</string><string name="ambasu_repair_crown_lost">Coroa de gerenciador: perdida</string><string name="ambasu_repair_daemon_ok">Arquivo do daemon: íntegro</string><string name="ambasu_repair_daemon_bad">Arquivo do daemon: precisa de reinstalação</string><string name="ambasu_repair_daemon_unknown">Arquivo do daemon: desconhecido (sem shell root)</string><string name="ambasu_repair_run">Reparar agora</string><string name="ambasu_repair_running">Reparando...</string><string name="ambasu_repair_done_ok">Reparo concluído. O KernelSU está funcionando novamente.</string><string name="ambasu_repair_done_reboot">Reparo preparado. Reinicie para concluir: o daemon recorova o AmbaSU na inicialização.</string><string name="ambasu_repair_reboot_now">Reiniciar agora</string><string name="ambasu_repair_reboot_manual">Reinicie o telefone manualmente para concluir o reparo.</string><string name="ambasu_repair_failed">O reparo não pôde terminar aqui. Reinicie uma vez; se persistir, abra Instalar.</string><string name="ambasu_repair_open_install">Abrir Instalar</string><string name="ambasu_repair_close">Fechar</string>    <string name="ambasu_lsposed_credit">Tema e correções mesclados do gerenciador LSPosed — obrigado aos desenvolvedores do LSPosed</string>
+    <string name="ambasu_splash_tagline">KernelSU-Next manager fork</string>
+    <string name="ambasu_transition_blur">Desfoque</string>
+    <string name="ambasu_transition_blur_summary">As telas se fundem com desfoque, como no LSPosed</string>
+    <string name="ambasu_text_size">Tamanho do texto</string>
+    <string name="ambasu_text_size_summary">Compacto combina com a densidade do LSPosed. Vale para todo o app.</string>
+    <string name="ambasu_text_compact">Compacto</string>
+    <string name="ambasu_text_standard">Padrão</string>
+    <string name="ambasu_text_large">Grande</string>
 </resources>

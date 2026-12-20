@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="ambasu_cat_general">ทั่วไป</string>
     <string name="ambasu_cat_theme">ธีม</string>
@@ -288,22 +288,26 @@
     <string name="ambasu_music_search_no_local">ไม่มีเพลงในเครื่องที่ตรงกับ "%1$s"</string>
     <string name="ambasu_np_output">โทรศัพท์เครื่องนี้</string>
 
-    <!-- AmbaSU13 -->
+    
     <string name="ambasu_music_auto_lyrics">แสดงเนื้อเพลงอัตโนมัติ</string>
     <string name="ambasu_music_auto_lyrics_summary">เปิดเนื้อเพลงเต็มหน้าจออัตโนมัติเมื่อหน้าจอเล่นเพลงว่าง</string>
     <string name="ambasu_np_lyrics_by">เนื้อเพลงโดย %1$s</string>
     <string name="ambasu_loading_title">แอนิเมชันโหลด</string>
     <string name="ambasu_loading_summary">แสดงตอนเริ่มต้นและขณะโหลดเพลง</string>
     <string name="ambasu_loading_original">ต้นฉบับ</string>
-    <string name="ambasu_loading_image">รูปภาพกำหนดเอง</string>
-    <string name="ambasu_loading_gif">GIF กำหนดเอง</string>
-    <string name="ambasu_loading_video">วิดีโอกำหนดเอง</string>
+    <string name="ambasu_loading_image">รูปภาพ</string>
+    <string name="ambasu_loading_gif">GIF</string>
+    <string name="ambasu_loading_video">วิดีโอ</string>
     <string name="ambasu_loading_pick_image">เลือกรูปภาพ</string>
     <string name="ambasu_loading_pick_gif">เลือก GIF</string>
     <string name="ambasu_loading_pick_video">เลือกวิดีโอ</string>
     <string name="ambasu_loading_current">ปัจจุบัน: %1$s</string>
     <string name="ambasu_loading_updated">อัปเดตแอนิเมชันโหลดแล้ว</string>
     <string name="ambasu_loading_failed">โหลดไฟล์นั้นไม่ได้</string>
+    <string name="ambasu_loading_text_size">ขนาดข้อความ</string>
+    <string name="ambasu_loading_text_small">เล็ก</string>
+    <string name="ambasu_loading_text_default">ค่าเริ่มต้น</string>
+    <string name="ambasu_loading_text_large">ใหญ่</string>
     <string name="ambasu_np_share">แชร์</string>
     <string name="ambasu_np_lyrics_source">เปลี่ยนแหล่งเนื้อเพลง</string>
     <string name="ambasu_np_translation">แสดงคำแปล</string>
@@ -317,7 +321,7 @@
     <string name="ambasu_search_filter_albums">อัลบั้ม</string>
     <string name="ambasu_search_filter_artists">ศิลปิน</string>
 
-    <!-- AmbaSU15: Play Integrity status checker (read-only) -->
+    
     <string name="ambasu_integrity_title">Play Integrity</string>
     <string name="ambasu_integrity_summary">ตรวจสอบคำตัดสินความสมบูรณ์ของอุปกรณ์ (อ่านอย่างเดียว)</string>
     <string name="ambasu_integrity_desc">Requests a Play Integrity verdict token from Google Play services and shows the request result plus the device environment facts behind the verdict. This checker only reads — it never spoofs or alters verdicts.</string>
@@ -376,7 +380,7 @@
     <string name="ambasu_integrity_project_current">โปรเจกต์ปัจจุบัน: %1$s</string>
     <string name="ambasu_integrity_setup_title">ตั้งค่าโปรเจกต์คลาวด์</string>
     <string name="ambasu_integrity_setup_step1">1. สร้างโปรเจกต์ Google Cloud ฟรีที่ console.cloud.google.com</string>
-    <string name="ambasu_integrity_setup_step2">2. เปิดใช้ &quot;Play Integrity API&quot; สำหรับโปรเจกต์นั้น</string>
+    <string name="ambasu_integrity_setup_step2">2. เปิดใช้ "Play Integrity API" สำหรับโปรเจกต์นั้น</string>
     <string name="ambasu_integrity_setup_step3">3. วางหมายเลขโปรเจกต์ (ตัวเลขเท่านั้น) ด้านบนแล้วแตะบันทึก</string>
     <string name="ambasu_integrity_setup_note">แอปนี้ไม่ได้เผยแพร่ผ่าน Play Console คำตัดสินการรู้จักแอปอาจไม่ได้รับการประเมิน แต่คำตัดสินของอุปกรณ์ยังคงมีความหมาย</string>
     <string name="ambasu_integrity_need_project">เพิ่มหมายเลขโปรเจกต์คลาวด์ด้านบนเพื่อเริ่มการตรวจสอบ</string>
@@ -425,4 +429,74 @@
     <string name="ambasu_onboard_music_title">เพลงในตัว</string>
     <string name="ambasu_onboard_music_sub">ไฟล์ในเครื่องและ YouTube Music พร้อมเนื้อเพลงซิงค์ ครอสเฟด และเล่นเบื้องหลัง - ไม่ต้องใช้แอปเล่นเพลงแยก</string>
     <string name="ambasu_onboard_root_title">รูทยังคงเป็น KernelSU-Next</string>
+
+    
+    <string name="ambasu_conflict_check">ตรวจสอบความขัดแย้ง</string>
+    <string name="ambasu_conflict_title">ความขัดแย้งของโมดูล</string>
+    <string name="ambasu_conflict_scanning">กำลังสแกนโมดูล...</string>
+    <string name="ambasu_conflict_rescan">ตรวจสอบอีกครั้ง</string>
+    <string name="ambasu_conflict_summary">%1$s %2$s %3$s</string>
+    <plurals name="ambasu_conflict_error_count">
+        <item quantity="other">ข้อผิดพลาด %d รายการ</item>
+    </plurals>
+    <plurals name="ambasu_conflict_warning_count">
+        <item quantity="other">คำเตือน %d รายการ</item>
+    </plurals>
+    <plurals name="ambasu_conflict_note_count">
+        <item quantity="other">หมายเหตุ %d รายการ</item>
+    </plurals>
+    <string name="ambasu_conflict_checked">ตรวจสอบโมดูลแล้ว %1$d รายการ</string>
+    <string name="ambasu_conflict_mode">โหมดเมานต์: %1$s</string>
+    <string name="ambasu_conflict_clear_title">ไม่พบความขัดแย้ง</string>
+    <string name="ambasu_conflict_clear_desc">โมดูลที่เปิดใช้งานของคุณไม่ขัดแย้งกันเองหรือกับเอนจินเมานต์</string>
+    <string name="ambasu_conflict_no_root">ไม่สามารถอ่านสถานะโมดูลได้ ตรวจสอบว่าให้สิทธิ์รูทแล้ว จากนั้นตรวจสอบอีกครั้ง</string>
+    <string name="ambasu_conflict_sev_error">ข้อผิดพลาด</string>
+    <string name="ambasu_conflict_sev_warning">คำเตือน</string>
+    <string name="ambasu_conflict_sev_info">หมายเหตุ</string>
+    <string name="ambasu_conflict_modules">โมดูล: %1$s</string>
+    <string name="ambasu_conflict_files">ไฟล์: %1$s</string>
+    <string name="ambasu_conflict_files_more">และอีก %1$d ไฟล์</string>
+    <string name="ambasu_conflict_fix">วิธีแก้ที่แนะนำ: %1$s</string>
+    <string name="ambasu_conflict_t_metamodules">มีเมตาโมดูลหลายตัว</string>
+    <string name="ambasu_conflict_t_overlap">โมดูลแทนที่ไฟล์เดียวกัน</string>
+    <string name="ambasu_conflict_t_selfmount_early">โมดูลเมานต์ไฟล์เองตอนบูต</string>
+    <string name="ambasu_conflict_t_selfmount_late">โมดูลเมานต์ไฟล์เองหลังบูต</string>
+    <string name="ambasu_conflict_t_zygisk">มี Zygisk หลายตัว</string>
+    <string name="ambasu_conflict_t_never_mounts">ไฟล์ของโมดูลจะไม่ถูกเมานต์เลย</string>
+    <string name="ambasu_conflict_t_no_protector">ไม่มีตัวป้องกันบูตลูป</string>
+    <string name="ambasu_conflict_t_remove">โมดูลรอการลบ</string>
+    <string name="ambasu_conflict_t_duplicate">id โมดูลซ้ำ</string>
+    <string name="ambasu_conflict_t_id_mismatch">id โมดูลไม่ตรงกัน</string>
+    <string name="ambasu_conflict_t_blocking">สคริปต์บูตช้าหรือบล็อกการบูต</string>
+    <string name="ambasu_conflict_d_metamodules">เมตาโมดูลเพียงตัวเดียวเท่านั้นที่ควบคุมการเมานต์โมดูลได้ หากติดตั้งหลายตัว จะคาดเดาไม่ได้ว่าตัวไหนชนะ และโมดูลอาจเมานต์ผิดหรือไม่เมานต์เลย</string>
+    <string name="ambasu_conflict_d_overlap">โมดูลเหล่านี้ให้ไฟล์ระบบเดียวกัน ตอนบูตมีเพียงเวอร์ชันเดียวเท่านั้นที่ชนะ การเปลี่ยนแปลงของโมดูลอื่นจึงถูกมองข้ามเงียบ ๆ และพฤติกรรมอาจเปลี่ยนหลังอัปเดต</string>
+    <string name="ambasu_conflict_d_selfmount_early">โมดูลนี้บอกให้เอนจินเมานต์ข้ามมันไป แล้วเมานต์ไฟล์เองใน post-fs-data.sh ซึ่งทำงานก่อน Android เริ่ม ความล้มเหลวหรือการค้างที่นั่นจึงทำให้หน้าจอเริ่มต้นวนลูปและโทรศัพท์บูตไม่ขึ้นเลย</string>
+    <string name="ambasu_conflict_d_selfmount_late">โมดูลนี้บอกให้เอนจินเมานต์ข้ามมันไป แล้วเมานต์ไฟล์เองใน service.sh การเมานต์ของมันอาจชนกับการเมานต์ของเอนจินและหายไปหรือซ้ำซ้อนหลังอัปเดต</string>
+    <string name="ambasu_conflict_d_zygisk">มี Zygisk มากกว่าหนึ่งตัวที่เปิดใช้งาน พวกมันฉีดเข้าโปรเซสเดียวกัน ทำให้เกิดการแครช โมดูลเสีย และปัญหาการบูต</string>
+    <string name="ambasu_conflict_d_never_mounts">โหมดเมานต์ตั้งเป็นเมตาโมดูล แต่ไม่มีเมตาโมดูลที่ติดตั้งและเปิดใช้งาน ไฟล์ระบบของโมดูลนี้จึงไม่ถูกเมานต์เลย โมดูลจึงไม่ทำอะไรเลย</string>
+    <string name="ambasu_conflict_d_no_protector">โหมดเมานต์ OverlayFS กำลังใช้งานและไม่มีโมดูลป้องกันบูตลูปที่เปิดใช้งาน หากโมดูลทำให้บูตเสีย จะไม่มีอะไรปิดมันโดยอัตโนมัติและโทรศัพท์อาจวนลูปที่หน้าจอเริ่มต้น</string>
+    <string name="ambasu_conflict_d_remove">โมดูลนี้ถูกทำเครื่องหมายให้ลบ มันหยุดเมานต์ตอนนี้และจะถูกลบในการรีบูตครั้งถัดไป</string>
+    <string name="ambasu_conflict_d_duplicate">โฟลเดอร์โมดูลสองโฟลเดอร์อ้าง id โมดูลเดียวกัน ตัวจัดการและเอนจินเมานต์แยกไม่ออก สวิตช์และการอัปเดตจึงอาจไปโดนโมดูลผิดตัว</string>
+    <string name="ambasu_conflict_d_id_mismatch">id ใน module.prop ไม่ตรงกับชื่อโฟลเดอร์โมดูล การอัปเดตและสวิตช์อาจไปโดนโมดูลผิดตัว</string>
+    <string name="ambasu_conflict_d_blocking">post-fs-data.sh ของโมดูลนี้รอนานหรือวนลูปในช่วงบูตแรก ทุกอย่างหลังจากนั้นก็รอด้วย การบูตจึงช้าหรือค้างที่หน้าจอเริ่มต้น</string>
+    <string name="ambasu_conflict_f_metamodules">เปิดใช้งานเมตาโมดูลเพียงตัวเดียวและถอนการติดตั้งตัวอื่น</string>
+    <string name="ambasu_conflict_f_overlap">ปิดโมดูลตัวหนึ่ง หรือลบไฟล์ที่ใช้ร่วมกันออกจากตัวใดตัวหนึ่ง</string>
+    <string name="ambasu_conflict_f_selfmount_early">อัปเดตโมดูลให้เอนจินเมานต์เป็นผู้เมานต์ไฟล์ (ไม่มี skip_mount ไม่มีคำสั่ง mount ใน post-fs-data.sh) หรือปิดมันก่อนรีบูต</string>
+    <string name="ambasu_conflict_f_selfmount_late">อัปเดตโมดูลให้เอนจินเมานต์เป็นผู้เมานต์ไฟล์ หรือปิดมัน</string>
+    <string name="ambasu_conflict_f_zygisk">เปิดใช้งาน Zygisk เพียงตัวเดียวและปิดตัวที่เหลือ</string>
+    <string name="ambasu_conflict_f_never_mounts">ติดตั้งและเปิดใช้งานเมตาโมดูล หรือเปลี่ยนโหมดเมานต์เป็น OverlayFS หรือ Magic Mount ในการตั้งค่า</string>
+    <string name="ambasu_conflict_f_no_protector">ติดตั้งและเปิดใช้งานโมดูลป้องกันบูตลูปก่อนรีบูตด้วย OverlayFS</string>
+    <string name="ambasu_conflict_f_remove">รีบูตเพื่อลบให้เสร็จ หรือกู้คืนโมดูลจากหน้าโมดูล</string>
+    <string name="ambasu_conflict_f_duplicate">ถอนการติดตั้งโมดูลที่มี id ซ้ำตัวใดตัวหนึ่ง</string>
+    <string name="ambasu_conflict_f_id_mismatch">ติดตั้งโมดูลใหม่เพื่อให้ชื่อโฟลเดอร์และ id ใน module.prop ตรงกัน</string>
+    <string name="ambasu_conflict_f_blocking">อัปเดตโมดูล หรือย้ายการรอนานจาก post-fs-data.sh ไป service.sh</string>
+<string name="ambasu_repair_button">ซ่อมแซม</string><string name="ambasu_repair_title">ซ่อมแซม KernelSU</string><string name="ambasu_repair_explain">AmbaSU สูญเสียมงกุฎผู้จัดการ เคอร์เนลจึงไม่รู้จักแอปนี้ การซ่อมแซมจะติดตั้งเดมอนใหม่และตรวจสอบ พร้อมคืนมงกุฎโดยไม่ต้องใช้แอปผู้จัดการอื่น</string><string name="ambasu_repair_probing">กำลังตรวจสอบสถานะเดมอนและมงกุฎ...</string><string name="ambasu_repair_kernel_present">ไดรเวอร์เคอร์เนล: มีอยู่</string><string name="ambasu_repair_kernel_absent">ไดรเวอร์เคอร์เนล: ไม่พบ</string><string name="ambasu_repair_crown_ok">มงกุฎผู้จัดการ: ใช้งานอยู่</string><string name="ambasu_repair_crown_lost">มงกุฎผู้จัดการ: สูญหาย</string><string name="ambasu_repair_daemon_ok">ไฟล์เดมอน: ปกติ</string><string name="ambasu_repair_daemon_bad">ไฟล์เดมอน: ต้องติดตั้งใหม่</string><string name="ambasu_repair_daemon_unknown">ไฟล์เดมอน: ไม่ทราบ (ไม่มีรูทเชลล์)</string><string name="ambasu_repair_run">ซ่อมแซมตอนนี้</string><string name="ambasu_repair_running">กำลังซ่อมแซม...</string><string name="ambasu_repair_done_ok">ซ่อมแซมเสร็จสิ้น KernelSU กลับมาทำงานอีกครั้ง</string><string name="ambasu_repair_done_reboot">เตรียมการซ่อมแซมแล้ว รีบูตเพื่อเสร็จสิ้น: เดมอนจะสวมมงกุฎให้ AmbaSU อีกครั้งตอนบูต</string><string name="ambasu_repair_reboot_now">รีบูตตอนนี้</string><string name="ambasu_repair_reboot_manual">รีสตาร์ทโทรศัพท์ด้วยตนเองเพื่อเสร็จสิ้นการซ่อมแซม</string><string name="ambasu_repair_failed">ไม่สามารถซ่อมแซมให้เสร็จที่นี่ได้ รีบูตหนึ่งครั้ง หากยังคงอยู่ ให้เปิดติดตั้ง</string><string name="ambasu_repair_open_install">เปิดติดตั้ง</string><string name="ambasu_repair_close">ปิด</string>    <string name="ambasu_lsposed_credit">รวมธีมและการแก้ไขจากตัวจัดการ LSPosed — ขอบคุณนักพัฒนา LSPosed</string>
+    <string name="ambasu_splash_tagline">KernelSU-Next manager fork</string>
+    <string name="ambasu_transition_blur">เบลอ</string>
+    <string name="ambasu_transition_blur_summary">หน้าจอเปลี่ยนแบบเบลอเหมือน LSPosed</string>
+    <string name="ambasu_text_size">ขนาดข้อความ</string>
+    <string name="ambasu_text_size_summary">กะทัดรัดตรงกับความหนาแน่นของ LSPosed ใช้ทั้งแอป</string>
+    <string name="ambasu_text_compact">กะทัดรัด</string>
+    <string name="ambasu_text_standard">มาตรฐาน</string>
+    <string name="ambasu_text_large">ใหญ่</string>
 </resources>

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -27,11 +28,18 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.layout.ContentScale
+import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -44,6 +52,7 @@ import top.yukonga.miuix.kmp.basic.Badge
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.Text
+import com.rifsxd.ksunext.ui.theme.ThemeVariant
 import top.yukonga.miuix.kmp.blur.Backdrop
 import top.yukonga.miuix.kmp.glass.GlassNavigationBar
 import top.yukonga.miuix.kmp.glass.GlassNavigationItem
@@ -82,26 +91,32 @@ fun MergedNavBar(
     val style = remember(dark, liquid) { ambaGlassStyle(dark, liquid) }
     val track = MusicPlayer.currentTrack
     val miniVisible = showMiniPlayer && track != null
+    // AmbaSU24 press physics: glass flexes under the finger.
+    var barPress by remember { mutableStateOf(0f) }
+    var miniPress by remember { mutableStateOf(0f) }
 
-    // AmbaSU14: pill and bar are both full capsules; the pill floats
-    // with its own gap above the bar (Apple reference).
-    val miniShape = remember {
+    // AmbaSU26 variant geometry: v22 keeps its shipped 28/30dp
+    // capsules with 16dp margins; LSPosed uses the reference video's
+    // floating pill (24dp margins, 32dp capsule).
+    val miniCorner = if (ThemeVariant.isV22) 28.dp else 30.dp
+    val barCorner = if (ThemeVariant.isV22) 30.dp else 32.dp
+    val miniShape = remember(miniCorner) {
         GlassShape(
-            CornerSize(28.dp), CornerSize(28.dp),
-            CornerSize(28.dp), CornerSize(28.dp)
+            CornerSize(miniCorner), CornerSize(miniCorner),
+            CornerSize(miniCorner), CornerSize(miniCorner)
         )
     }
-    val barShape = remember {
+    val barShape = remember(barCorner) {
         GlassShape(
-            CornerSize(30.dp), CornerSize(30.dp),
-            CornerSize(30.dp), CornerSize(30.dp)
+            CornerSize(barCorner), CornerSize(barCorner),
+            CornerSize(barCorner), CornerSize(barCorner)
         )
     }
 
     Column(
         modifier = Modifier
-            .padding(horizontal = 16.dp)
-            .padding(bottom = 10.dp)
+            .padding(horizontal = if (ThemeVariant.isV22) 16.dp else 24.dp)
+            .padding(bottom = if (ThemeVariant.isV22) 10.dp else 16.dp)
     ) {
         // AmbaSU14: floating mini-player pill (Apple reference) —
         // artwork, title, artist, pause + next glyphs, hairline
@@ -127,6 +142,8 @@ fun MergedNavBar(
                                 material = material,
                                 stroke = stroke
                             )
+                            .ambaGlassPress { miniPress = it }
+                            .ambaLiquidGlassEdge(miniShape, miniCorner, dark, liquid, seed, press = miniPress)
                     ) {
                         Row(
                             modifier = Modifier
@@ -207,7 +224,7 @@ fun MergedNavBar(
                                 modifier = Modifier
                                     .fillMaxWidth(progress)
                                     .height(3.dp)
-                                    .background(scheme.onBackground.copy(alpha = 0.85f))
+                                    .background(com.rifsxd.ksunext.ui.component.hyperOsAccentBrush())
                             )
                         }
                         Spacer(Modifier.height(8.dp))
@@ -216,50 +233,190 @@ fun MergedNavBar(
             }
         }
 
-        // AmbaSU8's exact nav bar: Miuix GlassNavigationBar with its
-        // spring sliding indicator. Music rides in the same items
-        // list as every other destination.
-        val items = destinations.mapIndexed { index, destination ->
-            GlassNavigationItem(
-                icon = if (index == selectedIndex) destination.iconSelected else destination.iconNotSelected,
-                label = stringResource(destination.label),
-                contentDescription = stringResource(destination.label),
-                badge = when {
-                    destination == BottomBarDestination.Module && moduleCount > 0 -> {
-                        {
-                            Badge {
-                                Text(moduleCount.toString(), fontSize = 9.sp)
-                            }
-                        }
-                    }
-                    destination == BottomBarDestination.Music && MusicPlayer.isPlaying && index != selectedIndex -> {
-                        {
-                            Box(
-                                modifier = Modifier
-                                    .size(7.dp)
-                                    .clip(CircleShape)
-                                    .background(scheme.primary)
-                            )
-                        }
-                    }
-                    else -> null
-                },
-            )
+        // AmbaSU26: variant nav bars. The v25 recorded-layer lens
+        // (AmbaLensNavBar) is removed: sampling a layerBackdrop of
+        // the items row from inside the same bar, with a lens taller
+        // than its clipped host, is the prime suspect for the broken
+        // v25 render. Both variants below use only proven paths:
+        // glassPanel over the screen backdrop (v22-v24) and plain
+        // layout/animation for the indicator.
+        Box(modifier = Modifier.ambaGlassPress { barPress = it }) {
+            if (ThemeVariant.isV22) {
+                V22NavBar(
+                    destinations = destinations,
+                    selectedIndex = selectedIndex,
+                    onSelect = onSelect,
+                    backdrop = backdrop,
+                    moduleCount = moduleCount,
+                    barShape = barShape,
+                    style = style,
+                    material = material,
+                    stroke = stroke,
+                    liquid = liquid,
+                )
+            } else {
+                LsposedNavBar(
+                    destinations = destinations,
+                    selectedIndex = selectedIndex,
+                    onSelect = onSelect,
+                    backdrop = backdrop,
+                    moduleCount = moduleCount,
+                    barShape = barShape,
+                    barCorner = barCorner,
+                    style = style,
+                    material = material,
+                    stroke = stroke,
+                    dark = dark,
+                    liquid = liquid,
+                    seed = seed,
+                    press = barPress,
+                )
+            }
         }
-        GlassNavigationBar(
-            items = items,
-            selectedIndex = selectedIndex,
-            onSelect = onSelect,
-            backdrop = backdrop,
-            style = style,
-            shape = barShape,
-            alpha = if (liquid) 0.80f else 0.97f,
-            stroke = stroke,
-            height = 64.dp,
-            material = material,
-            indicatorColor = scheme.primary.copy(alpha = 0.22f),
-            selectedColor = scheme.primary,
-            unselectedColor = scheme.onBackground,
+    }
+}
+
+/**
+ * AmbaSU22 nav, restored exactly: the Miuix library
+ * GlassNavigationBar with its built-in spring sliding indicator
+ * (64dp, primary-tinted indicator), as shipped in AmbaSU8-AmbaSU22.
+ */
+@Composable
+private fun V22NavBar(
+    destinations: List<BottomBarDestination>,
+    selectedIndex: Int,
+    onSelect: (Int) -> Unit,
+    backdrop: Backdrop,
+    moduleCount: Int,
+    barShape: GlassShape,
+    style: top.yukonga.miuix.kmp.material.GlassStyle,
+    material: top.yukonga.miuix.kmp.material.GlassMaterial,
+    stroke: top.yukonga.miuix.kmp.material.EdgeStroke,
+    liquid: Boolean,
+) {
+    val scheme = MiuixTheme.colorScheme
+    val items = destinations.mapIndexed { index, destination ->
+        GlassNavigationItem(
+            icon = if (index == selectedIndex) destination.iconSelected else destination.iconNotSelected,
+            label = stringResource(destination.label),
+            contentDescription = stringResource(destination.label),
+            badge = when {
+                destination == BottomBarDestination.Module && moduleCount > 0 -> {
+                    {
+                        Badge {
+                            Text(moduleCount.toString(), fontSize = 9.sp)
+                        }
+                    }
+                }
+                destination == BottomBarDestination.Music && MusicPlayer.isPlaying && index != selectedIndex -> {
+                    {
+                        Box(
+                            modifier = Modifier
+                                .size(7.dp)
+                                .clip(CircleShape)
+                                .background(scheme.primary)
+                        )
+                    }
+                }
+                else -> null
+            },
         )
     }
+    GlassNavigationBar(
+        items = items,
+        selectedIndex = selectedIndex,
+        onSelect = onSelect,
+        backdrop = backdrop,
+        style = style,
+        shape = barShape,
+        alpha = if (liquid) 0.80f else 0.97f,
+        stroke = stroke,
+        height = 64.dp,
+        material = material,
+        indicatorColor = scheme.primary.copy(alpha = 0.22f),
+        selectedColor = scheme.primary,
+        unselectedColor = scheme.onBackground,
+    )
+}
+
+/**
+ * AmbaSU27 LSPosed-theme nav with the slider navigation restored.
+ *
+ * The v11-v22 slider is the Miuix library GlassNavigationBar's
+ * built-in indicator: edge-spring travel (GlassMotion.edgeSpring),
+ * drag-follow with pressed preview, settle on release — the exact
+ * animation king ngocix asked to add back. v26's hand-rolled
+ * Animatable pill did not read as that slider, so v27 uses the
+ * library bar again, styled LSPosed: floating 64dp glass pill
+ * (24dp outer margins from the caller, 32dp capsule), tonal
+ * primaryContainer indicator, primary selected tint, footnote2
+ * 11sp labels from the pic-1 type scale. The library bar samples
+ * the screen backdrop through the proven glassPanel path; no
+ * recorded-layer lens (v25's breakage suspect stays deleted).
+ */
+@Composable
+private fun LsposedNavBar(
+    destinations: List<BottomBarDestination>,
+    selectedIndex: Int,
+    onSelect: (Int) -> Unit,
+    backdrop: Backdrop,
+    moduleCount: Int,
+    barShape: GlassShape,
+    barCorner: androidx.compose.ui.unit.Dp,
+    style: top.yukonga.miuix.kmp.material.GlassStyle,
+    material: top.yukonga.miuix.kmp.material.GlassMaterial,
+    stroke: top.yukonga.miuix.kmp.material.EdgeStroke,
+    dark: Boolean,
+    liquid: Boolean,
+    seed: androidx.compose.ui.graphics.Color,
+    press: Float,
+) {
+    val scheme = MiuixTheme.colorScheme
+    val items = destinations.mapIndexed { index, destination ->
+        GlassNavigationItem(
+            icon = if (index == selectedIndex) destination.iconSelected else destination.iconNotSelected,
+            label = stringResource(destination.label),
+            contentDescription = stringResource(destination.label),
+            badge = when {
+                destination == BottomBarDestination.Module && moduleCount > 0 -> {
+                    {
+                        Badge {
+                            Text(moduleCount.toString(), fontSize = 9.sp)
+                        }
+                    }
+                }
+                destination == BottomBarDestination.Music && MusicPlayer.isPlaying && index != selectedIndex -> {
+                    {
+                        Box(
+                            modifier = Modifier
+                                .size(7.dp)
+                                .clip(CircleShape)
+                                .background(scheme.primary)
+                        )
+                    }
+                }
+                else -> null
+            },
+        )
+    }
+    GlassNavigationBar(
+        items = items,
+        selectedIndex = selectedIndex,
+        onSelect = onSelect,
+        backdrop = backdrop,
+        style = style,
+        shape = barShape,
+        alpha = if (liquid) 0.80f else 0.97f,
+        stroke = stroke,
+        height = 64.dp,
+        material = material,
+        indicatorColor = if (liquid) {
+            scheme.primaryContainer.copy(alpha = 0.85f)
+        } else {
+            scheme.primaryContainer
+        },
+        indicatorPressedColor = scheme.primaryContainer,
+        selectedColor = scheme.primary,
+        unselectedColor = scheme.onBackground.copy(alpha = 0.78f),
+    )
 }

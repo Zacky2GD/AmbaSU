@@ -37,6 +37,14 @@ android {
         targetSdk = 36
         versionCode = managerVersionCode
         versionName = managerVersionName
+        // AmbaSU26: build-time theme variant switch.
+        // -PTHEME_VARIANT=lsposed (default) or -PTHEME_VARIANT=v22.
+        val themeVariant = (project.findProperty("THEME_VARIANT") as String?) ?: "lsposed"
+        buildConfigField("String", "THEME_VARIANT", "\"$themeVariant\"")
+        resValue(
+            "string", "ambasu_theme_variant",
+            if (themeVariant == "v22") "V22 theme" else "LSPosed theme"
+        )
         ndk {
             abiFilters += listOf("arm64-v8a", "x86_64", "riscv64")
         }
@@ -65,6 +73,7 @@ android {
         buildConfig = true
         compose = true
         prefab = true
+        resValues = true
     }
 
     kotlin {

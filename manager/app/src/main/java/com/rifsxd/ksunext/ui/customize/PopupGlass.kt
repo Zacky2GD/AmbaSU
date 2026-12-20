@@ -10,6 +10,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BlurOn
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import com.rifsxd.ksunext.R
 import androidx.compose.runtime.compositionLocalOf
@@ -80,32 +82,99 @@ private fun TrackPopupScrim(show: Boolean) {
     }
 }
 
-/** Full-screen blurred scrim shown while any glass popup is open. */
+/**
+ * Full-screen blurred scrim shown while any glass popup is open.
+ *
+ * AmbaSU27 popup fix (vid 2 bug): the scrim used to pop in at full
+ * 22f blur the same frame a popup opened and vanish the frame it
+ * closed, so menus appeared over an instantly-blurred screen with a
+ * ghost container flash, and toggling a menu flickered blur on/off.
+ * The blur radius and dim alpha now tween together on
+ * one progress value (spring in, tween out), and the scrim stays
+ * composed until the exit tween finishes. MainActivity composes
+ * this scrim BELOW the nav bar so the bar and mini-player stay
+ * sharp instead of being swallowed by the blur.
+ */
 @Composable
 fun AmbaPopupScrim() {
-    if (PopupScrimState.openCount <= 0) return
+    val target = if (PopupScrimState.openCount > 0) 1f else 0f
+    val progress = remember { androidx.compose.animation.core.Animatable(0f) }
+    var composed by remember { mutableStateOf(false) }
+    LaunchedEffect(target) {
+        if (target > 0f) {
+            composed = true
+            progress.animateTo(
+                1f,
+                androidx.compose.animation.core.spring(
+                    dampingRatio = 0.9f,
+                    stiffness = 380f
+                )
+            )
+        } else if (composed) {
+            progress.animateTo(
+                0f,
+                androidx.compose.animation.core.tween(
+                    durationMillis = 180,
+                    easing = androidx.compose.animation.core.FastOutSlowInEasing
+                )
+            )
+            composed = false
+        }
+    }
+    if (!composed) return
     val backdrop = LocalAmbaBackdrop.current
     val blurOn = CustomizeRuntime.popupBlur
+    val p = progress.value
     Box(
         modifier = Modifier
             .fillMaxSize()
             .then(
-                if (backdrop != null && blurOn) {
-                    Modifier.top_yukonga_drawBackdrop(backdrop)
+                if (backdrop != null && blurOn && p > 0.001f) {
+                    Modifier.ambaScrimBlur(backdrop, p)
                 } else {
                     Modifier
                 }
             )
-            .background(Color.Black.copy(alpha = 0.18f))
+            .background(Color.Black.copy(alpha = 0.14f * p))
     )
 }
 
-private fun Modifier.top_yukonga_drawBackdrop(backdrop: Backdrop): Modifier =
+/**
+ * AmbaSU28: scrim backdrop = UNIFORM blur only.
+ *
+ * The v24-v27 scrim chained [ambaLiquidRefraction] (rounded-rect
+ * SDF lens displacement + specular rim hairline) after the blur.
+ * That shader is built for small glass surfaces, and on the
+ * full-screen scrim it rendered as a giant stretched arc sweeping
+ * across the screen (king ngocix's 18:41 screenshot): miuix-blur
+ * applies backdrop effects through tiled/downscaled layers, so
+ * the shader's SDF coordinate space (iSize = node size) does not
+ * match the fragCoord space it is evaluated in, and the SDF rim
+ * contour — bright hairline plus displacement band — lands
+ * mid-screen instead of at the screen edges. The hairline is
+ * drawn regardless of liquid/frosted strength, so the arc showed
+ * even with Liquid glass off.
+ *
+ * A scrim must blur evenly edge to edge: blur + dim only, no
+ * displacement, no SDF, no rim. Refraction stays on the glass
+ * surfaces themselves (glassPanel + edge overlay), whose
+ * element-local coordinates are correct.
+ */
+private fun Modifier.ambaScrimBlur(
+    backdrop: Backdrop,
+    progress: Float,
+): Modifier =
     this.then(
         drawBackdrop(
             backdrop = backdrop,
             shape = { RectangleShape },
-            effects = { blur(22f) }
+            effects = {
+                // AmbaSU27: animated blur radius — the scrim blur
+                // tweens 0 -> 22f with the popup motion instead of
+                // popping in statically. Uniform across the whole
+                // screen rect at every progress value.
+                blur(22f * progress)
+            }
         )
     )
 
@@ -159,11 +228,13 @@ private fun rememberPopupGlassParams(): PopupGlassParams {
     )
 }
 
+@Composable
 private fun Modifier.ambaGlassSurface(
     params: PopupGlassParams,
     shape: GlassShape,
     tint: Color,
     withStroke: Boolean = true,
+    radiusDp: androidx.compose.ui.unit.Dp = 28.dp,
 ): Modifier {
     if (!params.enabled) {
         val edge = if (params.dark) Color.White.copy(alpha = 0.14f) else Color.Black.copy(alpha = 0.10f)
@@ -189,6 +260,8 @@ private fun Modifier.ambaGlassSurface(
         // content fully readable while blurred shapes still show softly.
         .background(ambaPopupFillOverlay(params.dark, params.liquid))
         .border(0.5.dp, edge, shape)
+        // AmbaSU23: AGSL liquid-glass rim/refraction-fringe overlay.
+        .ambaLiquidGlassEdge(shape, radiusDp, params.dark, params.liquid, params.seed)
 }
 
 /**
@@ -222,7 +295,7 @@ fun AmbaGlassSheet(
                 CornerSize(0.dp),
             )
             // The overscroll fill must not draw an edge stroke.
-            Modifier.ambaGlassSurface(params, shape, tint, withStroke = !isOverscroll)
+            Modifier.ambaGlassSurface(params, shape, tint, withStroke = !isOverscroll, radiusDp = cornerRadius)
         },
         content = content,
     )
@@ -257,7 +330,7 @@ fun AmbaGlassDialog(
                 CornerSize(cornerRadius),
                 CornerSize(cornerRadius),
             )
-            Modifier.ambaGlassSurface(params, shape, tint)
+            Modifier.ambaGlassSurface(params, shape, tint, radiusDp = cornerRadius)
         },
         content = content,
     )
@@ -283,6 +356,14 @@ fun AmbaGlassListPopup(
     OverlayListPopup(
         show = show,
         alignment = alignment,
+        // AmbaSU27: the animated AmbaPopupScrim provides dim + blur;
+        // the layout's own window dim would double-dim the screen
+        // (vid 2: background crushed to near-black behind menus).
+        enableWindowDim = false,
+        // Single-item menus (Settings "Check conflicts") rendered as
+        // a tiny floating pill at the library's 200dp floor once the
+        // glass wrap shrank to content; 224dp keeps them menu-shaped.
+        minWidth = 224.dp,
         onDismissRequest = onDismissRequest,
     ) {
         val shape = remember {
@@ -293,7 +374,45 @@ fun AmbaGlassListPopup(
                 CornerSize(22.dp),
             )
         }
-        Box(modifier = Modifier.ambaGlassSurface(params, shape, tint)) {
+        // AmbaSU27 popup fix: ListPopupLayout already animates a
+        // fraction reveal + alpha for enter/exit. The v25 layer here
+        // multiplied a second alpha ramp on top (starting at 0 and
+        // snapping back to 0 on hide), which produced the vid-2
+        // ghost container (menu surface visible, items invisible)
+        // and content vanishing mid-exit. Keep only a subtle scale
+        // spring from the anchor corner; alpha stays 1 so the menu
+        // surface and its items always render together.
+        val menuAnim = remember { androidx.compose.animation.core.Animatable(0f) }
+        LaunchedEffect(show) {
+            if (show) {
+                menuAnim.snapTo(0f)
+                menuAnim.animateTo(
+                    1f,
+                    androidx.compose.animation.core.spring(
+                        dampingRatio = 0.82f,
+                        stiffness = 460f
+                    )
+                )
+            } else {
+                menuAnim.animateTo(
+                    0f,
+                    androidx.compose.animation.core.tween(
+                        durationMillis = 140,
+                        easing = androidx.compose.animation.core.FastOutSlowInEasing
+                    )
+                )
+            }
+        }
+        Box(
+            modifier = Modifier
+                .graphicsLayer {
+                    val t = menuAnim.value
+                    scaleX = 0.95f + 0.05f * t
+                    scaleY = 0.95f + 0.05f * t
+                    transformOrigin = androidx.compose.ui.graphics.TransformOrigin(1f, 0f)
+                }
+                .ambaGlassSurface(params, shape, tint, radiusDp = 22.dp)
+        ) {
             content()
         }
     }
@@ -309,6 +428,11 @@ fun AmbaGlassListPopup(
 fun AmbaGlassIconDropdownMenu(
     entry: top.yukonga.miuix.kmp.basic.DropdownEntry,
     collapseOnSelection: Boolean = true,
+    // AmbaSU27: per-item collapse override. Navigation items inside
+    // a stay-open menu (Modules sort menu's "Check conflicts") must
+    // collapse the menu even when collapseOnSelection is false, or
+    // the popup + scrim linger over the destination screen.
+    collapseForIndex: ((Int) -> Boolean)? = null,
     content: @Composable () -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
@@ -329,8 +453,12 @@ fun AmbaGlassIconDropdownMenu(
                         isSelected = item.selected,
                         index = index,
                         onSelectedIndexChange = {
+                            // Collapse first, then run the action:
+                            // navigation actions must not fire while
+                            // the popup host still owns the screen.
+                            val collapse = collapseForIndex?.invoke(index) ?: collapseOnSelection
+                            if (collapse) expanded = false
                             item.onClick?.invoke()
-                            if (collapseOnSelection) expanded = false
                         },
                     )
                 }

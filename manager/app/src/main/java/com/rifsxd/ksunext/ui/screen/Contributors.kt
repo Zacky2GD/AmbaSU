@@ -6,6 +6,8 @@ import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -31,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
@@ -63,6 +66,7 @@ const val AMBASU_ISSUES_URL = "https://github.com/Zacky2GD/AmbaSU/issues"
 const val AMBASU_TELEGRAM_URL = "https://t.me/z4ckyzz"
 const val KERNELSU_NEXT_URL = "https://github.com/KernelSU-Next/KernelSU-Next"
 const val MIUIX_URL = "https://github.com/compose-miuix-ui/miuix"
+const val LSPOSED_URL = "https://github.com/LSPosed/LSPosed"
 
 fun openAmbaUrl(context: Context, url: String) {
     runCatching {
@@ -107,7 +111,7 @@ fun ContributorsScreen(navigator: DestinationsNavigator) {
                 .padding(bottom = navBarPadding)
         ) {
             // App identity + version (merged from the old upstream About)
-            Card(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+            com.rifsxd.ksunext.ui.component.HyperOsCard(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
                 Row(
                     modifier = Modifier.padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -118,7 +122,7 @@ fun ContributorsScreen(navigator: DestinationsNavigator) {
                         shape = CircleShape
                     ) {
                         Image(
-                            painter = painterResource(id = R.drawable.ic_launcher_foreground),
+                            painter = painterResource(id = R.mipmap.ic_launcher_foreground),
                             contentDescription = null,
                             modifier = Modifier.scale(1.5f)
                         )
@@ -138,6 +142,12 @@ fun ContributorsScreen(navigator: DestinationsNavigator) {
                             fontSize = 13.sp,
                             color = scheme.onSurface.copy(alpha = 0.6f)
                         )
+                        // AmbaSU26: which theme variant this APK carries.
+                        Text(
+                            text = stringResource(R.string.ambasu_theme_variant),
+                            fontSize = 12.sp,
+                            color = scheme.primary
+                        )
                     }
                 }
             }
@@ -145,7 +155,7 @@ fun ContributorsScreen(navigator: DestinationsNavigator) {
             Spacer(Modifier.height(16.dp))
 
             // Public beta note
-            Card(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+            com.rifsxd.ksunext.ui.component.HyperOsCard(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
                         text = stringResource(R.string.ambasu_contributors_beta),
@@ -165,7 +175,7 @@ fun ContributorsScreen(navigator: DestinationsNavigator) {
             Spacer(Modifier.height(16.dp))
 
             // Community links
-            Card(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+            com.rifsxd.ksunext.ui.component.HyperOsCard(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
                 Column(modifier = Modifier.padding(vertical = 8.dp)) {
                     LinkRow(
                         icon = { Icon(Icons.Filled.BugReport, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(22.dp)) },
@@ -191,7 +201,7 @@ fun ContributorsScreen(navigator: DestinationsNavigator) {
             Spacer(Modifier.height(16.dp))
 
             // Upstream credits
-            Card(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+            com.rifsxd.ksunext.ui.component.HyperOsCard(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
                         text = stringResource(R.string.ambasu_contributors_upstream_title),
@@ -219,6 +229,14 @@ fun ContributorsScreen(navigator: DestinationsNavigator) {
                         color = scheme.primary,
                         modifier = Modifier.clickable { openAmbaUrl(context, MIUIX_URL) }
                     )
+                    Spacer(Modifier.height(10.dp))
+                    // AmbaSU23: LSPosed credit for merged theme and fixes.
+                    Text(
+                        text = stringResource(R.string.ambasu_lsposed_credit),
+                        fontSize = 14.sp,
+                        color = scheme.onSurface.copy(alpha = 0.72f),
+                        modifier = Modifier.clickable { openAmbaUrl(context, LSPOSED_URL) }
+                    )
                 }
             }
         }
@@ -240,7 +258,13 @@ private fun LinkRow(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        icon()
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .clip(androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
+                .background(scheme.primaryContainer),
+            contentAlignment = Alignment.Center
+        ) { icon() }
         Spacer(Modifier.width(14.dp))
         Column {
             Text(text = title, fontSize = 16.sp, color = scheme.onSurface)

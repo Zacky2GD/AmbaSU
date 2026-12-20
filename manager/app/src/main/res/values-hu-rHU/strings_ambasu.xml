@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="ambasu_cat_general">Általános</string>
     <string name="ambasu_cat_theme">Téma</string>
@@ -288,22 +288,26 @@
     <string name="ambasu_music_search_no_local">Nincs helyi szám, amely megfelelne: "%1$s"</string>
     <string name="ambasu_np_output">Ez a telefon</string>
 
-    <!-- AmbaSU13 -->
+    
     <string name="ambasu_music_auto_lyrics">Dalszöveg automatikus megjelenítése</string>
     <string name="ambasu_music_auto_lyrics_summary">A dalszöveg automatikus megnyitása teljes képernyőn, ha a lejátszási képernyő tétlen</string>
     <string name="ambasu_np_lyrics_by">Dalszöveg: %1$s</string>
     <string name="ambasu_loading_title">Betöltési animáció</string>
     <string name="ambasu_loading_summary">Induláskor és zene betöltésekor jelenik meg</string>
     <string name="ambasu_loading_original">Eredeti</string>
-    <string name="ambasu_loading_image">Egyéni kép</string>
-    <string name="ambasu_loading_gif">Egyéni GIF</string>
-    <string name="ambasu_loading_video">Egyéni videó</string>
+    <string name="ambasu_loading_image">Kép</string>
+    <string name="ambasu_loading_gif">GIF</string>
+    <string name="ambasu_loading_video">Videó</string>
     <string name="ambasu_loading_pick_image">Kép kiválasztása</string>
     <string name="ambasu_loading_pick_gif">GIF kiválasztása</string>
     <string name="ambasu_loading_pick_video">Videó kiválasztása</string>
     <string name="ambasu_loading_current">Jelenlegi: %1$s</string>
     <string name="ambasu_loading_updated">A betöltési animáció frissült</string>
     <string name="ambasu_loading_failed">A fájl nem tölthető be</string>
+    <string name="ambasu_loading_text_size">Betűméret</string>
+    <string name="ambasu_loading_text_small">Kicsi</string>
+    <string name="ambasu_loading_text_default">Alapértelmezett</string>
+    <string name="ambasu_loading_text_large">Nagy</string>
     <string name="ambasu_np_share">Megosztás</string>
     <string name="ambasu_np_lyrics_source">Dalszövegforrás váltása</string>
     <string name="ambasu_np_translation">Fordítás megjelenítése</string>
@@ -317,7 +321,7 @@
     <string name="ambasu_search_filter_albums">Albumok</string>
     <string name="ambasu_search_filter_artists">Előadók</string>
 
-    <!-- AmbaSU15: Play Integrity status checker (read-only) -->
+    
     <string name="ambasu_integrity_title">Play Integrity</string>
     <string name="ambasu_integrity_summary">Eszközintegritási ítéletek ellenőrzése (csak olvasás)</string>
     <string name="ambasu_integrity_desc">Requests a Play Integrity verdict token from Google Play services and shows the request result plus the device environment facts behind the verdict. This checker only reads — it never spoofs or alters verdicts.</string>
@@ -376,7 +380,7 @@
     <string name="ambasu_integrity_project_current">Aktuális projekt: %1$s</string>
     <string name="ambasu_integrity_setup_title">Felhőprojekt beállítása</string>
     <string name="ambasu_integrity_setup_step1">1. Hozzon létre ingyenes Google Cloud projektet a console.cloud.google.com oldalon</string>
-    <string name="ambasu_integrity_setup_step2">2. Engedélyezze a &quot;Play Integrity API&quot;-t ehhez a projekthez</string>
+    <string name="ambasu_integrity_setup_step2">2. Engedélyezze a "Play Integrity API"-t ehhez a projekthez</string>
     <string name="ambasu_integrity_setup_step3">3. Illessze be a projektszámot (csak számjegyek) fent, majd koppintson a Mentés gombra</string>
     <string name="ambasu_integrity_setup_note">Ez az alkalmazás nem a Play Console-on keresztül terjed, így az alkalmazásfelismerési ítéletek értékelés nélküliek lehetnek. Az eszközítéletek továbbra is értelmesek.</string>
     <string name="ambasu_integrity_need_project">Az ellenőrzés futtatásához adjon meg fent egy felhőprojektszámot.</string>
@@ -425,4 +429,77 @@
     <string name="ambasu_onboard_music_title">Zene, beépítve</string>
     <string name="ambasu_onboard_music_sub">Helyi fájlok és YouTube Music szinkronizált dalszövegekkel, átúsztatással és háttérlejátszással - külön lejátszó nélkül.</string>
     <string name="ambasu_onboard_root_title">A root KernelSU-Next marad</string>
+
+    
+    <string name="ambasu_conflict_check">Ütközések ellenőrzése</string>
+    <string name="ambasu_conflict_title">Modulütközések</string>
+    <string name="ambasu_conflict_scanning">Modulok vizsgálata...</string>
+    <string name="ambasu_conflict_rescan">Ellenőrzés újra</string>
+    <string name="ambasu_conflict_summary">%1$s, %2$s, %3$s</string>
+    <plurals name="ambasu_conflict_error_count">
+        <item quantity="one">%d hiba</item>
+        <item quantity="other">%d hiba</item>
+    </plurals>
+    <plurals name="ambasu_conflict_warning_count">
+        <item quantity="one">%d figyelmeztetés</item>
+        <item quantity="other">%d figyelmeztetés</item>
+    </plurals>
+    <plurals name="ambasu_conflict_note_count">
+        <item quantity="one">%d megjegyzés</item>
+        <item quantity="other">%d megjegyzés</item>
+    </plurals>
+    <string name="ambasu_conflict_checked">%1$d modul ellenőrizve</string>
+    <string name="ambasu_conflict_mode">Csatolási mód: %1$s</string>
+    <string name="ambasu_conflict_clear_title">Nincs ütközés</string>
+    <string name="ambasu_conflict_clear_desc">Az engedélyezett modulok nem ütköznek egymással vagy a csatolómotorral.</string>
+    <string name="ambasu_conflict_no_root">Nem sikerült beolvasni a modulok állapotát. Győződj meg róla, hogy a root-hozzáférés engedélyezett, majd ellenőrizd újra.</string>
+    <string name="ambasu_conflict_sev_error">Hiba</string>
+    <string name="ambasu_conflict_sev_warning">Figyelmeztetés</string>
+    <string name="ambasu_conflict_sev_info">Megjegyzés</string>
+    <string name="ambasu_conflict_modules">Modulok: %1$s</string>
+    <string name="ambasu_conflict_files">Fájlok: %1$s</string>
+    <string name="ambasu_conflict_files_more">és további %1$d fájl</string>
+    <string name="ambasu_conflict_fix">Javasolt javítás: %1$s</string>
+    <string name="ambasu_conflict_t_metamodules">Több metamodul</string>
+    <string name="ambasu_conflict_t_overlap">A modulok ugyanazokat a fájlokat cserélik</string>
+    <string name="ambasu_conflict_t_selfmount_early">A modul maga csatolja a fájlokat induláskor</string>
+    <string name="ambasu_conflict_t_selfmount_late">A modul maga csatolja a fájlokat indulás után</string>
+    <string name="ambasu_conflict_t_zygisk">Több Zygisk-megvalósítás</string>
+    <string name="ambasu_conflict_t_never_mounts">A modul fájljai sosem fognak csatolódni</string>
+    <string name="ambasu_conflict_t_no_protector">Nincs bootloop-védelem</string>
+    <string name="ambasu_conflict_t_remove">A modul eltávolításra vár</string>
+    <string name="ambasu_conflict_t_duplicate">Duplikált modul-id</string>
+    <string name="ambasu_conflict_t_id_mismatch">A modul id-ja nem egyezik</string>
+    <string name="ambasu_conflict_t_blocking">Lassú vagy blokkoló indítószkript</string>
+    <string name="ambasu_conflict_d_metamodules">Csak egy metamodul vezérelheti a modulok csatolását. Ha több van telepítve, nem megjósolható, melyik győz, és a modulok rosszul vagy egyáltalán nem csatolódhatnak.</string>
+    <string name="ambasu_conflict_d_overlap">Ezek a modulok ugyanazokat a rendszerfájlokat adják. Induláskor csak egy változat győzhet, így a másik modul módosításait csendben figyelmen kívül hagyja a rendszer, és a viselkedés frissítések után megváltozhat.</string>
+    <string name="ambasu_conflict_d_selfmount_early">Ez a modul megkéri a csatolómotort, hogy hagyja ki, majd maga csatolja a fájlokat a post-fs-data.sh-ban. Ez az Android indulása előtt fut, így egy hiba vagy elakadás ott hurkolhatja az indítóképernyőt, és a telefon sosem indul el.</string>
+    <string name="ambasu_conflict_d_selfmount_late">Ez a modul megkéri a csatolómotort, hogy hagyja ki, majd maga csatolja a fájlokat a service.sh-ban. Csatolásai ütközhetnek a motoréival, és frissítések után eltűnhetnek vagy megduplázódhatnak.</string>
+    <string name="ambasu_conflict_d_zygisk">Egynél több Zygisk-megvalósítás engedélyezett. Ugyanazokba a folyamatokba injektálnak, ami összeomlásokat, hibás modulokat és indítási problémákat okoz.</string>
+    <string name="ambasu_conflict_d_never_mounts">A csatolási mód metamodul, de nincs telepítve és engedélyezve metamodul. Ennek a modulnak a rendszerfájljai sosem csatolódnak, így a modul nem csinál semmit.</string>
+    <string name="ambasu_conflict_d_no_protector">Az OverlayFS csatolási mód aktív, és nincs engedélyezett bootloop-védelmi modul. Ha egy modul elrontja az indulást, semmi sem tiltja le automatikusan, és a telefon az indítóképernyőn hurkolhat.</string>
+    <string name="ambasu_conflict_d_remove">Ez a modul eltávolításra van jelölve. Mostantól nem csatolódik, és a következő újraindításkor törlődik.</string>
+    <string name="ambasu_conflict_d_duplicate">Két modulmappa ugyanazt a modul-id-t igényli. A kezelő és a csatolómotor nem tudja megkülönböztetni őket, így a kapcsolók és frissítések rossz modult érinthetnek.</string>
+    <string name="ambasu_conflict_d_id_mismatch">A module.prop id-ja nem egyezik a modulmappa nevével. A frissítések és kapcsolók rossz modult érinthetnek.</string>
+    <string name="ambasu_conflict_d_blocking">Ennek a modulnak a post-fs-data.sh-ja hosszan vár vagy hurkol a korai indulás során. Minden utána következő is vár, így az indulás lassú lesz vagy elakad az indítóképernyőn.</string>
+    <string name="ambasu_conflict_f_metamodules">Csak egy metamodult hagyj engedélyezve, a többit távolítsd el.</string>
+    <string name="ambasu_conflict_f_overlap">Tiltsd le az egyik modult, vagy távolítsd el a közös fájlokat az egyikből.</string>
+    <string name="ambasu_conflict_f_selfmount_early">Frissítsd a modult, hogy a fájljait a csatolómotor csatolja (skip_mount és mount parancsok nélkül a post-fs-data.sh-ban), vagy tiltsd le újraindítás előtt.</string>
+    <string name="ambasu_conflict_f_selfmount_late">Frissítsd a modult, hogy a fájljait a csatolómotor csatolja, vagy tiltsd le.</string>
+    <string name="ambasu_conflict_f_zygisk">Csak egy Zygisk-megvalósítást hagyj engedélyezve, a többit tiltsd le.</string>
+    <string name="ambasu_conflict_f_never_mounts">Telepíts és engedélyezz egy metamodult, vagy állítsd a csatolási módot OverlayFS-re vagy Magic Mountra a Beállításokban.</string>
+    <string name="ambasu_conflict_f_no_protector">Telepíts és engedélyezz egy bootloop-védelmi modult, mielőtt OverlayFS-sel újraindítasz.</string>
+    <string name="ambasu_conflict_f_remove">Indítsd újra az eltávolítás befejezéséhez, vagy állítsd vissza a modult a Modulok képernyőről.</string>
+    <string name="ambasu_conflict_f_duplicate">Távolítsd el a duplikált id-jű modulok egyikét.</string>
+    <string name="ambasu_conflict_f_id_mismatch">Telepítsd újra a modult, hogy a mappa neve és a module.prop id-ja egyezzen.</string>
+    <string name="ambasu_conflict_f_blocking">Frissítsd a modult, vagy helyezd át a hosszú várakozásokat a post-fs-data.sh-ból a service.sh-ba.</string>
+<string name="ambasu_repair_button">Javítás</string><string name="ambasu_repair_title">KernelSU javítása</string><string name="ambasu_repair_explain">Az AmbaSU elvesztette a kezelői koronáját, ezért a kernel nem ismeri fel ezt az alkalmazást. A javítás újratelepíti és ellenőrzi a démont, és visszaállítja a koronát másik kezelőalkalmazás nélkül.</string><string name="ambasu_repair_probing">A démon és a korona állapotának ellenőrzése...</string><string name="ambasu_repair_kernel_present">Kernel-illesztőprogram: jelen van</string><string name="ambasu_repair_kernel_absent">Kernel-illesztőprogram: nem található</string><string name="ambasu_repair_crown_ok">Kezelői korona: aktív</string><string name="ambasu_repair_crown_lost">Kezelői korona: elveszett</string><string name="ambasu_repair_daemon_ok">Démonfájl: rendben</string><string name="ambasu_repair_daemon_bad">Démonfájl: újratelepítés szükséges</string><string name="ambasu_repair_daemon_unknown">Démonfájl: ismeretlen (nincs root shell)</string><string name="ambasu_repair_run">Javítás most</string><string name="ambasu_repair_running">Javítás folyamatban...</string><string name="ambasu_repair_done_ok">Javítás kész. A KernelSU újra működik.</string><string name="ambasu_repair_done_reboot">Javítás előkészítve. Indítsa újra a befejezéshez: a démon rendszerindításkor újra megkoronázza az AmbaSU-t.</string><string name="ambasu_repair_reboot_now">Újraindítás most</string><string name="ambasu_repair_reboot_manual">Indítsa újra kézzel a telefont a javítás befejezéséhez.</string><string name="ambasu_repair_failed">A javítás itt nem fejeződhetett be. Indítsa újra egyszer; ha megmarad, nyissa meg a Telepítést.</string><string name="ambasu_repair_open_install">Telepítés megnyitása</string><string name="ambasu_repair_close">Bezárás</string>    <string name="ambasu_lsposed_credit">Theme and fixes merged from LSPosed manager — thanks to the LSPosed Developers</string>
+    <string name="ambasu_splash_tagline">KernelSU-Next manager fork</string>
+    <string name="ambasu_transition_blur">Elmosódás</string>
+    <string name="ambasu_transition_blur_summary">A képernyők egymásba mosódnak, mint az LSPosedben</string>
+    <string name="ambasu_text_size">Szövegméret</string>
+    <string name="ambasu_text_size_summary">A kompakt az LSPosed sűrűségét követi. Az egész appra érvényes.</string>
+    <string name="ambasu_text_compact">Kompakt</string>
+    <string name="ambasu_text_standard">Normál</string>
+    <string name="ambasu_text_large">Nagy</string>
 </resources>

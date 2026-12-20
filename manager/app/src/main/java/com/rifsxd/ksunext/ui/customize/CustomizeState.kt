@@ -35,7 +35,7 @@ object CustomizePrefs {
     const val KEY_LAUNCHER_PRESET = "amba_launcher_preset"    // preset id currently enabled
     const val KEY_ICON_CHOICE = "amba_icon_choice"            // IconChoice name
 
-    // AmbaSU extras
+    // Amba extras
     const val KEY_WALLPAPER_BLUR = "amba_wallpaper_blur"      // Float dp 0..25
     const val KEY_DARK_MODE = "amba_dark_mode"                // DarkModeChoice name
     const val KEY_DARK_START_HOUR = "amba_dark_start_hour"    // Int 0..23
@@ -68,6 +68,10 @@ object CustomizePrefs {
     // Custom loading animation (AmbaSU13)
     const val KEY_LOADING_KIND = "amba_loading_kind"          // LoadingKind name
     const val KEY_LOADING_FILE = "amba_loading_file"          // file name under filesDir/customize/loading/
+    const val KEY_LOADING_TEXT_SIZE = "amba_loading_text_size" // LoadingTextSize name (AmbaSU24)
+
+    // Global app text size (AmbaSU25, LSPosed video-matched default)
+    const val KEY_APP_TEXT_SIZE = "amba_app_text_size"        // AppTextSize name
 
     // YouTube Music (InnerTube, unofficial)
     const val KEY_YT_VISITOR_DATA = "amba_yt_visitor_data"    // String, cached visitorData
@@ -110,6 +114,21 @@ object CustomizePrefs {
 
 enum class LoadingKind { ORIGINAL, IMAGE, GIF, VIDEO }
 
+/** AmbaSU24: text size for the Loading animation customization section. */
+enum class LoadingTextSize(val fontScaleFactor: Float) {
+    SMALL(0.85f), DEFAULT(1f), LARGE(1.18f)
+}
+
+/**
+ * Global app text size. AmbaSU27: STANDARD (1.0) renders the
+ * pic-1-measured default scale from Theme.kt; COMPACT/LARGE scale
+ * around it. COMPACT is 0.92 (not v25's 0.85 global shrink, a
+ * breakage suspect) so a saved COMPACT stays gentle.
+ */
+enum class AppTextSize(val fontScaleFactor: Float) {
+    COMPACT(0.92f), STANDARD(1f), LARGE(1.12f)
+}
+
 enum class WallpaperKind { NONE, STATIC, GIF, VIDEO }
 
 enum class ThemeColorMode { DEFAULT, DYNAMIC, CUSTOM, WALLPAPER }
@@ -118,7 +137,7 @@ enum class IconChoice { PERSON, KERNELSU }
 
 enum class DarkModeChoice { SYSTEM, LIGHT, DARK, SCHEDULE }
 
-enum class TransitionStyle { SLIDE, FADE, SCALE, SHARED_AXIS }
+enum class TransitionStyle { SLIDE, FADE, SCALE, SHARED_AXIS, BLUR }
 
 enum class BackgroundEffect { NONE, RAIN, SNOW, SAKURA, FIREFLIES, BUBBLES, LEAVES, CONFETTI, MATRIX, WATERDROPS }
 
@@ -162,13 +181,15 @@ object CustomizeRuntime {
     var accentGlow by mutableStateOf(false)
     var liquidGlass by mutableStateOf(true)
     var popupBlur by mutableStateOf(true)
-    var transitionStyle by mutableStateOf(TransitionStyle.SLIDE)
+    var transitionStyle by mutableStateOf(defaultTransitionStyle())
     var transitionSpeed by mutableStateOf(1f)
     var bgEffect by mutableStateOf(BackgroundEffect.NONE)
     var bgEffectIntensity by mutableStateOf(0.6f)
     var loadingKind by mutableStateOf(LoadingKind.ORIGINAL)
     var loadingFileName by mutableStateOf<String?>(null)
     var loadingVersion by mutableStateOf(0) // bump to force loading-media reload
+    var loadingTextSize by mutableStateOf(LoadingTextSize.DEFAULT)
+    var appTextSize by mutableStateOf(AppTextSize.STANDARD)
 
     fun init(context: Context) {
         val p = CustomizePrefs.prefs(context)
@@ -191,6 +212,24 @@ object CustomizeRuntime {
         bgEffectIntensity = p.bgEffectIntensity()
         loadingKind = p.loadingKind()
         loadingFileName = p.getString(CustomizePrefs.KEY_LOADING_FILE, null)
+        loadingTextSize = p.loadingTextSize()
+        appTextSize = p.appTextSize()
+    }
+
+    /** AmbaSU24: persist + apply the loading-section text size. */
+    fun setLoadingTextSize(context: Context, size: LoadingTextSize) {
+        loadingTextSize = size
+        CustomizePrefs.prefs(context).edit {
+            putString(CustomizePrefs.KEY_LOADING_TEXT_SIZE, size.name)
+        }
+    }
+
+    /** AmbaSU25: persist + apply the global app text size. */
+    fun setAppTextSize(context: Context, size: AppTextSize) {
+        appTextSize = size
+        CustomizePrefs.prefs(context).edit {
+            putString(CustomizePrefs.KEY_APP_TEXT_SIZE, size.name)
+        }
     }
 
     fun displayName(): String = customAppName.ifBlank { "AmbaSU" }
@@ -261,6 +300,14 @@ fun SharedPreferences.loadingKind(): LoadingKind =
     runCatching { LoadingKind.valueOf(getString(CustomizePrefs.KEY_LOADING_KIND, LoadingKind.ORIGINAL.name)!!) }
         .getOrDefault(LoadingKind.ORIGINAL)
 
+fun SharedPreferences.loadingTextSize(): LoadingTextSize =
+    runCatching { LoadingTextSize.valueOf(getString(CustomizePrefs.KEY_LOADING_TEXT_SIZE, LoadingTextSize.DEFAULT.name)!!) }
+        .getOrDefault(LoadingTextSize.DEFAULT)
+
+fun SharedPreferences.appTextSize(): AppTextSize =
+    runCatching { AppTextSize.valueOf(getString(CustomizePrefs.KEY_APP_TEXT_SIZE, AppTextSize.STANDARD.name)!!) }
+        .getOrDefault(AppTextSize.STANDARD)
+
 fun SharedPreferences.loadingFile(context: Context): File? {
     val name = getString(CustomizePrefs.KEY_LOADING_FILE, null) ?: return null
     val f = File(CustomizePrefs.loadingDir(context), name)
@@ -276,9 +323,18 @@ fun SharedPreferences.saveMusicPlaylist(names: List<String>) {
     edit { putString(CustomizePrefs.KEY_MUSIC_PLAYLIST, names.joinToString("\n")) }
 }
 
+/**
+ * AmbaSU26 default transition per theme variant: LSPosed fades,
+ * v22 slides. An explicitly saved style still wins (BLUR now maps
+ * to fade + slight scale; the v25 host blur is gone).
+ */
+fun defaultTransitionStyle(): TransitionStyle =
+    if (com.rifsxd.ksunext.ui.theme.ThemeVariant.isV22) TransitionStyle.SLIDE
+    else TransitionStyle.FADE
+
 fun SharedPreferences.transitionStyle(): TransitionStyle =
-    runCatching { TransitionStyle.valueOf(getString(CustomizePrefs.KEY_TRANSITION_STYLE, TransitionStyle.SLIDE.name)!!) }
-        .getOrDefault(TransitionStyle.SLIDE)
+    runCatching { TransitionStyle.valueOf(getString(CustomizePrefs.KEY_TRANSITION_STYLE, defaultTransitionStyle().name)!!) }
+        .getOrDefault(defaultTransitionStyle())
 
 fun SharedPreferences.transitionSpeed(): Float =
     getFloat(CustomizePrefs.KEY_TRANSITION_SPEED, 1f).coerceIn(0.5f, 2f)

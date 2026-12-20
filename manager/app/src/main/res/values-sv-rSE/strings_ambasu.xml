@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="ambasu_cat_general">Allmänt</string>
     <string name="ambasu_cat_theme">Tema</string>
@@ -288,22 +288,26 @@
     <string name="ambasu_music_search_no_local">Inga lokala spår matchar "%1$s"</string>
     <string name="ambasu_np_output">Den här telefonen</string>
 
-    <!-- AmbaSU13 -->
+    
     <string name="ambasu_music_auto_lyrics">Visa låttexter automatiskt</string>
     <string name="ambasu_music_auto_lyrics_summary">Öppna låttexter i helskärm automatiskt när uppspelningsskärmen är inaktiv</string>
     <string name="ambasu_np_lyrics_by">Text från %1$s</string>
     <string name="ambasu_loading_title">Laddningsanimation</string>
     <string name="ambasu_loading_summary">Visas vid start och medan musik laddas</string>
     <string name="ambasu_loading_original">Original</string>
-    <string name="ambasu_loading_image">Egen bild</string>
-    <string name="ambasu_loading_gif">Egen GIF</string>
-    <string name="ambasu_loading_video">Egen video</string>
+    <string name="ambasu_loading_image">Bild</string>
+    <string name="ambasu_loading_gif">GIF</string>
+    <string name="ambasu_loading_video">Video</string>
     <string name="ambasu_loading_pick_image">Välj en bild</string>
     <string name="ambasu_loading_pick_gif">Välj en GIF</string>
     <string name="ambasu_loading_pick_video">Välj en video</string>
     <string name="ambasu_loading_current">Aktuell: %1$s</string>
     <string name="ambasu_loading_updated">Laddningsanimationen uppdaterades</string>
     <string name="ambasu_loading_failed">Det gick inte att läsa in filen</string>
+    <string name="ambasu_loading_text_size">Textstorlek</string>
+    <string name="ambasu_loading_text_small">Liten</string>
+    <string name="ambasu_loading_text_default">Standard</string>
+    <string name="ambasu_loading_text_large">Stor</string>
     <string name="ambasu_np_share">Dela</string>
     <string name="ambasu_np_lyrics_source">Byt textkälla</string>
     <string name="ambasu_np_translation">Visa översättning</string>
@@ -317,7 +321,7 @@
     <string name="ambasu_search_filter_albums">Album</string>
     <string name="ambasu_search_filter_artists">Artister</string>
 
-    <!-- AmbaSU15: Play Integrity status checker (read-only) -->
+    
     <string name="ambasu_integrity_title">Play Integrity</string>
     <string name="ambasu_integrity_summary">Kontrollera integritetsutlåtanden (skrivskyddat)</string>
     <string name="ambasu_integrity_desc">Requests a Play Integrity verdict token from Google Play services and shows the request result plus the device environment facts behind the verdict. This checker only reads — it never spoofs or alters verdicts.</string>
@@ -376,7 +380,7 @@
     <string name="ambasu_integrity_project_current">Aktuellt projekt: %1$s</string>
     <string name="ambasu_integrity_setup_title">Ställ in ett molnprojekt</string>
     <string name="ambasu_integrity_setup_step1">1. Skapa ett gratis Google Cloud-projekt på console.cloud.google.com</string>
-    <string name="ambasu_integrity_setup_step2">2. Aktivera &quot;Play Integrity API&quot; för det projektet</string>
+    <string name="ambasu_integrity_setup_step2">2. Aktivera "Play Integrity API" för det projektet</string>
     <string name="ambasu_integrity_setup_step3">3. Klistra in projektnumret (endast siffror) ovan och tryck på Spara</string>
     <string name="ambasu_integrity_setup_note">Den här appen distribueras inte via Play Console, så appigenkänningsbeslut kan vara outvärderade. Enhetsbeslut är fortfarande meningsfulla.</string>
     <string name="ambasu_integrity_need_project">Lägg till ett molnprojektnummer ovan för att köra kontrollen.</string>
@@ -425,4 +429,77 @@
     <string name="ambasu_onboard_music_title">Musik, inbyggd</string>
     <string name="ambasu_onboard_music_sub">Lokala filer och YouTube Music med synkade texter, crossfade och bakgrundsuppspelning - ingen extra app behövs.</string>
     <string name="ambasu_onboard_root_title">Root förblir KernelSU-Next</string>
+
+    
+    <string name="ambasu_conflict_check">Kontrollera konflikter</string>
+    <string name="ambasu_conflict_title">Modulkonflikter</string>
+    <string name="ambasu_conflict_scanning">Skannar moduler...</string>
+    <string name="ambasu_conflict_rescan">Kontrollera igen</string>
+    <string name="ambasu_conflict_summary">%1$s, %2$s, %3$s</string>
+    <plurals name="ambasu_conflict_error_count">
+        <item quantity="one">%d fel</item>
+        <item quantity="other">%d fel</item>
+    </plurals>
+    <plurals name="ambasu_conflict_warning_count">
+        <item quantity="one">%d varning</item>
+        <item quantity="other">%d varningar</item>
+    </plurals>
+    <plurals name="ambasu_conflict_note_count">
+        <item quantity="one">%d anteckning</item>
+        <item quantity="other">%d anteckningar</item>
+    </plurals>
+    <string name="ambasu_conflict_checked">%1$d moduler kontrollerade</string>
+    <string name="ambasu_conflict_mode">Monteringsläge: %1$s</string>
+    <string name="ambasu_conflict_clear_title">Inga konflikter hittades</string>
+    <string name="ambasu_conflict_clear_desc">Dina aktiverade moduler krockar inte med varandra eller med monteringsmotorn.</string>
+    <string name="ambasu_conflict_no_root">Kunde inte läsa modulstatus. Se till att root-åtkomst är beviljad och kontrollera igen.</string>
+    <string name="ambasu_conflict_sev_error">Fel</string>
+    <string name="ambasu_conflict_sev_warning">Varning</string>
+    <string name="ambasu_conflict_sev_info">Anteckning</string>
+    <string name="ambasu_conflict_modules">Moduler: %1$s</string>
+    <string name="ambasu_conflict_files">Filer: %1$s</string>
+    <string name="ambasu_conflict_files_more">och %1$d filer till</string>
+    <string name="ambasu_conflict_fix">Föreslagen åtgärd: %1$s</string>
+    <string name="ambasu_conflict_t_metamodules">Flera metamoduler</string>
+    <string name="ambasu_conflict_t_overlap">Moduler ersätter samma filer</string>
+    <string name="ambasu_conflict_t_selfmount_early">Modulen monterar filer själv vid start</string>
+    <string name="ambasu_conflict_t_selfmount_late">Modulen monterar filer själv efter start</string>
+    <string name="ambasu_conflict_t_zygisk">Flera Zygisk-implementationer</string>
+    <string name="ambasu_conflict_t_never_mounts">Modulfilerna kommer aldrig att monteras</string>
+    <string name="ambasu_conflict_t_no_protector">Inget bootloop-skydd</string>
+    <string name="ambasu_conflict_t_remove">Modulen väntar på borttagning</string>
+    <string name="ambasu_conflict_t_duplicate">Duplicerat modul-id</string>
+    <string name="ambasu_conflict_t_id_mismatch">Modul-id stämmer inte</string>
+    <string name="ambasu_conflict_t_blocking">Långsamt eller blockerande startskript</string>
+    <string name="ambasu_conflict_d_metamodules">Endast en metamodul kan styra modulmonteringen. Med flera installerade går det inte att förutse vilken som vinner, och moduler kan monteras fel eller inte alls.</string>
+    <string name="ambasu_conflict_d_overlap">Dessa moduler tillhandahåller samma systemfiler. Endast en version kan vinna vid start, så den andra modulens ändringar ignoreras tyst och beteendet kan ändras efter uppdateringar.</string>
+    <string name="ambasu_conflict_d_selfmount_early">Denna modul ber monteringsmotorn att hoppa över den och monterar sedan filer själv i post-fs-data.sh. Det körs innan Android startar, så ett fel eller ett stopp där kan få startskärmen att loopa och telefonen startar aldrig.</string>
+    <string name="ambasu_conflict_d_selfmount_late">Denna modul ber monteringsmotorn att hoppa över den och monterar sedan filer själv i service.sh. Dess monteringar kan krocka med motorns och försvinna eller dubbleras efter uppdateringar.</string>
+    <string name="ambasu_conflict_d_zygisk">Mer än en Zygisk-implementation är aktiverad. De injicerar i samma processer, vilket orsakar krascher, trasiga moduler och startproblem.</string>
+    <string name="ambasu_conflict_d_never_mounts">Monteringsläget är metamodul, men ingen metamodul är installerad och aktiverad. Denna moduls systemfiler monteras aldrig, så modulen gör ingenting.</string>
+    <string name="ambasu_conflict_d_no_protector">Monteringsläget OverlayFS är aktivt och ingen bootloop-skyddsmodul är aktiverad. Om en modul förstör starten kommer inget att inaktivera den automatiskt och telefonen kan loopa på startskärmen.</string>
+    <string name="ambasu_conflict_d_remove">Denna modul är markerad för borttagning. Den slutar monteras nu och raderas vid nästa omstart.</string>
+    <string name="ambasu_conflict_d_duplicate">Två modulmappar gör anspråk på samma modul-id. Hanteraren och monteringsmotorn kan inte skilja dem åt, så växlar och uppdateringar kan träffa fel modul.</string>
+    <string name="ambasu_conflict_d_id_mismatch">Id i module.prop stämmer inte med modulmappens namn. Uppdateringar och växlar kan träffa fel modul.</string>
+    <string name="ambasu_conflict_d_blocking">Denna moduls post-fs-data.sh väntar länge eller loopar under den tidiga starten. Allt efter den väntar också, så starten blir långsam eller fastnar på startskärmen.</string>
+    <string name="ambasu_conflict_f_metamodules">Behåll endast en metamodul aktiverad och avinstallera de andra.</string>
+    <string name="ambasu_conflict_f_overlap">Inaktivera en av modulerna, eller ta bort de delade filerna från en av dem.</string>
+    <string name="ambasu_conflict_f_selfmount_early">Uppdatera modulen så att monteringsmotorn monterar dess filer (ingen skip_mount, inga mount-kommandon i post-fs-data.sh), eller inaktivera den före omstart.</string>
+    <string name="ambasu_conflict_f_selfmount_late">Uppdatera modulen så att monteringsmotorn monterar dess filer, eller inaktivera den.</string>
+    <string name="ambasu_conflict_f_zygisk">Behåll endast en Zygisk-implementation aktiverad och inaktivera resten.</string>
+    <string name="ambasu_conflict_f_never_mounts">Installera och aktivera en metamodul, eller byt monteringsläge till OverlayFS eller Magic Mount i Inställningar.</string>
+    <string name="ambasu_conflict_f_no_protector">Installera och aktivera en bootloop-skyddsmodul innan du startar om med OverlayFS.</string>
+    <string name="ambasu_conflict_f_remove">Starta om för att slutföra borttagningen, eller återställ modulen från skärmen Moduler.</string>
+    <string name="ambasu_conflict_f_duplicate">Avinstallera en av modulerna med det duplicerade id:t.</string>
+    <string name="ambasu_conflict_f_id_mismatch">Installera om modulen så att mappnamnet och module.prop-id:t stämmer.</string>
+    <string name="ambasu_conflict_f_blocking">Uppdatera modulen, eller flytta långa väntetider från post-fs-data.sh till service.sh.</string>
+<string name="ambasu_repair_button">Reparera</string><string name="ambasu_repair_title">Reparera KernelSU</string><string name="ambasu_repair_explain">AmbaSU har förlorat sin hanterarkrona, så kärnan känner inte igen den här appen. Reparationen installerar om och verifierar demonen och återställer kronan utan en annan hanterarapp.</string><string name="ambasu_repair_probing">Kontrollerar demon- och kronstatus...</string><string name="ambasu_repair_kernel_present">Kärndrivrutin: finns</string><string name="ambasu_repair_kernel_absent">Kärndrivrutin: hittades inte</string><string name="ambasu_repair_crown_ok">Hanterarkrona: aktiv</string><string name="ambasu_repair_crown_lost">Hanterarkrona: förlorad</string><string name="ambasu_repair_daemon_ok">Demonfil: felfri</string><string name="ambasu_repair_daemon_bad">Demonfil: behöver installeras om</string><string name="ambasu_repair_daemon_unknown">Demonfil: okänd (ingen root-shell)</string><string name="ambasu_repair_run">Reparera nu</string><string name="ambasu_repair_running">Reparerar...</string><string name="ambasu_repair_done_ok">Reparationen klar. KernelSU fungerar igen.</string><string name="ambasu_repair_done_reboot">Reparationen förberedd. Starta om för att slutföra: demonen kröner AmbaSU igen vid uppstart.</string><string name="ambasu_repair_reboot_now">Starta om nu</string><string name="ambasu_repair_reboot_manual">Starta om telefonen manuellt för att slutföra reparationen.</string><string name="ambasu_repair_failed">Reparationen kunde inte slutföras här. Starta om en gång; om det kvarstår, öppna Installera.</string><string name="ambasu_repair_open_install">Öppna Installera</string><string name="ambasu_repair_close">Stäng</string>    <string name="ambasu_lsposed_credit">Theme and fixes merged from LSPosed manager — thanks to the LSPosed Developers</string>
+    <string name="ambasu_splash_tagline">KernelSU-Next manager fork</string>
+    <string name="ambasu_transition_blur">Osärpa</string>
+    <string name="ambasu_transition_blur_summary">Skärmar tonar osärpt in i varandra, som LSPosed</string>
+    <string name="ambasu_text_size">Textstorlek</string>
+    <string name="ambasu_text_size_summary">Kompakt matchar LSPosed-tätheten. Gäller hela appen.</string>
+    <string name="ambasu_text_compact">Kompakt</string>
+    <string name="ambasu_text_standard">Standard</string>
+    <string name="ambasu_text_large">Stor</string>
 </resources>

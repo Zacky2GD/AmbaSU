@@ -1,14 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- AmbaSU custom UI strings, Indonesian. Keys mirror
-     values/strings_ambasu.xml; mount_mode_* and the two
-     settings_startup_animation* keys fill gaps in the upstream
-     Indonesian translation so nothing falls back to English. -->
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <!-- Missing upstream Indonesian keys -->
+    
     <string name="settings_startup_animation">Animasi startup</string>
     <string name="settings_startup_animation_summary">Tampilkan animasi saat aplikasi dibuka</string>
 
-    <!-- Module mount mode -->
+    
     <string name="mount_mode_title">Mode mount modul</string>
     <string name="mount_mode_summary">Mesin bawaan untuk me-mount modul. Perlu reboot untuk menerapkan.</string>
     <string name="mount_mode_overlayfs">OverlayFS (bawaan)</string>
@@ -19,7 +15,7 @@
     <string name="mount_mode_reboot_notice">Mode mount diubah. Reboot untuk menerapkan.</string>
     <string name="mount_mode_failed">Gagal mengubah mode mount</string>
 
-    <!-- Customization categories -->
+    
     <string name="ambasu_cat_general">Umum</string>
     <string name="ambasu_cat_theme">Tema</string>
     <string name="ambasu_cat_name_icon">Nama &amp; ikon</string>
@@ -32,7 +28,7 @@
     <string name="ambasu_music_title">Musik</string>
     <string name="ambasu_music_library">Pustaka musik</string>
 
-    <!-- Theme / glass / glow -->
+    
     <string name="ambasu_theme_color">Warna tema</string>
     <string name="ambasu_theme_default">Bawaan</string>
     <string name="ambasu_theme_dynamic">Dinamis</string>
@@ -56,7 +52,7 @@
     <string name="ambasu_accent_glow">Cahaya aksen</string>
     <string name="ambasu_accent_glow_summary">Cahaya lembut berwarna tema di belakang aplikasi</string>
 
-    <!-- Wallpaper -->
+    
     <string name="ambasu_wallpaper">Wallpaper</string>
     <string name="ambasu_wallpaper_none">Tidak ada</string>
     <string name="ambasu_wallpaper_image">Gambar</string>
@@ -71,7 +67,7 @@
     <string name="ambasu_wallpaper_blur">Blur wallpaper</string>
     <string name="ambasu_wallpaper_blur_unsupported">Blur butuh Android 12+; diabaikan di perangkat ini.</string>
 
-    <!-- Background effects -->
+    
     <string name="ambasu_effects_title">Efek latar belakang</string>
     <string name="ambasu_effect_none">Tidak ada</string>
     <string name="ambasu_effect_none_summary">Tanpa overlay animasi</string>
@@ -96,7 +92,7 @@
     <string name="ambasu_effects_intensity">Intensitas</string>
     <string name="ambasu_effects_intensity_summary">Mengatur jumlah dan kecepatan partikel. Efek berhenti di latar belakang dan berada di bawah konten, di atas wallpaper.</string>
 
-    <!-- Transitions -->
+    
     <string name="ambasu_transitions">Transisi</string>
     <string name="ambasu_transitions_summary">Berlaku untuk transisi layar dan bilah bawah. Sheet memakai preset gerak kaca saat liquid glass aktif.</string>
     <string name="ambasu_transition_slide">Geser</string>
@@ -110,7 +106,7 @@
     <string name="ambasu_transition_speed">Kecepatan</string>
     <string name="ambasu_transition_speed_value">%1$s • kecepatan %2$sx</string>
 
-    <!-- Name & icon / font -->
+    
     <string name="ambasu_app_name">Nama aplikasi</string>
     <string name="ambasu_custom_name">Nama kustom</string>
     <string name="ambasu_apply">Terapkan</string>
@@ -131,7 +127,7 @@
     <string name="ambasu_font_reset_done">Font diatur ulang ke bawaan</string>
     <string name="ambasu_font_preview">AmbaSU AaBbGg 123</string>
 
-    <!-- Profile -->
+    
     <string name="ambasu_profile_export">Ekspor profil kustomisasi</string>
     <string name="ambasu_profile_export_summary">Hanya pengaturan; file wallpaper/font/musik dirujuk berdasarkan nama</string>
     <string name="ambasu_profile_export_action">Ekspor profil</string>
@@ -143,7 +139,7 @@
     <string name="ambasu_profile_imported">Profil diimpor</string>
     <string name="ambasu_profile_import_failed">Impor gagal</string>
 
-    <!-- Music: library & player -->
+    
     <string name="ambasu_music_local">Lokal</string>
     <string name="ambasu_music_online">Online</string>
     <string name="ambasu_music_add_tracks">Tambah lagu</string>
@@ -196,7 +192,7 @@
     <string name="ambasu_music_playback_failed_retries">Pemutaran gagal untuk \"%1$s\" setelah %2$d percobaan ulang.</string>
     <string name="ambasu_music_resolution_line">Resolusi: %1$s</string>
 
-    <!-- Diagnostics -->
+    
     <string name="ambasu_diag_share">Bagikan diagnostik</string>
     <string name="ambasu_diag_share_summary">Kirim log musik (percobaan stream, error, info perangkat)</string>
     <string name="ambasu_diag_share_short">Kirim log untuk debugging</string>
@@ -204,7 +200,7 @@
     <string name="ambasu_diag_copy_summary">Salin log musik ke clipboard</string>
     <string name="ambasu_diag_copy_short">Salin log ke clipboard</string>
 
-    <!-- YouTube Music online -->
+    
     <string name="ambasu_yt_search">Cari YouTube Music</string>
     <string name="ambasu_yt_search_action">Cari</string>
     <string name="ambasu_yt_searching">Mencari…</string>
@@ -236,7 +232,7 @@
     <string name="ambasu_yt_playlist_failed">Gagal memuat playlist tersebut.</string>
     <string name="ambasu_yt_no_playlists">Tidak ada playlist yang kembali. Pustakamu mungkin kosong, atau YouTube mengubah tata letaknya.</string>
 
-    <!-- YouTube Music errors (shown to the user) -->
+    
     <string name="ambasu_yt_err_unreachable">Gagal menjangkau YouTube Music. Periksa koneksimu.</string>
     <string name="ambasu_yt_err_no_session">YouTube Music tidak memberikan sesi. Coba lagi.</string>
     <string name="ambasu_yt_err_blocked">YouTube memblokir permintaan ini. Coba lagi sebentar lagi.</string>
@@ -251,7 +247,7 @@
     <string name="ambasu_yt_err_no_recommendations">Tidak ada rekomendasi yang kembali. Coba cari saja.</string>
     <string name="ambasu_yt_err_playlist_empty">Playlist itu kembali kosong atau tidak terbaca.</string>
 
-    <!-- AmbaSU10 -->
+    
     <string name="ambasu_music_tab_home">Beranda</string>
     <string name="ambasu_music_tab_explore">Jelajahi</string>
     <string name="ambasu_music_tab_radio">Radio</string>
@@ -330,22 +326,26 @@
     <string name="ambasu_music_search_no_local">Tidak ada lagu lokal yang cocok dengan "%1$s"</string>
     <string name="ambasu_np_output">Ponsel ini</string>
 
-    <!-- AmbaSU13 -->
+    
     <string name="ambasu_music_auto_lyrics">Tampilkan lirik otomatis</string>
     <string name="ambasu_music_auto_lyrics_summary">Buka lirik layar penuh otomatis saat Now Playing diam</string>
     <string name="ambasu_np_lyrics_by">Lirik oleh %1$s</string>
     <string name="ambasu_loading_title">Animasi loading</string>
     <string name="ambasu_loading_summary">Ditampilkan di splash awal dan saat musik memuat</string>
     <string name="ambasu_loading_original">Asli</string>
-    <string name="ambasu_loading_image">Gambar kustom</string>
-    <string name="ambasu_loading_gif">GIF kustom</string>
-    <string name="ambasu_loading_video">Video kustom</string>
+    <string name="ambasu_loading_image">Gambar</string>
+    <string name="ambasu_loading_gif">GIF</string>
+    <string name="ambasu_loading_video">Video</string>
     <string name="ambasu_loading_pick_image">Pilih gambar</string>
     <string name="ambasu_loading_pick_gif">Pilih GIF</string>
     <string name="ambasu_loading_pick_video">Pilih video</string>
     <string name="ambasu_loading_current">Saat ini: %1$s</string>
     <string name="ambasu_loading_updated">Animasi loading diperbarui</string>
     <string name="ambasu_loading_failed">Tidak dapat memuat file itu</string>
+    <string name="ambasu_loading_text_size">Ukuran teks</string>
+    <string name="ambasu_loading_text_small">Kecil</string>
+    <string name="ambasu_loading_text_default">Bawaan</string>
+    <string name="ambasu_loading_text_large">Besar</string>
     <string name="ambasu_np_share">Bagikan</string>
     <string name="ambasu_np_lyrics_source">Ganti sumber lirik</string>
     <string name="ambasu_np_translation">Tampilkan terjemahan</string>
@@ -359,7 +359,7 @@
     <string name="ambasu_search_filter_albums">Album</string>
     <string name="ambasu_search_filter_artists">Artis</string>
 
-    <!-- AmbaSU15: Play Integrity status checker (read-only) -->
+    
     <string name="ambasu_integrity_title">Play Integrity</string>
     <string name="ambasu_integrity_summary">Periksa verdict integritas perangkat (hanya baca)</string>
     <string name="ambasu_integrity_desc">Meminta token verdict Play Integrity dari Google Play services lalu menampilkan hasil permintaan beserta fakta lingkungan perangkat di balik verdict. Pemeriksa ini hanya membaca — tidak pernah memalsukan atau mengubah verdict.</string>
@@ -418,7 +418,7 @@
     <string name="ambasu_integrity_project_current">Proyek saat ini: %1$s</string>
     <string name="ambasu_integrity_setup_title">Siapkan proyek cloud</string>
     <string name="ambasu_integrity_setup_step1">1. Buat proyek Google Cloud gratis di console.cloud.google.com</string>
-    <string name="ambasu_integrity_setup_step2">2. Aktifkan &quot;Play Integrity API&quot; untuk proyek itu</string>
+    <string name="ambasu_integrity_setup_step2">2. Aktifkan "Play Integrity API" untuk proyek itu</string>
     <string name="ambasu_integrity_setup_step3">3. Tempel nomor proyek (angka saja) di atas lalu ketuk Simpan</string>
     <string name="ambasu_integrity_setup_note">Aplikasi ini tidak didistribusikan lewat Play Console, jadi verdict pengenalan aplikasi bisa terbaca belum dievaluasi. Verdict perangkat tetap bermakna.</string>
     <string name="ambasu_integrity_need_project">Tambahkan nomor proyek cloud di atas untuk menjalankan pemeriksaan.</string>
@@ -467,4 +467,77 @@
     <string name="ambasu_onboard_music_title">Musik, bawaan</string>
     <string name="ambasu_onboard_music_sub">File lokal dan YouTube Music dengan lirik sinkron, crossfade, dan putar di latar - tanpa aplikasi pemutar tambahan.</string>
     <string name="ambasu_onboard_root_title">Root tetap KernelSU-Next</string>
+
+    
+    <string name="ambasu_conflict_check">Cek konflik</string>
+    <string name="ambasu_conflict_title">Konflik modul</string>
+    <string name="ambasu_conflict_scanning">Memindai modul...</string>
+    <string name="ambasu_conflict_rescan">Cek lagi</string>
+    <string name="ambasu_conflict_summary">%1$s, %2$s, %3$s</string>
+    <plurals name="ambasu_conflict_error_count">
+        <item quantity="one">%d error</item>
+        <item quantity="other">%d error</item>
+    </plurals>
+    <plurals name="ambasu_conflict_warning_count">
+        <item quantity="one">%d peringatan</item>
+        <item quantity="other">%d peringatan</item>
+    </plurals>
+    <plurals name="ambasu_conflict_note_count">
+        <item quantity="one">%d catatan</item>
+        <item quantity="other">%d catatan</item>
+    </plurals>
+    <string name="ambasu_conflict_checked">%1$d modul dicek</string>
+    <string name="ambasu_conflict_mode">Mode mount: %1$s</string>
+    <string name="ambasu_conflict_clear_title">Tidak ada konflik</string>
+    <string name="ambasu_conflict_clear_desc">Modul aktifmu tidak bentrok satu sama lain atau dengan mesin mount.</string>
+    <string name="ambasu_conflict_no_root">Tidak bisa membaca status modul. Pastikan akses root diberikan, lalu cek lagi.</string>
+    <string name="ambasu_conflict_sev_error">Error</string>
+    <string name="ambasu_conflict_sev_warning">Peringatan</string>
+    <string name="ambasu_conflict_sev_info">Catatan</string>
+    <string name="ambasu_conflict_modules">Modul: %1$s</string>
+    <string name="ambasu_conflict_files">File: %1$s</string>
+    <string name="ambasu_conflict_files_more">dan %1$d file lagi</string>
+    <string name="ambasu_conflict_fix">Saran perbaikan: %1$s</string>
+    <string name="ambasu_conflict_t_metamodules">Banyak metamodule</string>
+    <string name="ambasu_conflict_t_overlap">Modul mengganti file yang sama</string>
+    <string name="ambasu_conflict_t_selfmount_early">Modul mount file sendiri saat boot</string>
+    <string name="ambasu_conflict_t_selfmount_late">Modul mount file sendiri setelah boot</string>
+    <string name="ambasu_conflict_t_zygisk">Banyak implementasi Zygisk</string>
+    <string name="ambasu_conflict_t_never_mounts">File modul tidak akan pernah ter-mount</string>
+    <string name="ambasu_conflict_t_no_protector">Tidak ada pelindung bootloop</string>
+    <string name="ambasu_conflict_t_remove">Modul menunggu dihapus</string>
+    <string name="ambasu_conflict_t_duplicate">Id modul duplikat</string>
+    <string name="ambasu_conflict_t_id_mismatch">Id modul tidak cocok</string>
+    <string name="ambasu_conflict_t_blocking">Skrip boot lambat atau memblokir</string>
+    <string name="ambasu_conflict_d_metamodules">Hanya satu metamodule yang bisa mengontrol mounting modul. Kalau lebih dari satu terpasang, yang menang tidak bisa diprediksi dan modul bisa ter-mount salah atau tidak sama sekali.</string>
+    <string name="ambasu_conflict_d_overlap">Modul-modul ini menyediakan file sistem yang sama. Hanya satu versi yang menang saat boot, jadi perubahan modul lain diam-diam diabaikan dan perilaku bisa berubah setelah update.</string>
+    <string name="ambasu_conflict_d_selfmount_early">Modul ini menyuruh mesin mount melewatinya, lalu mount file sendiri di post-fs-data.sh. Itu berjalan sebelum Android mulai, jadi kegagalan atau kemacetan di sana bisa membuat splash screen loop dan ponsel tidak pernah boot.</string>
+    <string name="ambasu_conflict_d_selfmount_late">Modul ini menyuruh mesin mount melewatinya, lalu mount file sendiri di service.sh. Mount-nya bisa bertabrakan dengan mount mesin dan hilang atau dobel setelah update.</string>
+    <string name="ambasu_conflict_d_zygisk">Lebih dari satu implementasi Zygisk aktif. Mereka menyuntik proses yang sama, menyebabkan crash, modul rusak, dan masalah boot.</string>
+    <string name="ambasu_conflict_d_never_mounts">Mode mount diatur ke metamodule, tapi tidak ada metamodule yang terpasang dan aktif. File sistem modul ini tidak pernah ter-mount, jadi modul tidak berfungsi.</string>
+    <string name="ambasu_conflict_d_no_protector">Mode mount OverlayFS aktif dan tidak ada modul pelindung bootloop yang aktif. Kalau ada modul merusak boot, tidak ada yang menonaktifkannya otomatis dan ponsel bisa loop di splash screen.</string>
+    <string name="ambasu_conflict_d_remove">Modul ini ditandai untuk dihapus. Mounting berhenti sekarang dan modul dihapus pada reboot berikutnya.</string>
+    <string name="ambasu_conflict_d_duplicate">Dua folder modul mengklaim id modul yang sama. Manager dan mesin mount tidak bisa membedakannya, jadi toggle dan update bisa mengenai modul yang salah.</string>
+    <string name="ambasu_conflict_d_id_mismatch">Id di module.prop tidak cocok dengan nama folder modul. Update dan toggle bisa mengenai modul yang salah.</string>
+    <string name="ambasu_conflict_d_blocking">post-fs-data.sh modul ini menunggu lama atau loop saat boot awal. Semua setelahnya ikut menunggu, jadi boot lambat atau macet di splash screen.</string>
+    <string name="ambasu_conflict_f_metamodules">Aktifkan hanya satu metamodule, dan uninstall yang lain.</string>
+    <string name="ambasu_conflict_f_overlap">Nonaktifkan salah satu modul, atau hapus file bersama dari salah satunya.</string>
+    <string name="ambasu_conflict_f_selfmount_early">Update modul agar mesin mount yang mount file-nya (tanpa skip_mount, tanpa perintah mount di post-fs-data.sh), atau nonaktifkan sebelum reboot.</string>
+    <string name="ambasu_conflict_f_selfmount_late">Update modul agar mesin mount yang mount file-nya, atau nonaktifkan modulnya.</string>
+    <string name="ambasu_conflict_f_zygisk">Aktifkan hanya satu implementasi Zygisk dan nonaktifkan sisanya.</string>
+    <string name="ambasu_conflict_f_never_mounts">Pasang dan aktifkan metamodule, atau ganti mode mount ke OverlayFS atau Magic Mount di Pengaturan.</string>
+    <string name="ambasu_conflict_f_no_protector">Pasang dan aktifkan modul pelindung bootloop sebelum reboot dengan OverlayFS.</string>
+    <string name="ambasu_conflict_f_remove">Reboot untuk menyelesaikan penghapusan, atau pulihkan modul dari layar Modul.</string>
+    <string name="ambasu_conflict_f_duplicate">Uninstall salah satu modul dengan id duplikat.</string>
+    <string name="ambasu_conflict_f_id_mismatch">Pasang ulang modul agar nama folder dan id module.prop cocok.</string>
+    <string name="ambasu_conflict_f_blocking">Update modul, atau pindahkan penantian lama dari post-fs-data.sh ke service.sh.</string>
+<string name="ambasu_repair_button">Perbaiki</string><string name="ambasu_repair_title">Perbaiki KernelSU</string><string name="ambasu_repair_explain">AmbaSU kehilangan mahkota manajernya, jadi kernel tidak mengenali aplikasi ini. Perbaikan memasang ulang dan memverifikasi daemon serta memulihkan mahkota tanpa memerlukan aplikasi manajer lain.</string><string name="ambasu_repair_probing">Memeriksa status daemon dan mahkota...</string><string name="ambasu_repair_kernel_present">Driver kernel: ada</string><string name="ambasu_repair_kernel_absent">Driver kernel: tidak terdeteksi</string><string name="ambasu_repair_crown_ok">Mahkota manajer: aktif</string><string name="ambasu_repair_crown_lost">Mahkota manajer: hilang</string><string name="ambasu_repair_daemon_ok">File daemon: sehat</string><string name="ambasu_repair_daemon_bad">File daemon: perlu dipasang ulang</string><string name="ambasu_repair_daemon_unknown">File daemon: tidak diketahui (tidak ada shell root)</string><string name="ambasu_repair_run">Perbaiki sekarang</string><string name="ambasu_repair_running">Memperbaiki...</string><string name="ambasu_repair_done_ok">Perbaikan selesai. KernelSU bekerja lagi.</string><string name="ambasu_repair_done_reboot">Perbaikan disiapkan. Mulai ulang untuk menyelesaikan: daemon memahkotai ulang AmbaSU saat boot.</string><string name="ambasu_repair_reboot_now">Mulai ulang sekarang</string><string name="ambasu_repair_reboot_manual">Mulai ulang ponsel secara manual untuk menyelesaikan perbaikan.</string><string name="ambasu_repair_failed">Perbaikan tidak dapat selesai di sini. Mulai ulang sekali; jika berlanjut, buka Instal.</string><string name="ambasu_repair_open_install">Buka Instal</string><string name="ambasu_repair_close">Tutup</string>    <string name="ambasu_lsposed_credit">Tema dan perbaikan digabung dari manajer LSPosed — terima kasih kepada Pengembang LSPosed</string>
+    <string name="ambasu_splash_tagline">KernelSU-Next manager fork</string>
+    <string name="ambasu_transition_blur">Blur morph</string>
+    <string name="ambasu_transition_blur_summary">Layar berubah dengan blur seperti manajer LSPosed</string>
+    <string name="ambasu_text_size">Ukuran teks</string>
+    <string name="ambasu_text_size_summary">Ringkas sesuai kepadatan LSPosed. Berlaku untuk seluruh aplikasi.</string>
+    <string name="ambasu_text_compact">Ringkas</string>
+    <string name="ambasu_text_standard">Standar</string>
+    <string name="ambasu_text_large">Besar</string>
 </resources>

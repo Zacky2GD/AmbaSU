@@ -47,6 +47,7 @@ fun TransitionStyle.labelRes(): Int = when (this) {
     TransitionStyle.FADE -> R.string.ambasu_transition_fade
     TransitionStyle.SCALE -> R.string.ambasu_transition_scale
     TransitionStyle.SHARED_AXIS -> R.string.ambasu_transition_shared_axis
+    TransitionStyle.BLUR -> R.string.ambasu_transition_blur
 }
 
 fun TransitionStyle.summaryRes(): Int = when (this) {
@@ -54,6 +55,7 @@ fun TransitionStyle.summaryRes(): Int = when (this) {
     TransitionStyle.FADE -> R.string.ambasu_transition_fade_summary
     TransitionStyle.SCALE -> R.string.ambasu_transition_scale_summary
     TransitionStyle.SHARED_AXIS -> R.string.ambasu_transition_shared_axis_summary
+    TransitionStyle.BLUR -> R.string.ambasu_transition_blur_summary
 }
 
 @Composable

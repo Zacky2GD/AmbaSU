@@ -77,6 +77,7 @@ import com.dergoogler.mmrl.ui.component.LabelItem
 import com.dergoogler.mmrl.ui.component.LabelItemDefaults
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
+import com.ramcosta.composedestinations.generated.destinations.ModuleConflictsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.ModuleRepoScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.ExecuteModuleActionScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.FlashScreenDestination
@@ -395,9 +396,21 @@ fun ModuleScreen(navigator: DestinationsNavigator) {
                                 
                                     }
                                 ),
+                                DropdownItem(
+                                    text = stringResource(R.string.ambasu_conflict_check),
+                                    selected = false,
+                                    onClick = {
+                                        navigator.navigate(ModuleConflictsScreenDestination)
+                                    }
+                                ),
                             )
                         ),
-                        collapseOnSelection = false
+                        collapseOnSelection = false,
+                        // AmbaSU27: sort toggles keep the menu open,
+                        // but the last item ("Check conflicts")
+                        // navigates — it must collapse the menu or
+                        // the popup + scrim linger over the detector.
+                        collapseForIndex = { it == 7 }
                     ) {
                         Icon(
                             imageVector = Icons.Filled.MoreVert,

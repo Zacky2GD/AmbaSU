@@ -320,6 +320,11 @@ mark_remove() {
   chmod 644 $1
 }
 
+mark_replace() {
+  mkdir -p "$1" 2>/dev/null
+  busybox setfattr -n trusted.overlay.opaque -v y "$1" 2>/dev/null || true
+}
+
 request_size_check() {
   reqSizeM=`du -ms "$1" | cut -f1`
 }

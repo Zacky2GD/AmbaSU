@@ -37,10 +37,8 @@ fun SwitchItem(
         enabled = enabled,
         startAction = icon?.let {
             {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = title,
-                )
+                // AmbaSU23: LSPosed-style tonal icon chip on list rows.
+                TonalIconChip(icon = icon, contentDescription = title)
             }
         },
         endActions = if (beta) {

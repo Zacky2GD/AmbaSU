@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="ambasu_cat_general">一般</string>
     <string name="ambasu_cat_theme">主題</string>
@@ -288,22 +288,26 @@
     <string name="ambasu_music_search_no_local">沒有本地歌曲符合 "%1$s"</string>
     <string name="ambasu_np_output">此裝置</string>
 
-    <!-- AmbaSU13 -->
+    
     <string name="ambasu_music_auto_lyrics">自動顯示歌詞</string>
     <string name="ambasu_music_auto_lyrics_summary">播放介面閒置時自動全螢幕開啟歌詞</string>
     <string name="ambasu_np_lyrics_by">歌詞來源：%1$s</string>
     <string name="ambasu_loading_title">載入動畫</string>
     <string name="ambasu_loading_summary">在啟動畫面和音樂載入時顯示</string>
     <string name="ambasu_loading_original">原始</string>
-    <string name="ambasu_loading_image">自訂圖片</string>
-    <string name="ambasu_loading_gif">自訂 GIF</string>
-    <string name="ambasu_loading_video">自訂影片</string>
+    <string name="ambasu_loading_image">圖片</string>
+    <string name="ambasu_loading_gif">GIF</string>
+    <string name="ambasu_loading_video">影片</string>
     <string name="ambasu_loading_pick_image">選擇圖片</string>
     <string name="ambasu_loading_pick_gif">選擇 GIF</string>
     <string name="ambasu_loading_pick_video">選擇影片</string>
     <string name="ambasu_loading_current">目前：%1$s</string>
     <string name="ambasu_loading_updated">載入動畫已更新</string>
     <string name="ambasu_loading_failed">無法載入該檔案</string>
+    <string name="ambasu_loading_text_size">文字大小</string>
+    <string name="ambasu_loading_text_small">小</string>
+    <string name="ambasu_loading_text_default">預設</string>
+    <string name="ambasu_loading_text_large">大</string>
     <string name="ambasu_np_share">分享</string>
     <string name="ambasu_np_lyrics_source">切換歌詞來源</string>
     <string name="ambasu_np_translation">顯示翻譯</string>
@@ -317,7 +321,7 @@
     <string name="ambasu_search_filter_albums">專輯</string>
     <string name="ambasu_search_filter_artists">藝人</string>
 
-    <!-- AmbaSU15: Play Integrity status checker (read-only) -->
+    
     <string name="ambasu_integrity_title">Play Integrity</string>
     <string name="ambasu_integrity_summary">檢查裝置完整性判定（唯讀）</string>
     <string name="ambasu_integrity_desc">Requests a Play Integrity verdict token from Google Play services and shows the request result plus the device environment facts behind the verdict. This checker only reads — it never spoofs or alters verdicts.</string>
@@ -376,7 +380,7 @@
     <string name="ambasu_integrity_project_current">目前專案：%1$s</string>
     <string name="ambasu_integrity_setup_title">設定雲端專案</string>
     <string name="ambasu_integrity_setup_step1">1. 在 console.cloud.google.com 建立一個免費的 Google Cloud 專案</string>
-    <string name="ambasu_integrity_setup_step2">2. 為該專案啟用 &quot;Play Integrity API&quot;</string>
+    <string name="ambasu_integrity_setup_step2">2. 為該專案啟用 "Play Integrity API"</string>
     <string name="ambasu_integrity_setup_step3">3. 在上方貼上專案編號（僅數字）並點按儲存</string>
     <string name="ambasu_integrity_setup_note">此應用程式未透過 Play Console 發布，因此應用程式識別判定可能顯示為未評估。裝置判定仍然有意義。</string>
     <string name="ambasu_integrity_need_project">在上方加入雲端專案編號以執行檢查。</string>
@@ -425,4 +429,74 @@
     <string name="ambasu_onboard_music_title">內建音樂</string>
     <string name="ambasu_onboard_music_sub">本機檔案與 YouTube Music，支援同步歌詞、交叉淡入淡出與背景播放 - 無需額外的播放器應用程式。</string>
     <string name="ambasu_onboard_root_title">Root 仍為 KernelSU-Next</string>
+
+    
+    <string name="ambasu_conflict_check">檢查衝突</string>
+    <string name="ambasu_conflict_title">模組衝突</string>
+    <string name="ambasu_conflict_scanning">正在掃描模組...</string>
+    <string name="ambasu_conflict_rescan">重新檢查</string>
+    <string name="ambasu_conflict_summary">%1$s，%2$s，%3$s</string>
+    <plurals name="ambasu_conflict_error_count">
+        <item quantity="other">%d 個錯誤</item>
+    </plurals>
+    <plurals name="ambasu_conflict_warning_count">
+        <item quantity="other">%d 個警告</item>
+    </plurals>
+    <plurals name="ambasu_conflict_note_count">
+        <item quantity="other">%d 則提示</item>
+    </plurals>
+    <string name="ambasu_conflict_checked">已檢查 %1$d 個模組</string>
+    <string name="ambasu_conflict_mode">掛載模式：%1$s</string>
+    <string name="ambasu_conflict_clear_title">未發現衝突</string>
+    <string name="ambasu_conflict_clear_desc">你啟用的模組彼此之間以及與掛載引擎之間沒有衝突。</string>
+    <string name="ambasu_conflict_no_root">無法讀取模組狀態。請確認已授予 root 權限，然後重新檢查。</string>
+    <string name="ambasu_conflict_sev_error">錯誤</string>
+    <string name="ambasu_conflict_sev_warning">警告</string>
+    <string name="ambasu_conflict_sev_info">提示</string>
+    <string name="ambasu_conflict_modules">模組：%1$s</string>
+    <string name="ambasu_conflict_files">檔案：%1$s</string>
+    <string name="ambasu_conflict_files_more">以及另外 %1$d 個檔案</string>
+    <string name="ambasu_conflict_fix">建議修復：%1$s</string>
+    <string name="ambasu_conflict_t_metamodules">多個元模組</string>
+    <string name="ambasu_conflict_t_overlap">模組替換相同的檔案</string>
+    <string name="ambasu_conflict_t_selfmount_early">模組在開機時自行掛載檔案</string>
+    <string name="ambasu_conflict_t_selfmount_late">模組在開機後自行掛載檔案</string>
+    <string name="ambasu_conflict_t_zygisk">多個 Zygisk 實作</string>
+    <string name="ambasu_conflict_t_never_mounts">模組檔案永遠不會被掛載</string>
+    <string name="ambasu_conflict_t_no_protector">沒有防 bootloop 保護</string>
+    <string name="ambasu_conflict_t_remove">模組等待刪除</string>
+    <string name="ambasu_conflict_t_duplicate">模組 id 重複</string>
+    <string name="ambasu_conflict_t_id_mismatch">模組 id 不匹配</string>
+    <string name="ambasu_conflict_t_blocking">開機腳本緩慢或阻塞</string>
+    <string name="ambasu_conflict_d_metamodules">只有一個元模組可以控制模組掛載。安裝多個時無法預測哪個會勝出，模組可能掛載錯誤或根本不掛載。</string>
+    <string name="ambasu_conflict_d_overlap">這些模組提供相同的系統檔案。開機時只有一個版本能勝出，因此另一個模組的更改會被悄悄忽略，更新後行為也可能改變。</string>
+    <string name="ambasu_conflict_d_selfmount_early">此模組讓掛載引擎跳過它，然後在 post-fs-data.sh 中自行掛載檔案。這在 Android 啟動之前執行，那裡的失敗或卡住可能讓開機畫面循環，手機永遠無法開機。</string>
+    <string name="ambasu_conflict_d_selfmount_late">此模組讓掛載引擎跳過它，然後在 service.sh 中自行掛載檔案。它的掛載可能與引擎的掛載衝突，並在更新後消失或重複。</string>
+    <string name="ambasu_conflict_d_zygisk">啟用了多個 Zygisk 實作。它們注入相同的程序，會導致當機、模組損壞和開機問題。</string>
+    <string name="ambasu_conflict_d_never_mounts">掛載模式設為元模組，但沒有安裝並啟用的元模組。此模組的系統檔案永遠不會被掛載，因此模組不起任何作用。</string>
+    <string name="ambasu_conflict_d_no_protector">OverlayFS 掛載模式已啟用，且沒有啟用的防 bootloop 保護模組。如果模組破壞開機，沒有任何東西會自動停用它，手機可能在開機畫面循環。</string>
+    <string name="ambasu_conflict_d_remove">此模組已標記為刪除。它現在停止掛載，並將在下次重新啟動時刪除。</string>
+    <string name="ambasu_conflict_d_duplicate">兩個模組資料夾聲稱擁有相同的模組 id。管理器和掛載引擎無法區分它們，因此開關和更新可能作用到錯誤的模組。</string>
+    <string name="ambasu_conflict_d_id_mismatch">module.prop 中的 id 與模組資料夾名稱不匹配。更新和開關可能作用到錯誤的模組。</string>
+    <string name="ambasu_conflict_d_blocking">此模組的 post-fs-data.sh 在開機早期長時間等待或循環。之後的一切也要等待，因此開機變慢或卡在開機畫面。</string>
+    <string name="ambasu_conflict_f_metamodules">只啟用一個元模組，並解除安裝其餘的。</string>
+    <string name="ambasu_conflict_f_overlap">停用其中一個模組，或從其中一個模組中刪除共享檔案。</string>
+    <string name="ambasu_conflict_f_selfmount_early">更新模組，讓掛載引擎掛載其檔案（無 skip_mount，post-fs-data.sh 中無 mount 命令），或在重新啟動前停用它。</string>
+    <string name="ambasu_conflict_f_selfmount_late">更新模組，讓掛載引擎掛載其檔案，或停用它。</string>
+    <string name="ambasu_conflict_f_zygisk">只啟用一個 Zygisk 實作，並停用其餘的。</string>
+    <string name="ambasu_conflict_f_never_mounts">安裝並啟用一個元模組，或在設定中將掛載模式切換為 OverlayFS 或 Magic Mount。</string>
+    <string name="ambasu_conflict_f_no_protector">在使用 OverlayFS 重新啟動之前，安裝並啟用一個防 bootloop 保護模組。</string>
+    <string name="ambasu_conflict_f_remove">重新啟動以完成刪除，或從模組畫面還原該模組。</string>
+    <string name="ambasu_conflict_f_duplicate">解除安裝具有重複 id 的模組之一。</string>
+    <string name="ambasu_conflict_f_id_mismatch">重新安裝模組，使資料夾名稱與 module.prop 的 id 一致。</string>
+    <string name="ambasu_conflict_f_blocking">更新模組，或將長時間等待從 post-fs-data.sh 移到 service.sh。</string>
+<string name="ambasu_repair_button">修復</string><string name="ambasu_repair_title">修復 KernelSU</string><string name="ambasu_repair_explain">AmbaSU 失去了管理器皇冠，因此核心無法識別此應用程式。修復會重新安裝並驗證守護行程，在不需要其他管理器應用程式的情況下恢復皇冠。</string><string name="ambasu_repair_probing">正在檢查守護行程和皇冠狀態...</string><string name="ambasu_repair_kernel_present">核心驅動程式：存在</string><string name="ambasu_repair_kernel_absent">核心驅動程式：未偵測到</string><string name="ambasu_repair_crown_ok">管理器皇冠：已啟用</string><string name="ambasu_repair_crown_lost">管理器皇冠：已遺失</string><string name="ambasu_repair_daemon_ok">守護行程檔案：正常</string><string name="ambasu_repair_daemon_bad">守護行程檔案：需要重新安裝</string><string name="ambasu_repair_daemon_unknown">守護行程檔案：未知（無 root shell）</string><string name="ambasu_repair_run">立即修復</string><string name="ambasu_repair_running">正在修復...</string><string name="ambasu_repair_done_ok">修復完成。KernelSU 已恢復運作。</string><string name="ambasu_repair_done_reboot">修復已就緒。重新啟動以完成：守護行程會在開機時重新為 AmbaSU 加冕。</string><string name="ambasu_repair_reboot_now">立即重新啟動</string><string name="ambasu_repair_reboot_manual">手動重新啟動手機以完成修復。</string><string name="ambasu_repair_failed">修復無法在此完成。重新啟動一次；如果問題仍在，請開啟安裝。</string><string name="ambasu_repair_open_install">開啟安裝</string><string name="ambasu_repair_close">關閉</string>    <string name="ambasu_lsposed_credit">已合併 LSPosed 管理器的主題與修復 — 感謝 LSPosed 開發者</string>
+    <string name="ambasu_splash_tagline">KernelSU-Next manager fork</string>
+    <string name="ambasu_transition_blur">模糊變形</string>
+    <string name="ambasu_transition_blur_summary">螢幕像 LSPosed 一樣模糊過渡</string>
+    <string name="ambasu_text_size">文字大小</string>
+    <string name="ambasu_text_size_summary">緊湊與 LSPosed 密度一致。適用於整個應用程式。</string>
+    <string name="ambasu_text_compact">緊湊</string>
+    <string name="ambasu_text_standard">標準</string>
+    <string name="ambasu_text_large">大</string>
 </resources>

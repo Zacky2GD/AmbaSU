@@ -22,9 +22,12 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.ui.draw.blur
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
@@ -33,6 +36,7 @@ import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.SnackbarHost
 import top.yukonga.miuix.kmp.basic.SnackbarHostState
 import top.yukonga.miuix.kmp.basic.Surface
+import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.blur.layerBackdrop
 import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -48,6 +52,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.activity.viewModels
 import androidx.navigation.NavBackStackEntry
 import androidx.compose.ui.draw.alpha
@@ -334,22 +339,32 @@ class MainActivity : FragmentActivity() {
                 AnimatedContent(
                     targetState = showSplash,
                     transitionSpec = {
-                        fadeIn(animationSpec = tween(180)) togetherWith fadeOut(animationSpec = tween(180))
+                        // AmbaSU23: smooth HyperOS splash handoff (fade+scale).
+                        (fadeIn(animationSpec = tween(220)) + androidx.compose.animation.scaleIn(initialScale = 0.98f, animationSpec = tween(220))) togetherWith
+                            (fadeOut(animationSpec = tween(220)) + androidx.compose.animation.scaleOut(targetScale = 1.02f, animationSpec = tween(220)))
                     },
                     label = "appSplashTransition"
                 ) { isSplashVisible ->
                     if (isSplashVisible) {
+                        // AmbaSU23 HyperOS loading screen: wallpaper-aware
+                        // backdrop, tonal app-icon card, big title and the
+                        // HyperOS loading indicator (custom media replaces
+                        // the icon art; the rotation timer still drives
+                        // when the splash ends).
                         Box(
                             modifier = Modifier.fillMaxSize().background(MiuixTheme.colorScheme.background),
                             contentAlignment = Alignment.Center
                         ) {
+                            com.rifsxd.ksunext.ui.customize.WallpaperBackground(modifier = Modifier.fillMaxSize())
+                            Box(
+                                modifier = Modifier.fillMaxSize().background(
+                                    MiuixTheme.colorScheme.background.copy(alpha = 0.35f)
+                                )
+                            )
                             Column(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.Center
                             ) {
-                                // AmbaSU13: custom loading media replaces
-                                // the spinning logo when set; the rotation
-                                // timer still drives when the splash ends.
                                 val customLoading =
                                     com.rifsxd.ksunext.ui.customize.CustomizeRuntime.loadingKind !=
                                         com.rifsxd.ksunext.ui.customize.LoadingKind.ORIGINAL &&
@@ -358,14 +373,44 @@ class MainActivity : FragmentActivity() {
                                 if (customLoading) {
                                     com.rifsxd.ksunext.ui.customize.AmbaLoadingIndicator(size = 160.dp)
                                 } else {
-                                    Icon(
-                                        painter = painterResource(R.drawable.ic_ksu_next),
-                                        contentDescription = null,
-                                        tint = MiuixTheme.colorScheme.primary,
+                                    Box(
                                         modifier = Modifier
-                                            .size(120.dp)
-                                            .graphicsLayer { rotationZ = splashRotation }
-                                    )
+                                            .size(104.dp)
+                                            .clip(androidx.compose.foundation.shape.RoundedCornerShape(30.dp))
+                                            .background(MiuixTheme.colorScheme.primaryContainer.copy(alpha = 0.55f))
+                                            .border(
+                                                0.5.dp,
+                                                MiuixTheme.colorScheme.primary.copy(alpha = 0.25f),
+                                                androidx.compose.foundation.shape.RoundedCornerShape(30.dp)
+                                            ),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(
+                                            painter = painterResource(R.drawable.ic_ksu_next),
+                                            contentDescription = null,
+                                            tint = MiuixTheme.colorScheme.primary,
+                                            modifier = Modifier
+                                                .size(64.dp)
+                                                .graphicsLayer { rotationZ = splashRotation }
+                                        )
+                                    }
+                                }
+                                Spacer(Modifier.height(22.dp))
+                                Text(
+                                    text = com.rifsxd.ksunext.ui.customize.CustomizeRuntime.displayName(),
+                                    fontSize = 30.sp,
+                                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                                    color = MiuixTheme.colorScheme.onBackground
+                                )
+                                Spacer(Modifier.height(6.dp))
+                                Text(
+                                    text = stringResource(R.string.ambasu_splash_tagline),
+                                    fontSize = 14.sp,
+                                    color = MiuixTheme.colorScheme.onBackground.copy(alpha = 0.62f)
+                                )
+                                Spacer(Modifier.height(26.dp))
+                                if (!customLoading) {
+                                    com.rifsxd.ksunext.ui.customize.HyperOsLoadingIndicator(size = 52.dp)
                                 }
                             }
                         }
@@ -537,9 +582,48 @@ class MainActivity : FragmentActivity() {
                                     val isRtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
                                     val animationDirection = if (isRtl) -1 else 1
 
+                                    // AmbaSU27: animated blur for the BLUR
+                                    // transition style. The blur radius
+                                    // tweens 14dp -> 0 on every route
+                                    // change (spring), layered over the
+                                    // fade + scale below, so screens
+                                    // cross-blur instead of popping. At
+                                    // rest the radius is 0, so the
+                                    // backdrop recording box is never
+                                    // sampled through a standing blur
+                                    // (v25's host-blur suspect stays
+                                    // avoided: radius only exists
+                                    // mid-transition).
+                                    val blurStyleActive =
+                                        com.rifsxd.ksunext.ui.customize.CustomizeRuntime.transitionStyle ==
+                                            com.rifsxd.ksunext.ui.customize.TransitionStyle.BLUR
+                                    val hostBlur = remember {
+                                        androidx.compose.animation.core.Animatable(0f)
+                                    }
+                                    LaunchedEffect(currentRoute, blurStyleActive) {
+                                        if (blurStyleActive) {
+                                            hostBlur.snapTo(14f)
+                                            hostBlur.animateTo(
+                                                0f,
+                                                androidx.compose.animation.core.spring(
+                                                    dampingRatio = 0.9f,
+                                                    stiffness = 260f
+                                                )
+                                            )
+                                        } else {
+                                            hostBlur.snapTo(0f)
+                                        }
+                                    }
                                     val hostModifier = Modifier
                                         .padding(innerPadding)
                                         .fillMaxSize()
+                                        .then(
+                                            if (hostBlur.value > 0.01f) {
+                                                Modifier.blur(hostBlur.value.dp)
+                                            } else {
+                                                Modifier
+                                            }
+                                        )
                                         .horizontalSwipeNavigator(
                                             currentRoute = currentRoute,
                                             destinations = visibleDestinations,
@@ -588,6 +672,9 @@ class MainActivity : FragmentActivity() {
                                                     com.rifsxd.ksunext.ui.customize.TransitionStyle.SHARED_AXIS ->
                                                         slideInHorizontally(initialOffsetX = { it / 3 * sign }, animationSpec = tween(transMs, easing = easing)) +
                                                             fadeIn(animationSpec = tween(transMs, easing = easing))
+                                                    com.rifsxd.ksunext.ui.customize.TransitionStyle.BLUR ->
+                                                        fadeIn(animationSpec = tween(transMs, easing = easing)) +
+                                                            scaleIn(initialScale = 0.97f, animationSpec = tween(transMs, easing = easing))
                                                 }
                                             }
 
@@ -604,6 +691,9 @@ class MainActivity : FragmentActivity() {
                                                     com.rifsxd.ksunext.ui.customize.TransitionStyle.SHARED_AXIS ->
                                                         slideOutHorizontally(targetOffsetX = { it / 3 * sign }, animationSpec = tween(transMs, easing = easing)) +
                                                             fadeOut(animationSpec = tween(transMs, easing = easing))
+                                                    com.rifsxd.ksunext.ui.customize.TransitionStyle.BLUR ->
+                                                        fadeOut(animationSpec = tween(transMs, easing = easing)) +
+                                                            scaleOut(targetScale = 0.97f, animationSpec = tween(transMs, easing = easing))
                                                 }
                                             }
 
@@ -620,6 +710,9 @@ class MainActivity : FragmentActivity() {
                                                     com.rifsxd.ksunext.ui.customize.TransitionStyle.SHARED_AXIS ->
                                                         slideInHorizontally(initialOffsetX = { it / 3 * sign }, animationSpec = tween(transMs, easing = easing)) +
                                                             fadeIn(animationSpec = tween(transMs, easing = easing))
+                                                    com.rifsxd.ksunext.ui.customize.TransitionStyle.BLUR ->
+                                                        fadeIn(animationSpec = tween(transMs, easing = easing)) +
+                                                            scaleIn(initialScale = 0.97f, animationSpec = tween(transMs, easing = easing))
                                                 }
                                             }
 
@@ -636,12 +729,26 @@ class MainActivity : FragmentActivity() {
                                                     com.rifsxd.ksunext.ui.customize.TransitionStyle.SHARED_AXIS ->
                                                         slideOutHorizontally(targetOffsetX = { it / 3 * sign }, animationSpec = tween(transMs, easing = easing)) +
                                                             fadeOut(animationSpec = tween(transMs, easing = easing))
+                                                    com.rifsxd.ksunext.ui.customize.TransitionStyle.BLUR ->
+                                                        fadeOut(animationSpec = tween(transMs, easing = easing)) +
+                                                            scaleOut(targetScale = 0.97f, animationSpec = tween(transMs, easing = easing))
                                                 }
                                             }
                                         }
                                     )
                                 }
                             } // backdrop recording box
+
+                                // AmbaSU27: popup scrim composed BELOW
+                                // the nav bar. It used to sit above
+                                // the bar, so opening any menu
+                                // blurred the nav + mini-player out
+                                // of existence (vid 2). The popup
+                                // overlay host renders above
+                                // everything regardless, so menus
+                                // stay on top while the bar stays
+                                // sharp over the animated blur.
+                                com.rifsxd.ksunext.ui.customize.AmbaPopupScrim()
 
                                 // AmbaSU10: single merged glass bar — the
                                 // mini-player row lives inside the nav bar
@@ -689,8 +796,6 @@ class MainActivity : FragmentActivity() {
                                         onOpenPlayer = { navigator.navigate(NowPlayingScreenDestination) }
                                     )
                                 }
-                                // AmbaSU10: popup backdrop-blur scrim (pic7).
-                                com.rifsxd.ksunext.ui.customize.AmbaPopupScrim()
                             }
                             } // AmbaSU scaffold-wide locals provider
                         }

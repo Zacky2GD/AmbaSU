@@ -1,5 +1,7 @@
 package com.rifsxd.ksunext.ui.screen
 import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.DropdownEntry
+import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
@@ -48,6 +50,7 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
 import androidx.core.content.edit
 import com.maxkeppeker.sheets.core.models.base.Header
@@ -164,7 +167,7 @@ fun SettingScreen(navigator: DestinationsNavigator) {
 
     Scaffold(
         topBar = {
-            TopBar(scrollBehavior = scrollBehavior)
+            TopBar(scrollBehavior = scrollBehavior, navigator = navigator)
         },
         snackbarHost = { SnackbarHost(snackBarHost, modifier = Modifier.padding(bottom = navBarPadding)) },
         contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
@@ -248,7 +251,7 @@ private fun KernelFeaturesCard(
     val selinuxHideSupported = selinuxHideStatus == "supported"
     val avcSpoofSupported = avcSpoofStatus == "supported"
 
-    Card(modifier = Modifier.fillMaxWidth()) {
+    com.rifsxd.ksunext.ui.component.HyperOsCard(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(vertical = 4.dp)
         ) {
@@ -490,18 +493,26 @@ private fun MountModeCard() {
     val selectedSizeIndex = sizeOptions.indexOfFirst { it == overlaySizeMb }
         .takeIf { it >= 0 } ?: 2
 
-    Card(modifier = Modifier.fillMaxWidth()) {
+    com.rifsxd.ksunext.ui.component.HyperOsCard(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(vertical = 4.dp)
         ) {
-            WindowDropdownPreference(
-                items = modeLabels,
-                selectedIndex = selectedModeIndex,
-                title = stringResource(R.string.mount_mode_title),
-                summary = stringResource(R.string.mount_mode_summary),
-                startAction = { Icon(Icons.Filled.Layers, null) },
-                enabled = modeLoaded && !modeUpdating,
-                onSelectedIndexChange = { index ->
+            // AmbaSU23: HyperOS pill segmented mount-mode picker.
+            Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.Layers, null)
+                    Spacer(Modifier.width(12.dp))
+                    Column {
+                        Text(text = stringResource(R.string.mount_mode_title), fontSize = 16.sp, color = MiuixTheme.colorScheme.onSurface)
+                        Text(text = stringResource(R.string.mount_mode_summary), fontSize = 13.sp, color = MiuixTheme.colorScheme.onSurface.copy(alpha = 0.6f))
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
+                com.rifsxd.ksunext.ui.component.HyperOsPillSegmented(
+                    options = modeLabels,
+                    selectedIndex = selectedModeIndex,
+                    enabled = modeLoaded && !modeUpdating,
+                    onSelect = { index ->
                     val newMode = modeOptions[index].first
                     if (newMode != mountMode) {
                         modeUpdating = true
@@ -531,7 +542,8 @@ private fun MountModeCard() {
                         }
                     }
                 }
-            )
+                )
+            }
 
             AnimatedVisibility(visible = mountMode == "overlayfs") {
                 WindowDropdownPreference(
@@ -539,7 +551,7 @@ private fun MountModeCard() {
                     selectedIndex = selectedSizeIndex,
                     title = stringResource(R.string.mount_mode_overlay_size),
                     summary = stringResource(R.string.mount_mode_overlay_size_summary),
-                    startAction = { Icon(Icons.Filled.Storage, null) },
+                    startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.Storage, null) },
                     enabled = modeLoaded && !modeUpdating,
                     onSelectedIndexChange = { index ->
                         val newSize = sizeOptions[index]
@@ -700,7 +712,7 @@ private fun SecurityCard(
         }
     }
 
-    Card(modifier = Modifier.fillMaxWidth()) {
+    com.rifsxd.ksunext.ui.component.HyperOsCard(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(vertical = 4.dp)
         ) {
@@ -725,7 +737,7 @@ private fun SecurityCard(
                 ArrowPreference(
                     title = stringResource(R.string.susfs_load_action),
                     summary = stringResource(R.string.susfs_load_summary),
-                    startAction = { Icon(Icons.Filled.Memory, null) },
+                    startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.Memory, null) },
                     enabled = !susfsLoadInProgress,
                     onClick = { showSusfsLoadSheet = true }
                 )
@@ -734,19 +746,19 @@ private fun SecurityCard(
             ArrowPreference(
                 title = stringResource(R.string.settings_profile_template),
                 summary = stringResource(R.string.settings_profile_template_summary),
-                startAction = { Icon(Icons.Filled.Fence, null) },
+                startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.Fence, null) },
                 onClick = { navigator.navigate(AppProfileTemplateScreenDestination) }
             )
 
             ArrowPreference(
                 title = stringResource(R.string.backup_restore),
-                startAction = { Icon(Icons.Filled.Backup, null) },
+                startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.Backup, null) },
                 onClick = { navigator.navigate(BackupRestoreScreenDestination) }
             )
 
             ArrowPreference(
                 title = stringResource(R.string.developer),
-                startAction = { Icon(Icons.Filled.DeveloperBoard, null) },
+                startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.DeveloperBoard, null) },
                 onClick = { navigator.navigate(DeveloperScreenDestination) }
             )
 
@@ -856,7 +868,7 @@ private fun AppSettingsCard(
     context: Context,
     isUnrooted: Boolean
 ) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    com.rifsxd.ksunext.ui.component.HyperOsCard(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(vertical = 4.dp)
         ) {
@@ -925,7 +937,7 @@ private fun AppSettingsCard(
                 },
                 title = stringResource(R.string.ambasu_pin_title),
                 summary = stringResource(R.string.ambasu_pin_summary),
-                startAction = { Icon(Icons.Filled.Lock, null) },
+                startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.Lock, null) },
                 bottomAction = {
                     AnimatedVisibility(visible = pinSet) {
                         Column {
@@ -967,7 +979,7 @@ private fun AppSettingsCard(
                     onCheckedChange = onRequireBiometricChange,
                     title = stringResource(R.string.settings_app_lock),
                     summary = stringResource(R.string.settings_app_lock_summary),
-                    startAction = { Icon(Icons.Filled.Lock, null) },
+                    startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.Lock, null) },
                     bottomAction = {
                         AnimatedVisibility(visible = requireBiometric) {
                             WindowDropdownPreference(
@@ -1000,49 +1012,49 @@ private fun AppSettingsCard(
 
             ArrowPreference(
                 title = stringResource(R.string.customization),
-                startAction = { Icon(Icons.Filled.Palette, null) },
+                startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.Palette, null) },
                 onClick = { navigator.navigate(CustomizationScreenDestination) }
             )
 
             ArrowPreference(
                 title = stringResource(R.string.ambasu_music_settings),
                 summary = stringResource(R.string.ambasu_music_settings_summary),
-                startAction = { Icon(Icons.Filled.MusicNote, null) },
+                startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.MusicNote, null) },
                 onClick = { navigator.navigate(MusicSettingsScreenDestination) }
             )
 
             ArrowPreference(
                 title = stringResource(R.string.ambasu_integrity_title),
                 summary = stringResource(R.string.ambasu_integrity_summary),
-                startAction = { Icon(Icons.Filled.VerifiedUser, null) },
+                startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.VerifiedUser, null) },
                 onClick = { navigator.navigate(IntegrityScreenDestination) }
             )
 
             ArrowPreference(
                 title = stringResource(R.string.ambasu_about_title),
                 summary = stringResource(R.string.ambasu_about_summary),
-                startAction = { Icon(Icons.Filled.People, null) },
+                startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.People, null) },
                 onClick = { navigator.navigate(ContributorsScreenDestination) }
             )
 
             ArrowPreference(
                 title = stringResource(R.string.ambasu_github_issues_title),
                 summary = stringResource(R.string.ambasu_github_issues_summary),
-                startAction = { Icon(Icons.Filled.BugReport, null) },
+                startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.BugReport, null) },
                 onClick = { openAmbaUrl(context, AMBASU_ISSUES_URL) }
             )
 
             ArrowPreference(
                 title = stringResource(R.string.ambasu_telegram_title),
                 summary = stringResource(R.string.ambasu_telegram_summary),
-                startAction = { Icon(Icons.Filled.Send, null) },
+                startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.Send, null) },
                 onClick = { openAmbaUrl(context, AMBASU_TELEGRAM_URL) }
             )
 
             ArrowPreference(
                 title = stringResource(R.string.ambasu_onboard_reopen),
                 summary = stringResource(R.string.ambasu_onboard_reopen_summary),
-                startAction = { Icon(Icons.Filled.Palette, null) },
+                startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.Palette, null) },
                 onClick = { com.rifsxd.ksunext.ui.customize.OnboardingState.show = true }
             )
 
@@ -1052,7 +1064,7 @@ private fun AppSettingsCard(
                 title = stringResource(
                     if (isUnrooted) R.string.export_log_unrooted else R.string.export_log
                 ),
-                startAction = { Icon(Icons.Filled.BugReport, null) },
+                startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.BugReport, null) },
                 onClick = { showBottomsheet = true }
             )
 
@@ -1271,10 +1283,31 @@ fun rememberUninstallDialog(onSelected: (UninstallType) -> Unit): DialogHandle {
 @Composable
 private fun TopBar(
     scrollBehavior: ScrollBehavior? = null,
+    navigator: DestinationsNavigator? = null,
 ) {
     TopAppBar(
         title = stringResource(R.string.settings),
         largeTitle = stringResource(R.string.settings),
+        actions = {
+            com.rifsxd.ksunext.ui.customize.AmbaGlassIconDropdownMenu(
+                entry = DropdownEntry(
+                    items = listOf(
+                        DropdownItem(
+                            text = stringResource(R.string.ambasu_conflict_check),
+                            selected = false,
+                            onClick = {
+                                navigator?.navigate(ModuleConflictsScreenDestination)
+                            }
+                        ),
+                    )
+                ),
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.MoreVert,
+                    contentDescription = stringResource(R.string.ambasu_conflict_check)
+                )
+            }
+        },
         scrollBehavior = scrollBehavior
     )
 }

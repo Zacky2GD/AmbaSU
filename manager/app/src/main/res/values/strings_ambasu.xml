@@ -1,8 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- AmbaSU custom UI strings. Kept in a separate file so upstream
-     translations stay untouched; Indonesian lives in values-in-rID. -->
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <!-- Customization categories -->
+    
     <string name="ambasu_cat_general">General</string>
     <string name="ambasu_cat_theme">Theme</string>
     <string name="ambasu_cat_name_icon">Name &amp; icon</string>
@@ -15,7 +13,7 @@
     <string name="ambasu_music_title">Music</string>
     <string name="ambasu_music_library">Music library</string>
 
-    <!-- Theme / glass / glow -->
+    
     <string name="ambasu_theme_color">Theme color</string>
     <string name="ambasu_theme_default">Default</string>
     <string name="ambasu_theme_dynamic">Dynamic</string>
@@ -39,7 +37,7 @@
     <string name="ambasu_accent_glow">Accent glow</string>
     <string name="ambasu_accent_glow_summary">Soft theme-colored glow behind the app</string>
 
-    <!-- Wallpaper -->
+    
     <string name="ambasu_wallpaper">Wallpaper</string>
     <string name="ambasu_wallpaper_none">None</string>
     <string name="ambasu_wallpaper_image">Image</string>
@@ -54,7 +52,7 @@
     <string name="ambasu_wallpaper_blur">Wallpaper blur</string>
     <string name="ambasu_wallpaper_blur_unsupported">Blur needs Android 12+; it is ignored on this device.</string>
 
-    <!-- Background effects -->
+    
     <string name="ambasu_effects_title">Background effects</string>
     <string name="ambasu_effect_none">None</string>
     <string name="ambasu_effect_none_summary">No animated overlay</string>
@@ -79,7 +77,7 @@
     <string name="ambasu_effects_intensity">Intensity</string>
     <string name="ambasu_effects_intensity_summary">Scales particle count and speed. Effects pause in the background and sit under your content, over the wallpaper.</string>
 
-    <!-- Transitions -->
+    
     <string name="ambasu_transitions">Transitions</string>
     <string name="ambasu_transitions_summary">Applies to screen transitions and the bottom bar. Sheets use the glass motion preset when liquid glass is on.</string>
     <string name="ambasu_transition_slide">Slide</string>
@@ -93,7 +91,7 @@
     <string name="ambasu_transition_speed">Speed</string>
     <string name="ambasu_transition_speed_value">%1$s • %2$sx speed</string>
 
-    <!-- Name & icon / font -->
+    
     <string name="ambasu_app_name">App name</string>
     <string name="ambasu_custom_name">Custom name</string>
     <string name="ambasu_apply">Apply</string>
@@ -114,7 +112,7 @@
     <string name="ambasu_font_reset_done">Font reset to default</string>
     <string name="ambasu_font_preview">AmbaSU AaBbGg 123</string>
 
-    <!-- Profile -->
+    
     <string name="ambasu_profile_export">Export customization profile</string>
     <string name="ambasu_profile_export_summary">Settings only; wallpaper/font/music files are referenced by name</string>
     <string name="ambasu_profile_export_action">Export profile</string>
@@ -126,7 +124,7 @@
     <string name="ambasu_profile_imported">Profile imported</string>
     <string name="ambasu_profile_import_failed">Import failed</string>
 
-    <!-- Music: library & player -->
+    
     <string name="ambasu_music_local">Local</string>
     <string name="ambasu_music_online">Online</string>
     <string name="ambasu_music_add_tracks">Add tracks</string>
@@ -179,7 +177,7 @@
     <string name="ambasu_music_playback_failed_retries">Playback failed for \"%1$s\" after %2$d retries.</string>
     <string name="ambasu_music_resolution_line">Resolution: %1$s</string>
 
-    <!-- Diagnostics -->
+    
     <string name="ambasu_diag_share">Share diagnostics</string>
     <string name="ambasu_diag_share_summary">Send the music log (stream attempts, errors, device info)</string>
     <string name="ambasu_diag_share_short">Send the log for debugging</string>
@@ -187,7 +185,7 @@
     <string name="ambasu_diag_copy_summary">Copy the music log to clipboard</string>
     <string name="ambasu_diag_copy_short">Copy the log to clipboard</string>
 
-    <!-- YouTube Music online -->
+    
     <string name="ambasu_yt_search">Search YouTube Music</string>
     <string name="ambasu_yt_search_action">Search</string>
     <string name="ambasu_yt_searching">Searching…</string>
@@ -219,7 +217,7 @@
     <string name="ambasu_yt_playlist_failed">Could not load that playlist.</string>
     <string name="ambasu_yt_no_playlists">No playlists came back. Your library may be empty, or YouTube changed the layout.</string>
 
-    <!-- YouTube Music errors (shown to the user) -->
+    
     <string name="ambasu_yt_err_unreachable">Could not reach YouTube Music. Check your connection.</string>
     <string name="ambasu_yt_err_no_session">YouTube Music did not hand out a session. Try again.</string>
     <string name="ambasu_yt_err_blocked">YouTube blocked this request. Try again in a bit.</string>
@@ -234,7 +232,7 @@
     <string name="ambasu_yt_err_no_recommendations">No recommendations came back. Try searching instead.</string>
     <string name="ambasu_yt_err_playlist_empty">That playlist came back empty or unreadable.</string>
 
-    <!-- AmbaSU10 -->
+    
     <string name="ambasu_music_tab_home">Home</string>
     <string name="ambasu_music_tab_explore">Explore</string>
     <string name="ambasu_music_tab_radio">Radio</string>
@@ -313,22 +311,26 @@
     <string name="ambasu_music_search_no_local">No local tracks match "%1$s"</string>
     <string name="ambasu_np_output">This phone</string>
 
-    <!-- AmbaSU13 -->
+    
     <string name="ambasu_music_auto_lyrics">Auto show lyrics</string>
     <string name="ambasu_music_auto_lyrics_summary">Open fullscreen lyrics automatically when Now Playing idles</string>
     <string name="ambasu_np_lyrics_by">Lyrics by %1$s</string>
     <string name="ambasu_loading_title">Loading animation</string>
     <string name="ambasu_loading_summary">Shown on the startup splash and while music loads</string>
     <string name="ambasu_loading_original">Original</string>
-    <string name="ambasu_loading_image">Custom image</string>
-    <string name="ambasu_loading_gif">Custom GIF</string>
-    <string name="ambasu_loading_video">Custom video</string>
+    <string name="ambasu_loading_image">Image</string>
+    <string name="ambasu_loading_gif">GIF</string>
+    <string name="ambasu_loading_video">Video</string>
     <string name="ambasu_loading_pick_image">Pick an image</string>
     <string name="ambasu_loading_pick_gif">Pick a GIF</string>
     <string name="ambasu_loading_pick_video">Pick a video</string>
     <string name="ambasu_loading_current">Current: %1$s</string>
     <string name="ambasu_loading_updated">Loading animation updated</string>
     <string name="ambasu_loading_failed">Could not load that file</string>
+    <string name="ambasu_loading_text_size">Text size</string>
+    <string name="ambasu_loading_text_small">Small</string>
+    <string name="ambasu_loading_text_default">Default</string>
+    <string name="ambasu_loading_text_large">Large</string>
     <string name="ambasu_np_share">Share</string>
     <string name="ambasu_np_lyrics_source">Switch lyrics source</string>
     <string name="ambasu_np_translation">Toggle translation</string>
@@ -342,7 +344,7 @@
     <string name="ambasu_search_filter_albums">Albums</string>
     <string name="ambasu_search_filter_artists">Artists</string>
 
-    <!-- AmbaSU15: Play Integrity status checker (read-only) -->
+    
     <string name="ambasu_integrity_title">Play Integrity</string>
     <string name="ambasu_integrity_summary">Check device integrity verdicts (read-only)</string>
     <string name="ambasu_integrity_desc">Requests a Play Integrity verdict token from Google Play services and shows the request result plus the device environment facts behind the verdict. This checker only reads — it never spoofs or alters verdicts.</string>
@@ -401,7 +403,7 @@
     <string name="ambasu_integrity_project_current">Current project: %1$s</string>
     <string name="ambasu_integrity_setup_title">Set up a cloud project</string>
     <string name="ambasu_integrity_setup_step1">1. Create a free Google Cloud project at console.cloud.google.com</string>
-    <string name="ambasu_integrity_setup_step2">2. Enable the &quot;Play Integrity API&quot; for that project</string>
+    <string name="ambasu_integrity_setup_step2">2. Enable the "Play Integrity API" for that project</string>
     <string name="ambasu_integrity_setup_step3">3. Paste the project number (digits only) above and tap Save</string>
     <string name="ambasu_integrity_setup_note">This app is not distributed through Play Console, so app-recognition verdicts may read unevaluated. Device verdicts are still meaningful.</string>
     <string name="ambasu_integrity_need_project">Add a cloud project number above to run the check.</string>
@@ -450,4 +452,77 @@
     <string name="ambasu_onboard_music_title">Music, built in</string>
     <string name="ambasu_onboard_music_sub">Local files and YouTube Music with synced lyrics, crossfade and background playback - no extra player app.</string>
     <string name="ambasu_onboard_root_title">Root stays KernelSU-Next</string>
+
+    
+    <string name="ambasu_conflict_check">Check conflicts</string>
+    <string name="ambasu_conflict_title">Module conflicts</string>
+    <string name="ambasu_conflict_scanning">Scanning modules...</string>
+    <string name="ambasu_conflict_rescan">Check again</string>
+    <string name="ambasu_conflict_summary">%1$s, %2$s, %3$s</string>
+    <plurals name="ambasu_conflict_error_count">
+        <item quantity="one">%d error</item>
+        <item quantity="other">%d errors</item>
+    </plurals>
+    <plurals name="ambasu_conflict_warning_count">
+        <item quantity="one">%d warning</item>
+        <item quantity="other">%d warnings</item>
+    </plurals>
+    <plurals name="ambasu_conflict_note_count">
+        <item quantity="one">%d note</item>
+        <item quantity="other">%d notes</item>
+    </plurals>
+    <string name="ambasu_conflict_checked">%1$d modules checked</string>
+    <string name="ambasu_conflict_mode">Mount mode: %1$s</string>
+    <string name="ambasu_conflict_clear_title">No conflicts found</string>
+    <string name="ambasu_conflict_clear_desc">Your enabled modules do not clash with each other or with the mount engine.</string>
+    <string name="ambasu_conflict_no_root">Could not read module state. Make sure root access is granted, then check again.</string>
+    <string name="ambasu_conflict_sev_error">Error</string>
+    <string name="ambasu_conflict_sev_warning">Warning</string>
+    <string name="ambasu_conflict_sev_info">Note</string>
+    <string name="ambasu_conflict_modules">Modules: %1$s</string>
+    <string name="ambasu_conflict_files">Files: %1$s</string>
+    <string name="ambasu_conflict_files_more">and %1$d more files</string>
+    <string name="ambasu_conflict_fix">Suggested fix: %1$s</string>
+    <string name="ambasu_conflict_t_metamodules">Multiple metamodules</string>
+    <string name="ambasu_conflict_t_overlap">Modules replace the same files</string>
+    <string name="ambasu_conflict_t_selfmount_early">Module mounts files itself at boot</string>
+    <string name="ambasu_conflict_t_selfmount_late">Module mounts files itself after boot</string>
+    <string name="ambasu_conflict_t_zygisk">Multiple Zygisk implementations</string>
+    <string name="ambasu_conflict_t_never_mounts">Module files will never mount</string>
+    <string name="ambasu_conflict_t_no_protector">No bootloop protector</string>
+    <string name="ambasu_conflict_t_remove">Module pending removal</string>
+    <string name="ambasu_conflict_t_duplicate">Duplicate module id</string>
+    <string name="ambasu_conflict_t_id_mismatch">Module id mismatch</string>
+    <string name="ambasu_conflict_t_blocking">Slow or blocking boot script</string>
+    <string name="ambasu_conflict_d_metamodules">Only one metamodule can control module mounting. With more than one installed, which one wins is unpredictable and modules may mount wrong or not at all.</string>
+    <string name="ambasu_conflict_d_overlap">These modules provide the same system files. Only one version can win at boot, so the other module\'s changes are silently ignored and behavior can change after updates.</string>
+    <string name="ambasu_conflict_d_selfmount_early">This module tells the mount engine to skip it, then mounts files itself in post-fs-data.sh. That runs before Android starts, so a failure or stall there can loop the splash screen and the phone never boots.</string>
+    <string name="ambasu_conflict_d_selfmount_late">This module tells the mount engine to skip it, then mounts files itself in service.sh. Its mounts can fight the engine\'s mounts and disappear or double up after updates.</string>
+    <string name="ambasu_conflict_d_zygisk">More than one Zygisk implementation is enabled. They inject into the same processes, which causes crashes, broken modules, and boot problems.</string>
+    <string name="ambasu_conflict_d_never_mounts">Mount mode is set to metamodule, but no metamodule is installed and enabled. This module\'s system files are never mounted, so the module does nothing.</string>
+    <string name="ambasu_conflict_d_no_protector">OverlayFS mount mode is active and no bootloop protector module is enabled. If a module breaks boot, nothing will disable it automatically and the phone can loop on the splash screen.</string>
+    <string name="ambasu_conflict_d_remove">This module is marked for removal. It stops mounting now and is deleted on the next reboot.</string>
+    <string name="ambasu_conflict_d_duplicate">Two module folders claim the same module id. The manager and the mount engine cannot tell them apart, so toggles and updates can hit the wrong module.</string>
+    <string name="ambasu_conflict_d_id_mismatch">The id in module.prop does not match the module folder name. Updates and toggles may target the wrong module.</string>
+    <string name="ambasu_conflict_d_blocking">This module\'s post-fs-data.sh waits a long time or loops during early boot. Everything after it waits too, so boot gets slow or stalls on the splash screen.</string>
+    <string name="ambasu_conflict_f_metamodules">Keep only one metamodule enabled, and uninstall the others.</string>
+    <string name="ambasu_conflict_f_overlap">Disable one of the modules, or remove the shared files from one of them.</string>
+    <string name="ambasu_conflict_f_selfmount_early">Update the module so the mount engine mounts its files (no skip_mount, no mount commands in post-fs-data.sh), or disable it before rebooting.</string>
+    <string name="ambasu_conflict_f_selfmount_late">Update the module so the mount engine mounts its files, or disable it.</string>
+    <string name="ambasu_conflict_f_zygisk">Keep only one Zygisk implementation enabled and disable the rest.</string>
+    <string name="ambasu_conflict_f_never_mounts">Install and enable a metamodule, or switch mount mode to OverlayFS or Magic Mount in Settings.</string>
+    <string name="ambasu_conflict_f_no_protector">Install and enable a bootloop protector module before rebooting with OverlayFS.</string>
+    <string name="ambasu_conflict_f_remove">Reboot to finish the removal, or restore the module from the Modules screen.</string>
+    <string name="ambasu_conflict_f_duplicate">Uninstall one of the modules with the duplicate id.</string>
+    <string name="ambasu_conflict_f_id_mismatch">Reinstall the module so its folder name and module.prop id match.</string>
+    <string name="ambasu_conflict_f_blocking">Update the module, or move long waits out of post-fs-data.sh into service.sh.</string>
+<string name="ambasu_repair_button">Repair</string><string name="ambasu_repair_title">Repair KernelSU</string><string name="ambasu_repair_explain">AmbaSU lost its manager crown, so the kernel does not recognize this app. Repair reinstalls and verifies the daemon and restores the crown without needing another manager app.</string><string name="ambasu_repair_probing">Checking daemon and crown state...</string><string name="ambasu_repair_kernel_present">Kernel driver: present</string><string name="ambasu_repair_kernel_absent">Kernel driver: not detected</string><string name="ambasu_repair_crown_ok">Manager crown: active</string><string name="ambasu_repair_crown_lost">Manager crown: lost</string><string name="ambasu_repair_daemon_ok">Daemon file: healthy</string><string name="ambasu_repair_daemon_bad">Daemon file: needs reinstall</string><string name="ambasu_repair_daemon_unknown">Daemon file: unknown (no root shell)</string><string name="ambasu_repair_run">Repair now</string><string name="ambasu_repair_running">Repairing...</string><string name="ambasu_repair_done_ok">Repair complete. KernelSU is working again.</string><string name="ambasu_repair_done_reboot">Repair staged. Reboot to finish: the daemon re-crowns AmbaSU at boot.</string><string name="ambasu_repair_reboot_now">Reboot now</string><string name="ambasu_repair_reboot_manual">Restart the phone manually to finish the repair.</string><string name="ambasu_repair_failed">Repair could not finish here. Reboot once; if it persists, open Install.</string><string name="ambasu_repair_open_install">Open Install</string><string name="ambasu_repair_close">Close</string>    <string name="ambasu_lsposed_credit">Theme and fixes merged from LSPosed manager — thanks to the LSPosed Developers</string>
+    <string name="ambasu_splash_tagline">KernelSU-Next manager fork</string>
+    <string name="ambasu_transition_blur">Blur morph</string>
+    <string name="ambasu_transition_blur_summary">Screens cross-blur into each other, like LSPosed manager</string>
+    <string name="ambasu_text_size">Text size</string>
+    <string name="ambasu_text_size_summary">Compact matches the LSPosed manager density. Applies to the whole app.</string>
+    <string name="ambasu_text_compact">Compact</string>
+    <string name="ambasu_text_standard">Standard</string>
+    <string name="ambasu_text_large">Large</string>
 </resources>

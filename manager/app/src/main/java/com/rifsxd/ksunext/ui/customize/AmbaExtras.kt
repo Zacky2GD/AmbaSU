@@ -181,7 +181,7 @@ fun ambaGlassMaterial(dark: Boolean, liquid: Boolean, seed: Color?): top.yukonga
         )
     } else null
     val tinted = if (tintLayer != null) base.copy(second = tintLayer) else base
-    return tinted.copy(blurRadius = if (liquid) 26.dp else 20.dp)
+    return tinted.copy(blurRadius = if (liquid) 30.dp else 20.dp)
 }
 
 /**
@@ -210,9 +210,11 @@ fun ambaGlassStyle(dark: Boolean, liquid: Boolean): top.yukonga.miuix.kmp.materi
             ),
             // AmbaSU10 polish (pics4-6): stronger refractive edge + specular
             // pop, dark exposure caps from AmbaSU5 kept (lighten <= 0.30).
-            blur = top.yukonga.miuix.kmp.material.GlassBlur(80f, 340f),
-            refract = top.yukonga.miuix.kmp.material.GlassRefract(2.6f),
-            light = base.light.copy(intensity = 1.25f, oppositeIntensity = 0.7f)
+            blur = top.yukonga.miuix.kmp.material.GlassBlur(95f, 380f),
+            // AmbaSU24: much stronger edge ray-bending so backdrop
+            // content visibly lenses at the rim (real liquid glass).
+            refract = top.yukonga.miuix.kmp.material.GlassRefract(9.0f),
+            light = base.light.copy(intensity = 1.45f, oppositeIntensity = 0.85f)
         )
     } else {
         val base = if (dark) styles.CommonMediumRegularDark else styles.CommonMediumRegularLowLight
@@ -222,8 +224,8 @@ fun ambaGlassStyle(dark: Boolean, liquid: Boolean): top.yukonga.miuix.kmp.materi
                 strength = 0.35f
             ),
             blur = top.yukonga.miuix.kmp.material.GlassBlur(45f, 260f),
-            refract = top.yukonga.miuix.kmp.material.GlassRefract(1.15f),
-            light = base.light.copy(intensity = 0.75f, oppositeIntensity = 0.5f)
+            refract = top.yukonga.miuix.kmp.material.GlassRefract(2.8f),
+            light = base.light.copy(intensity = 0.85f, oppositeIntensity = 0.55f)
         )
     }
 }

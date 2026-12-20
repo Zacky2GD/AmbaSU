@@ -185,6 +185,51 @@ pub fn get_version() -> i32 {
     get_info().version as i32
 }
 
+/// Crowned manager appid (uid % 100000), or None when the kernel
+/// reports no valid manager (KSU_INVALID_APPID) or the ioctl fails.
+/// Caller must be root or the manager (kernel perm: manager_or_root).
+pub fn get_manager_appid() -> Option<u32> {
+    let mut cmd = ksu_uapi::ksu_get_manager_appid_cmd { appid: 0 };
+    ksuctl(ksu_uapi::KSU_IOCTL_GET_MANAGER_APPID, &raw mut cmd).ok()?;
+    // KSU_INVALID_APPID is -1 in the kernel; it arrives as u32::MAX.
+    if cmd.appid == u32::MAX {
+        None
+    } else {
+        Some(cmd.appid)
+    }
+}
+
+/// Crown `appid` as the manager via the root-only CHANGE_MANAGER_UID
+/// reboot-syscall command (supercall.c). The kernel's acknowledgement
+/// for these reboot-syscall commands is unusual: it writes the user
+/// pointer value itself back through arg4 (sizeof(unsigned long))
+/// after setting the appid. Treat that changed reply slot only as
+/// an acknowledgement hint; the authoritative check is reading the
+/// crowned appid back with GET_MANAGER_APPID.
+pub fn set_manager_appid(appid: u32) -> Result<()> {
+    let mut reply: usize = 0;
+    let reply_addr = &raw mut reply as usize;
+    with_svc_call(|| unsafe {
+        libc::syscall(
+            libc::SYS_reboot,
+            ksu_uapi::KSU_INSTALL_MAGIC1,
+            ksu_uapi::CHANGE_MANAGER_UID,
+            appid,
+            &mut reply,
+        )
+    });
+    if take_sigsys_occurred() {
+        bail!("manager crown syscall blocked by seccomp");
+    }
+    if reply != reply_addr {
+        bail!("manager crown not acknowledged (reply={reply:#x}, want={reply_addr:#x})");
+    }
+    match get_manager_appid() {
+        Some(current) if current == appid => Ok(()),
+        other => bail!("manager crown readback mismatch: {other:?} != {appid}"),
+    }
+}
+
 pub fn is_late_load() -> bool {
     get_info().flags & ksu_uapi::KSU_GET_INFO_FLAG_LATE_LOAD != 0
 }
