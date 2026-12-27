@@ -77,6 +77,30 @@ mod android {
     pub const MAGIC_MOUNT_WORK_DIR: &str = concatcp!(WORKING_DIR, "magic_mount/");
     pub const DEFAULT_OVERLAY_IMG_SIZE_MB: u64 = 2048;
 
+    // Built-in bootloop protector (AmbaSU29)
+    pub const BOOT_PROTECTOR_CONF: &str = concatcp!(WORKING_DIR, "boot_protector.conf");
+    pub const BOOT_PROTECTOR_STATE: &str = concatcp!(WORKING_DIR, "boot_protector.state");
+    pub const BOOT_PROTECTOR_LOG: &str = concatcp!(WORKING_DIR, "boot_protector.log");
+    pub const BOOT_PROTECTOR_INCIDENT: &str = concatcp!(WORKING_DIR, "boot_protector_incident.txt");
+    pub const MODULE_HISTORY_LOG: &str = concatcp!(WORKING_DIR, "module_history.log");
+    pub const TRIAL_MODULES_FILE: &str = concatcp!(WORKING_DIR, "trial_modules.txt");
+
+    // Bootloop conclusion flow (AmbaSU30)
+    pub const BOOT_PROTECTOR_INCIDENTS: &str =
+        concatcp!(WORKING_DIR, "boot_protector_incidents.log");
+    pub const GUIDED_REENABLE_FILE: &str = concatcp!(WORKING_DIR, "guided_reenable.txt");
+    pub const MODULE_SNAPSHOT_FILE: &str = concatcp!(WORKING_DIR, "module_snapshot.txt");
+    pub const BOOT_TIMES_FILE: &str = concatcp!(WORKING_DIR, "boot_times.log");
+
+    // Log-driven dynamic diagnosis (AmbaSU31)
+    pub const BOOT_EVIDENCE_FILE: &str = concatcp!(WORKING_DIR, "boot_evidence.log");
+    pub const BOOT_EVIDENCE_PREV: &str = concatcp!(WORKING_DIR, "boot_evidence.prev.log");
+    pub const BOOT_INCIDENT_EVIDENCE: &str =
+        concatcp!(WORKING_DIR, "boot_incident_evidence.log");
+    pub const BOOT_DIAGNOSIS_FILE: &str = concatcp!(WORKING_DIR, "boot_diagnosis.txt");
+    pub const TARGETED_PLAN_FILE: &str = concatcp!(WORKING_DIR, "targeted_plan.txt");
+    pub const SCRIPT_STDERR_DIR: &str = concatcp!(WORKING_DIR, "script_stderr/");
+
     // Metamodule support
     pub const METAMODULE_MOUNT_SCRIPT: &str = "metamount.sh";
     pub const METAMODULE_METAINSTALL_SCRIPT: &str = "metainstall.sh";

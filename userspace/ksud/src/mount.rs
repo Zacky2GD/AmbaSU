@@ -718,6 +718,7 @@ fn mount_overlayfs_engine(module_dir: &str) -> Result<()> {
 pub fn mount_modules(module_dir: &str) {
     let mode = effective_mode();
     info!("module mount mode: {}", mode.as_str());
+    crate::boot_protector::trace_mount_start(mode.as_str());
     let result = match mode {
         MountMode::Metamodule => metamodule::exec_mount_script(module_dir),
         MountMode::OverlayFs => mount_overlayfs_engine(module_dir),
@@ -725,10 +726,18 @@ pub fn mount_modules(module_dir: &str) {
             ksucalls::report_module_mounted();
         }),
     };
-    if let Err(e) = result {
-        warn!(
-            "module mounting ({}) failed: {e:#}; continuing boot without module mounts",
-            mode.as_str()
-        );
+    match &result {
+        Ok(()) => crate::boot_protector::trace_mount_end(mode.as_str(), true, ""),
+        Err(e) => {
+            warn!(
+                "module mounting ({}) failed: {e:#}; continuing boot without module mounts",
+                mode.as_str()
+            );
+            crate::boot_protector::trace_mount_end(
+                mode.as_str(),
+                false,
+                &format!("{e:#}"),
+            );
+        }
     }
 }

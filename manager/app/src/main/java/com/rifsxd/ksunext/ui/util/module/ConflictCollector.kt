@@ -16,6 +16,8 @@ object ConflictCollector {
     private val COLLECT_SCRIPT = """
         echo ${ConflictDetector.MARK_MODE}
         cat /data/adb/ksu/mount_mode 2>/dev/null
+        echo ${ConflictDetector.MARK_PROTECTOR}
+        cat /data/adb/ksu/boot_protector.conf 2>/dev/null
         echo ${ConflictDetector.MARK_METALINK}
         readlink /data/adb/metamodule 2>/dev/null
         for d in /data/adb/modules/*/; do
@@ -60,6 +62,7 @@ object ConflictCollector {
             collected.modules,
             collected.configuredMode,
             collected.metamodulePresent,
+            collected.builtInProtectorEnabled,
         )
     }
 }

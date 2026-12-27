@@ -35,7 +35,7 @@ object CustomizePrefs {
     const val KEY_LAUNCHER_PRESET = "amba_launcher_preset"    // preset id currently enabled
     const val KEY_ICON_CHOICE = "amba_icon_choice"            // IconChoice name
 
-    // Amba extras
+    // AmbaSU extras
     const val KEY_WALLPAPER_BLUR = "amba_wallpaper_blur"      // Float dp 0..25
     const val KEY_DARK_MODE = "amba_dark_mode"                // DarkModeChoice name
     const val KEY_DARK_START_HOUR = "amba_dark_start_hour"    // Int 0..23
@@ -89,6 +89,23 @@ object CustomizePrefs {
     const val KEY_PIN_BIOMETRIC = "amba_pin_biometric"        // Boolean, biometric unlock alternative enabled
     const val KEY_PIN_FAILS = "amba_pin_fails"                // Int, consecutive wrong PIN attempts
     const val KEY_PIN_LOCKOUT_UNTIL = "amba_pin_lockout_until" // Long, epoch ms when PIN entry reopens
+
+    // Motion blur (AmbaSU32): AGSL directional blur + adjuster.
+    // Values mirror MotionBlurSettings.encode() keys.
+    const val KEY_MOTION_BLUR_ENABLED = "amba_motion_blur_enabled"       // Boolean
+    const val KEY_MOTION_BLUR_INTENSITY = "amba_motion_blur_intensity"   // Int 0..100
+    const val KEY_MOTION_BLUR_DIRECTION = "amba_motion_blur_direction"   // MotionBlurDirection name
+    const val KEY_MOTION_BLUR_TRANSITIONS = "amba_motion_blur_transitions" // Boolean surface
+    const val KEY_MOTION_BLUR_NAV = "amba_motion_blur_nav"               // Boolean surface
+    const val KEY_MOTION_BLUR_POPUPS = "amba_motion_blur_popups"         // Boolean surface
+    const val KEY_MOTION_BLUR_SCROLL = "amba_motion_blur_scroll"         // Boolean surface
+    const val KEY_MOTION_BLUR_BATTERY_GUARD = "amba_motion_blur_battery_guard" // Boolean
+    const val KEY_MOTION_BLUR_SHUTTER = "amba_motion_blur_shutter"       // Int 0..100 trail
+    const val KEY_MOTION_BLUR_SAMPLES = "amba_motion_blur_samples"       // Int 5..25
+    const val KEY_MOTION_BLUR_EDGE_FOCUS = "amba_motion_blur_edge_focus" // Boolean
+    const val KEY_MOTION_BLUR_EDGE_AMOUNT = "amba_motion_blur_edge_amount" // Int 0..100
+    const val KEY_MOTION_BLUR_SENSITIVITY = "amba_motion_blur_sensitivity" // Int 0..100
+    const val KEY_MOTION_BLUR_DEBUG = "amba_motion_blur_debug"       // Boolean readout overlay
 
     // Play Integrity checker (AmbaSU17)
     const val KEY_INTEGRITY_PROJECT = "amba_integrity_project" // String, Google Cloud project number (digits)
@@ -190,6 +207,7 @@ object CustomizeRuntime {
     var loadingVersion by mutableStateOf(0) // bump to force loading-media reload
     var loadingTextSize by mutableStateOf(LoadingTextSize.DEFAULT)
     var appTextSize by mutableStateOf(AppTextSize.STANDARD)
+    var motionBlur by mutableStateOf(MotionBlurSettings.DEFAULT)
 
     fun init(context: Context) {
         val p = CustomizePrefs.prefs(context)
@@ -214,6 +232,8 @@ object CustomizeRuntime {
         loadingFileName = p.getString(CustomizePrefs.KEY_LOADING_FILE, null)
         loadingTextSize = p.loadingTextSize()
         appTextSize = p.appTextSize()
+        motionBlur = p.motionBlurSettings()
+        MotionBlurGuard.init(context)
     }
 
     /** AmbaSU24: persist + apply the loading-section text size. */
@@ -359,4 +379,60 @@ fun SharedPreferences.saveMusicTitles(titles: Map<String, String>) {
     val o = org.json.JSONObject()
     titles.forEach { (k, v) -> o.put(k, v) }
     edit { putString(CustomizePrefs.KEY_MUSIC_TITLES, o.toString()) }
+}
+
+/** AmbaSU33: persisted motion-blur settings. Enabled defaults OFF;
+ * a stored v32 choice (key present) is respected as-is. */
+fun SharedPreferences.motionBlurSettings(): MotionBlurSettings =
+    MotionBlurSettings.decode(
+        mapOf(
+            "enabled" to if (contains(CustomizePrefs.KEY_MOTION_BLUR_ENABLED))
+                getBoolean(CustomizePrefs.KEY_MOTION_BLUR_ENABLED, false).toString() else null,
+            "intensity" to if (contains(CustomizePrefs.KEY_MOTION_BLUR_INTENSITY))
+                getInt(CustomizePrefs.KEY_MOTION_BLUR_INTENSITY, 60).toString() else null,
+            "direction" to getString(CustomizePrefs.KEY_MOTION_BLUR_DIRECTION, null),
+            "transitions" to if (contains(CustomizePrefs.KEY_MOTION_BLUR_TRANSITIONS))
+                getBoolean(CustomizePrefs.KEY_MOTION_BLUR_TRANSITIONS, true).toString() else null,
+            "nav" to if (contains(CustomizePrefs.KEY_MOTION_BLUR_NAV))
+                getBoolean(CustomizePrefs.KEY_MOTION_BLUR_NAV, true).toString() else null,
+            "popups" to if (contains(CustomizePrefs.KEY_MOTION_BLUR_POPUPS))
+                getBoolean(CustomizePrefs.KEY_MOTION_BLUR_POPUPS, true).toString() else null,
+            "scroll" to if (contains(CustomizePrefs.KEY_MOTION_BLUR_SCROLL))
+                getBoolean(CustomizePrefs.KEY_MOTION_BLUR_SCROLL, true).toString() else null,
+            "battery_saver_guard" to if (contains(CustomizePrefs.KEY_MOTION_BLUR_BATTERY_GUARD))
+                getBoolean(CustomizePrefs.KEY_MOTION_BLUR_BATTERY_GUARD, true).toString() else null,
+            "shutter" to if (contains(CustomizePrefs.KEY_MOTION_BLUR_SHUTTER))
+                getInt(CustomizePrefs.KEY_MOTION_BLUR_SHUTTER, 55).toString() else null,
+            "samples" to if (contains(CustomizePrefs.KEY_MOTION_BLUR_SAMPLES))
+                getInt(CustomizePrefs.KEY_MOTION_BLUR_SAMPLES, 13).toString() else null,
+            "edge_focus" to if (contains(CustomizePrefs.KEY_MOTION_BLUR_EDGE_FOCUS))
+                getBoolean(CustomizePrefs.KEY_MOTION_BLUR_EDGE_FOCUS, true).toString() else null,
+            "edge_amount" to if (contains(CustomizePrefs.KEY_MOTION_BLUR_EDGE_AMOUNT))
+                getInt(CustomizePrefs.KEY_MOTION_BLUR_EDGE_AMOUNT, 55).toString() else null,
+            "sensitivity" to if (contains(CustomizePrefs.KEY_MOTION_BLUR_SENSITIVITY))
+                getInt(CustomizePrefs.KEY_MOTION_BLUR_SENSITIVITY, 55).toString() else null,
+            "debug_readout" to if (contains(CustomizePrefs.KEY_MOTION_BLUR_DEBUG))
+                getBoolean(CustomizePrefs.KEY_MOTION_BLUR_DEBUG, false).toString() else null,
+        )
+    )
+
+/** AmbaSU32: persist + live-apply motion-blur settings. */
+fun CustomizeRuntime.setMotionBlur(context: Context, settings: MotionBlurSettings) {
+    motionBlur = settings
+    CustomizePrefs.prefs(context).edit {
+        putBoolean(CustomizePrefs.KEY_MOTION_BLUR_ENABLED, settings.enabled)
+        putInt(CustomizePrefs.KEY_MOTION_BLUR_INTENSITY, settings.intensity.coerceIn(0, 100))
+        putString(CustomizePrefs.KEY_MOTION_BLUR_DIRECTION, settings.direction.name)
+        putBoolean(CustomizePrefs.KEY_MOTION_BLUR_TRANSITIONS, settings.transitions)
+        putBoolean(CustomizePrefs.KEY_MOTION_BLUR_NAV, settings.nav)
+        putBoolean(CustomizePrefs.KEY_MOTION_BLUR_POPUPS, settings.popups)
+        putBoolean(CustomizePrefs.KEY_MOTION_BLUR_SCROLL, settings.scroll)
+        putBoolean(CustomizePrefs.KEY_MOTION_BLUR_BATTERY_GUARD, settings.batterySaverGuard)
+        putInt(CustomizePrefs.KEY_MOTION_BLUR_SHUTTER, settings.shutter.coerceIn(0, 100))
+        putInt(CustomizePrefs.KEY_MOTION_BLUR_SAMPLES, settings.samples.coerceIn(5, 25))
+        putBoolean(CustomizePrefs.KEY_MOTION_BLUR_EDGE_FOCUS, settings.edgeFocus)
+        putInt(CustomizePrefs.KEY_MOTION_BLUR_EDGE_AMOUNT, settings.edgeAmount.coerceIn(0, 100))
+        putInt(CustomizePrefs.KEY_MOTION_BLUR_SENSITIVITY, settings.sensitivity.coerceIn(0, 100))
+        putBoolean(CustomizePrefs.KEY_MOTION_BLUR_DEBUG, settings.debugReadout)
+    }
 }

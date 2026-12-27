@@ -83,6 +83,28 @@ private fun TrackPopupScrim(show: Boolean) {
 }
 
 /**
+ * AmbaSU32 motion blur for popup open/close. Directional AGSL smear
+ * on the popup content only; it composes with (never replaces) the
+ * v28 uniform scrim blur below the nav bar. Sheets/dialogs/menus are
+ * often composed already-shown, so the decay fires on first show.
+ */
+@Composable
+private fun Modifier.popupMotionBlur(show: Boolean): Modifier {
+    val settings = CustomizeRuntime.motionBlur
+    val decay = rememberMotionBlurDecay(show, durationMs = 320, skipFirst = false)
+    return motionBlur(MotionBlurSurface.POPUPS) {
+        motionBlurDecayVector(
+            settings = settings,
+            progress = decay.value,
+            signX = 0f,
+            signY = -1f,
+            frameScale = MotionBlurGuard.frameScale,
+            lowRamScale = MotionBlurGuard.lowRamScale,
+        )
+    }
+}
+
+/**
  * Full-screen blurred scrim shown while any glass popup is open.
  *
  * AmbaSU27 popup fix (vid 2 bug): the scrim used to pop in at full
@@ -297,7 +319,9 @@ fun AmbaGlassSheet(
             // The overscroll fill must not draw an edge stroke.
             Modifier.ambaGlassSurface(params, shape, tint, withStroke = !isOverscroll, radiusDp = cornerRadius)
         },
-        content = content,
+        content = {
+            Box(modifier = Modifier.popupMotionBlur(show)) { content() }
+        },
     )
 }
 
@@ -332,7 +356,9 @@ fun AmbaGlassDialog(
             )
             Modifier.ambaGlassSurface(params, shape, tint, radiusDp = cornerRadius)
         },
-        content = content,
+        content = {
+            Box(modifier = Modifier.popupMotionBlur(show)) { content() }
+        },
     )
 }
 
@@ -411,6 +437,7 @@ fun AmbaGlassListPopup(
                     scaleY = 0.95f + 0.05f * t
                     transformOrigin = androidx.compose.ui.graphics.TransformOrigin(1f, 0f)
                 }
+                .popupMotionBlur(show)
                 .ambaGlassSurface(params, shape, tint, radiusDp = 22.dp)
         ) {
             content()

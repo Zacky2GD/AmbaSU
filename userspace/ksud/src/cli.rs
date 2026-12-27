@@ -159,6 +159,71 @@ enum Commands {
         #[command(subcommand)]
         command: MountModeOp,
     },
+
+    /// Built-in bootloop protector (AmbaSU29)
+    #[command(name = "boot-protector")]
+    BootProtector {
+        #[command(subcommand)]
+        command: BootProtectorOp,
+    },
+}
+
+#[derive(clap::Subcommand, Debug)]
+enum BootProtectorOp {
+    /// Print config, boot state, last incident, trials, recent history
+    Status,
+    /// Set config keys: enabled threshold action timeout whitelist
+    /// protect_lsposed protect_zygisk (key=value pairs)
+    Set {
+        /// key=value pairs
+        pairs: Vec<String>,
+    },
+    /// Dry run: what a rescue would do right now (no writes, no reboot)
+    Simulate,
+    /// Clear incident log and rescue flag
+    ClearLog,
+    /// Dismiss the rescue-pending flag (incident stays)
+    AckRescue,
+    /// Enable a module for exactly one boot, then auto-disable it
+    Trial {
+        /// Module id
+        id: String,
+    },
+    /// Cancel a one-boot trial
+    Untrial {
+        /// Module id
+        id: String,
+    },
+    /// Disable recently changed modules before a safe reboot
+    SafeReboot,
+    /// Start guided one-by-one re-enable (comma-separated module ids)
+    GuideStart {
+        /// Comma-separated module ids, suspect last
+        ids: String,
+    },
+    /// Enable the next guided module as a one-boot trial
+    GuideNext,
+    /// Stop guided re-enable (trialing module is disabled again)
+    GuideStop,
+    /// Conclusion: keep rescued modules disabled
+    GuideKeep,
+    /// Conclusion: re-enable incident modules except the suspect
+    GuideExcept {
+        /// Suspect module id to keep disabled (may be empty)
+        suspect: String,
+    },
+    /// Ranked log-evidence diagnosis for the last incident (AmbaSU31)
+    Diagnose,
+    /// Conclusion: keep named modules disabled, re-enable the rest of
+    /// the incident set; outcome recorded after next boot (AmbaSU31)
+    TargetedDisable {
+        /// Comma-separated module ids to keep disabled
+        ids: String,
+    },
+    /// Save a module-state restore point now
+    Snapshot,
+    /// Restore the last-known-good module snapshot (reboot to apply)
+    RestoreSnapshot,
 }
 
 #[derive(clap::Subcommand, Debug)]
@@ -800,6 +865,34 @@ pub fn run() -> Result<()> {
                 }
                 println!("{}", crate::mount::overlay_img_size_mb());
                 Ok(())
+            }
+        },
+
+        Commands::BootProtector { command } => match command {
+            BootProtectorOp::Status => crate::boot_protector::cli_status(),
+            BootProtectorOp::Set { pairs } => crate::boot_protector::cli_set(&pairs),
+            BootProtectorOp::Simulate => crate::boot_protector::cli_simulate(),
+            BootProtectorOp::ClearLog => crate::boot_protector::cli_clear_log(),
+            BootProtectorOp::AckRescue => crate::boot_protector::cli_ack_rescue(),
+            BootProtectorOp::Trial { id } => crate::boot_protector::cli_trial(&id),
+            BootProtectorOp::Untrial { id } => crate::boot_protector::cli_untrial(&id),
+            BootProtectorOp::SafeReboot => crate::boot_protector::cli_safe_reboot(),
+            BootProtectorOp::GuideStart { ids } => {
+                crate::boot_protector::cli_guide_start(&ids)
+            }
+            BootProtectorOp::GuideNext => crate::boot_protector::cli_guide_next(),
+            BootProtectorOp::GuideStop => crate::boot_protector::cli_guide_stop(),
+            BootProtectorOp::GuideKeep => crate::boot_protector::cli_guide_keep(),
+            BootProtectorOp::GuideExcept { suspect } => {
+                crate::boot_protector::cli_guide_except(&suspect)
+            }
+            BootProtectorOp::Diagnose => crate::boot_protector::cli_diagnose(),
+            BootProtectorOp::TargetedDisable { ids } => {
+                crate::boot_protector::cli_targeted_disable(&ids)
+            }
+            BootProtectorOp::Snapshot => crate::boot_protector::cli_snapshot(),
+            BootProtectorOp::RestoreSnapshot => {
+                crate::boot_protector::cli_restore_snapshot()
             }
         },
 

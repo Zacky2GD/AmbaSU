@@ -42,6 +42,11 @@ import com.rifsxd.ksunext.ui.theme.GREEN
 import com.rifsxd.ksunext.ui.theme.ORANGE
 import com.rifsxd.ksunext.ui.theme.RED
 import com.rifsxd.ksunext.ui.util.*
+import com.rifsxd.ksunext.ui.util.module.ModuleSafetyScanner
+import kotlinx.coroutines.CompletableDeferred
+import androidx.compose.foundation.rememberScrollState as rememberSafetyScrollState
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -145,6 +150,60 @@ fun FlashScreen(
     var pendingFlashIt by rememberSaveable { mutableStateOf<FlashIt?>(null) }
     var hasFlashed by rememberSaveable { mutableStateOf(false) }
 
+    // AmbaSU40: module safety warning (Cancel / View details / Install anyway)
+    var safetyPrompt by remember {
+        mutableStateOf<Pair<String, CompletableDeferred<Boolean>>?>(null)
+    }
+    var safetyDetails by remember { mutableStateOf<String?>(null) }
+    safetyPrompt?.let { (content, deferred) ->
+        AlertDialog(
+            onDismissRequest = { safetyPrompt = null; deferred.complete(false) },
+            title = { Text(stringResource(R.string.ambasu_safety_warning_title)) },
+            text = {
+                Text(
+                    content,
+                    modifier = Modifier
+                        .heightIn(max = 420.dp)
+                        .verticalScroll(rememberSafetyScrollState())
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { safetyPrompt = null; deferred.complete(true) }) {
+                    Text(stringResource(R.string.ambasu_safety_install_anyway))
+                }
+            },
+            dismissButton = {
+                Row {
+                    TextButton(onClick = { safetyDetails = content }) {
+                        Text(stringResource(R.string.ambasu_safety_view_details))
+                    }
+                    TextButton(onClick = { safetyPrompt = null; deferred.complete(false) }) {
+                        Text(stringResource(R.string.ambasu_safety_cancel))
+                    }
+                }
+            }
+        )
+    }
+    safetyDetails?.let { details ->
+        AlertDialog(
+            onDismissRequest = { safetyDetails = null },
+            title = { Text(stringResource(R.string.ambasu_safety_details_title)) },
+            text = {
+                Text(
+                    details,
+                    modifier = Modifier
+                        .heightIn(max = 420.dp)
+                        .verticalScroll(rememberSafetyScrollState())
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { safetyDetails = null }) {
+                    Text(stringResource(R.string.ambasu_safety_cancel))
+                }
+            }
+        )
+    }
+
     LaunchedEffect(flashIt) {
         when {
             flashIt is FlashIt.FlashModules && !confirmed -> {
@@ -161,7 +220,82 @@ fun FlashScreen(
                         append("- ${context.getString(R.string.module_author)}: ${module.author}\n")
                     }
                 }.joinToString("\n\n")
-                val confirmContent = moduleDetails
+                // AmbaSU40: pre-install safety scan of every selected module.
+                val safetyReports = withContext(Dispatchers.IO) {
+                    val installedIds = runCatching {
+                        org.json.JSONArray(listModules()).let { arr ->
+                            (0 until arr.length()).mapNotNull {
+                                arr.optJSONObject(it)?.optString("id")?.takeIf { id -> id.isNotEmpty() }
+                            }.toSet()
+                        }
+                    }.getOrDefault(emptySet())
+                    val mode = runCatching { getMountMode() }.getOrDefault("")
+                    uris.map { uri ->
+                        runCatching {
+                            context.contentResolver.openInputStream(uri)?.use { input ->
+                                ModuleSafetyScanner.scan(input, installedIds, mode)
+                            }
+                        }.getOrNull() ?: ModuleSafetyScanner.Report(
+                            "", "",
+                            listOf(
+                                ModuleSafetyScanner.Finding(
+                                    ModuleSafetyScanner.Severity.ERROR,
+                                    ModuleSafetyScanner.Code.NOT_A_ZIP, ""
+                                )
+                            )
+                        )
+                    }
+                }
+                // Log verdicts to history (settings prefs, capped).
+                runCatching {
+                    val histPrefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+                    val prev = histPrefs.getString("amba_safety_history", "") ?: ""
+                    val stamp = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date())
+                    val lines = safetyReports.map { r ->
+                        "$stamp ${r.moduleId.ifEmpty { "?" }} " +
+                            if (r.safe) "SAFE" else "WARN:" + r.findings
+                                .filter { it.severity != ModuleSafetyScanner.Severity.INFO }
+                                .joinToString(",") { it.code.name }
+                    }
+                    histPrefs.edit().putString(
+                        "amba_safety_history",
+                        (lines + prev.lines()).take(50).joinToString("\n")
+                    ).apply()
+                }
+                val unsafe = safetyReports.filter { !it.safe }
+                if (unsafe.isNotEmpty()) {
+                    val warning = buildString {
+                        unsafe.forEach { report ->
+                            append(
+                                context.getString(
+                                    R.string.ambasu_safety_warning_intro,
+                                    report.moduleName.ifEmpty { report.moduleId }
+                                )
+                            )
+                            append("\n\n")
+                            report.findings
+                                .filter { it.severity != ModuleSafetyScanner.Severity.INFO }
+                                .forEach { f ->
+                                    append("- ")
+                                    append(context.getString(safetyReasonRes(f.code)))
+                                    if (f.detail.isNotEmpty()) append("\n  ").append(f.detail)
+                                    append("\n")
+                                }
+                            append("\n")
+                        }
+                    }
+                    val deferred = CompletableDeferred<Boolean>()
+                    safetyPrompt = warning to deferred
+                    if (!deferred.await()) {
+                        navigator.popBackStack()
+                        return@LaunchedEffect
+                    }
+                }
+                val safeBadge = if (unsafe.isEmpty()) {
+                    "\n\n" + context.getString(R.string.ambasu_safety_safe) + ": " +
+                        context.getString(R.string.ambasu_safety_safe_summary)
+                } else ""
+                val confirmContent = moduleDetails + safeBadge
                 val confirmTitle = context.getString(R.string.module)
                 val result = confirmDialog.awaitConfirm(
                     title = confirmTitle,
@@ -436,23 +570,69 @@ fun FlashScreen(
         KeyEventBlocker {
             it.key == Key.VolumeDown || it.key == Key.VolumeUp
         }
+        // AmbaSU29: crown-catcher mini-game while flashing. The flash runs
+        // on IO exactly as before; the game is UI-thread Canvas only and
+        // the log stays one tap away.
+        var showGame by rememberSaveable { mutableStateOf(false) }
         Column(
             modifier = Modifier
                 .fillMaxSize(1f)
-                .padding(innerPadding)
-                .nestedScroll(scrollBehavior.nestedScrollConnection)
-                .verticalScroll(scrollState),
+                .padding(innerPadding),
         ) {
-            LaunchedEffect(text) {
-                scrollState.animateScrollTo(scrollState.maxValue)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.End,
+            ) {
+                top.yukonga.miuix.kmp.basic.Button(
+                    onClick = { showGame = !showGame },
+                ) {
+                    Text(
+                        text = stringResource(
+                            if (showGame) R.string.ambasu_game_show_log
+                            else R.string.ambasu_game_play
+                        )
+                    )
+                }
             }
-            Text(
-                modifier = Modifier.padding(8.dp),
-                text = if (developerOptionsEnabled) logContent.toString() else text,
-                fontSize = MiuixTheme.textStyles.body2.fontSize,
-                fontFamily = FontFamily.Monospace,
-                lineHeight = MiuixTheme.textStyles.body2.lineHeight,
-            )
+            if (showGame) {
+                com.rifsxd.ksunext.ui.component.CrownCatcherGame(
+                    running = flashing == FlashingStatus.FLASHING,
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                )
+                if (flashing != FlashingStatus.FLASHING) {
+                    Text(
+                        text = stringResource(
+                            if (flashing == FlashingStatus.SUCCESS) {
+                                R.string.flash_success
+                            } else {
+                                R.string.flash_failed
+                            }
+                        ),
+                        modifier = Modifier.padding(16.dp),
+                        color = if (flashing == FlashingStatus.SUCCESS) GREEN else RED,
+                    )
+                }
+            } else {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize(1f)
+                        .nestedScroll(scrollBehavior.nestedScrollConnection)
+                        .verticalScroll(scrollState),
+                ) {
+                    LaunchedEffect(text) {
+                        scrollState.animateScrollTo(scrollState.maxValue)
+                    }
+                    Text(
+                        modifier = Modifier.padding(8.dp),
+                        text = if (developerOptionsEnabled) logContent.toString() else text,
+                        fontSize = MiuixTheme.textStyles.body2.fontSize,
+                        fontFamily = FontFamily.Monospace,
+                        lineHeight = MiuixTheme.textStyles.body2.lineHeight,
+                    )
+                }
+            }
         }
     }
 }
@@ -619,4 +799,27 @@ private fun TopBar(
 @Composable
 fun InstallPreview() {
     InstallScreen(EmptyDestinationsNavigator)
+}
+
+
+/** AmbaSU40: human-language reason for each safety finding. */
+fun safetyReasonRes(code: ModuleSafetyScanner.Code): Int = when (code) {
+    ModuleSafetyScanner.Code.NOT_A_ZIP -> R.string.ambasu_safety_not_a_zip
+    ModuleSafetyScanner.Code.MISSING_MODULE_PROP -> R.string.ambasu_safety_missing_prop
+    ModuleSafetyScanner.Code.INVALID_MODULE_ID -> R.string.ambasu_safety_invalid_id
+    ModuleSafetyScanner.Code.MISSING_NAME -> R.string.ambasu_safety_missing_name
+    ModuleSafetyScanner.Code.ZIP_SLIP_PATH -> R.string.ambasu_safety_zip_slip
+    ModuleSafetyScanner.Code.DESTRUCTIVE_DELETE -> R.string.ambasu_safety_destructive_delete
+    ModuleSafetyScanner.Code.PARTITION_WRITE -> R.string.ambasu_safety_partition_write
+    ModuleSafetyScanner.Code.THERMAL_DISABLE -> R.string.ambasu_safety_thermal_disable
+    ModuleSafetyScanner.Code.PROTECTOR_DISABLE -> R.string.ambasu_safety_protector_disable
+    ModuleSafetyScanner.Code.SELINUX_PERMISSIVE -> R.string.ambasu_safety_selinux_permissive
+    ModuleSafetyScanner.Code.SKIP_MOUNT_WITH_MOUNT -> R.string.ambasu_safety_skip_mount_mount
+    ModuleSafetyScanner.Code.MOUNT_IN_POST_FS_DATA -> R.string.ambasu_safety_mount_post_fs
+    ModuleSafetyScanner.Code.BLOCKING_POST_FS_DATA -> R.string.ambasu_safety_blocking_post_fs
+    ModuleSafetyScanner.Code.BINARY_BLOB -> R.string.ambasu_safety_binary_blob
+    ModuleSafetyScanner.Code.DUPLICATE_INSTALLED -> R.string.ambasu_safety_duplicate
+    ModuleSafetyScanner.Code.METAMODULE_MODE_NO_METAMODULE -> R.string.ambasu_safety_metamodule_mode
+    ModuleSafetyScanner.Code.OVERLAY_WITHOUT_PROTECTOR -> R.string.ambasu_safety_overlay_no_protector
+    ModuleSafetyScanner.Code.UNKNOWN_INSTALLER -> R.string.ambasu_safety_unknown_installer
 }

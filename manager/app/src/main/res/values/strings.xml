@@ -394,4 +394,13 @@
     <string name="app_label_rootsu" translatable="false">RootSU</string>
     <string name="app_label_mysu" translatable="false">MySU</string>
     <string name="app_label_rootmanager" translatable="false">Root Manager</string>
+    <string name="utilities">Utilities</string>
+    <string name="terminal">Terminal</string>
+    <string name="terminal_root">ROOT</string>
+    <string name="terminal_user">USER</string>
+    <string name="terminal_hint">type command</string>
+    <string name="terminal_copy">Copy</string>
+    <string name="terminal_paste">Paste</string>
+    <string name="terminal_clear">Clear</string>
+    <string name="terminal_restart">Restart</string>
 </resources>

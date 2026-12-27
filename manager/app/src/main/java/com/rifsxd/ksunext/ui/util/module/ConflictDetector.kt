@@ -106,6 +106,8 @@ object ConflictDetector {
         modules: List<ModuleSnapshot>,
         configuredMode: String?,
         metamodulePresent: Boolean,
+        // AmbaSU29: the built-in bootloop protector counts as a protector.
+        builtInProtectorEnabled: Boolean = false,
     ): ConflictReport {
         val mode = effectiveMountMode(configuredMode, metamodulePresent)
         val conflicts = mutableListOf<ModuleConflict>()
@@ -194,7 +196,9 @@ object ConflictDetector {
 
         // 6. OverlayFS without a bootloop protector: a bad module can
         // loop the splash screen with nothing to auto-disable it.
-        if (mode == "overlayfs" && enabled.none { isBootloopProtector(it) }) {
+        if (mode == "overlayfs" && !builtInProtectorEnabled &&
+            enabled.none { isBootloopProtector(it) }
+        ) {
             conflicts += ModuleConflict(
                 ConflictType.OVERLAYFS_NO_PROTECTOR, ConflictSeverity.WARNING,
                 emptyList(),
@@ -289,6 +293,7 @@ object ConflictDetector {
     // -----------------------------------------------------------------
 
     const val MARK_MODE = "@@AMBA_MODE@@"
+    const val MARK_PROTECTOR = "@@AMBA_PROTECTOR@@"
     const val MARK_METALINK = "@@AMBA_METALINK@@"
     const val MARK_MODULE = "@@AMBA_MODULE@@"
     const val MARK_PROP = "@@AMBA_PROP@@"
@@ -301,11 +306,15 @@ object ConflictDetector {
         val modules: List<ModuleSnapshot>,
         val configuredMode: String?,
         val metamodulePresent: Boolean,
+        val builtInProtectorEnabled: Boolean = true,
     )
 
     fun parseCollectorOutput(output: String): CollectedModules {
         var configuredMode: String? = null
         var metalinkTarget: String? = null
+        // Built-in protector defaults on in ksud; only an explicit
+        // enabled=0 in its config turns it off.
+        var builtInProtectorEnabled = true
         val modules = mutableListOf<ModuleSnapshot>()
 
         var section = ""
@@ -340,6 +349,7 @@ object ConflictDetector {
             val line = rawLine.trimEnd('\r')
             when {
                 line == MARK_MODE -> section = "mode"
+                line == MARK_PROTECTOR -> section = "protector"
                 line == MARK_METALINK -> section = "metalink"
                 line.startsWith(MARK_MODULE) -> {
                     flushModule()
@@ -374,6 +384,14 @@ object ConflictDetector {
                     "metalink" -> if (metalinkTarget == null && line.isNotBlank()) {
                         metalinkTarget = line.trim()
                     }
+                    "protector" -> {
+                        val trimmed = line.trim()
+                        if (trimmed.startsWith("enabled=")) {
+                            builtInProtectorEnabled =
+                                trimmed.removePrefix("enabled=").trim() !in
+                                setOf("0", "false", "no", "off")
+                        }
+                    }
                     "flags" -> when {
                         line.startsWith("flag:") -> flags += line.removePrefix("flag:").trim()
                         line.startsWith("zygiskd:") -> zygiskd = true
@@ -399,7 +417,9 @@ object ConflictDetector {
             ?.takeIf { it.isNotBlank() }
         val metamodulePresent = modules.any { it.isMetamodule } ||
             (metalinkId != null && modules.any { it.dirId == metalinkId })
-        return CollectedModules(modules, configuredMode, metamodulePresent)
+        return CollectedModules(
+            modules, configuredMode, metamodulePresent, builtInProtectorEnabled
+        )
     }
 
     fun parseModuleProp(text: String): Map<String, String> {

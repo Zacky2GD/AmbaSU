@@ -13,6 +13,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -87,6 +88,9 @@ import com.rifsxd.ksunext.ksuApp
 import com.rifsxd.ksunext.ui.screen.BottomBarDestination
 import com.rifsxd.ksunext.ui.screen.FlashIt
 import com.rifsxd.ksunext.ui.theme.KernelSUTheme
+import com.rifsxd.ksunext.ui.customize.MotionBlurGuard
+import com.rifsxd.ksunext.ui.customize.MotionBlurSurface
+import com.rifsxd.ksunext.ui.customize.motionBlur
 import com.rifsxd.ksunext.ui.util.*
 import com.rifsxd.ksunext.ui.viewmodel.ModuleViewModel
 import com.rifsxd.ksunext.ui.viewmodel.SuperUserViewModel
@@ -482,20 +486,20 @@ class MainActivity : FragmentActivity() {
 
                             if (zipUri.isNullOrEmpty() && navigateLoc != null) {
                                 when (navigateLoc) {
-                                    NavigateLocation.SUPERUSER -> navigator.navigate(SuperUserScreenDestination) {
+                                    NavigateLocation.SUPERUSER -> { com.rifsxd.ksunext.ui.screen.UtilitiesState.requestedTab = 1; navigator.navigate(com.ramcosta.composedestinations.generated.destinations.UtilitiesScreenDestination) {
                                         popUpTo(NavGraphs.root.startRoute) {
                                             saveState = true
                                         }
                                         launchSingleTop = true
                                         restoreState = true
-                                    }
-                                    NavigateLocation.MODULES -> navigator.navigate(ModuleScreenDestination) {
+                                    } }
+                                    NavigateLocation.MODULES -> { com.rifsxd.ksunext.ui.screen.UtilitiesState.requestedTab = 0; navigator.navigate(com.ramcosta.composedestinations.generated.destinations.UtilitiesScreenDestination) {
                                         popUpTo(NavGraphs.root.startRoute) {
                                             saveState = true
                                         }
                                         launchSingleTop = true
                                         restoreState = true
-                                    }
+                                    } }
                                     NavigateLocation.SETTINGS -> navigator.navigate(SettingScreenDestination) {
                                         popUpTo(NavGraphs.root.startRoute) {
                                             saveState = true
@@ -509,11 +513,26 @@ class MainActivity : FragmentActivity() {
                             }
                         }
 
+                        // AmbaSU39: bottom nav hidden while the
+                        // Terminal segment is open (Termux-style
+                        // fullscreen); swipe up from the bottom
+                        // edge reveals it, auto-hide after 3s.
+                        val terminalActive =
+                            com.rifsxd.ksunext.ui.screen.UtilitiesState.terminalActive
+                        val navRevealed =
+                            com.rifsxd.ksunext.ui.screen.UtilitiesState.navRevealed
+                        LaunchedEffect(terminalActive, navRevealed) {
+                            if (terminalActive && navRevealed) {
+                                kotlinx.coroutines.delay(3000)
+                                com.rifsxd.ksunext.ui.screen.UtilitiesState.navRevealed = false
+                            }
+                        }
                         val showBottomBar = when (currentDestination?.route) {
                             FlashScreenDestination.route -> false // Hide for FlashScreenDestination
                             ExecuteModuleActionScreenDestination.route -> false // Hide for ExecuteModuleActionScreen
                             NowPlayingScreenDestination.route -> false // AmbaSU13: fullscreen player owns the screen
-                            else -> !isScrollingDown.value && navBarEnabled.value
+                            else -> !isScrollingDown.value && navBarEnabled.value &&
+                                (!terminalActive || navRevealed)
                         }
 
                         val backdrop = rememberLayerBackdrop()
@@ -538,6 +557,8 @@ class MainActivity : FragmentActivity() {
                                 // sample this backdrop for true glass blur.
                                 com.rifsxd.ksunext.ui.customize.LocalAmbaBackdrop provides backdrop
                             ) {
+                            // AmbaSU32: frame-time guard sampler for motion blur.
+                            com.rifsxd.ksunext.ui.customize.MotionBlurFrameMonitor()
                             Box(modifier = Modifier.fillMaxSize()) {
                             // Backdrop recording wraps only the content (wallpaper +
                             // screens). The glass bar/strip stay OUTSIDE it, per
@@ -614,12 +635,326 @@ class MainActivity : FragmentActivity() {
                                             hostBlur.snapTo(0f)
                                         }
                                     }
+                                    // AmbaSU33 motion blur EFFECT: whole
+                                    // content smears along global motion
+                                    // velocity (scroll/fling/pan/page
+                                    // swipe), peaks mid-motion, settles
+                                    // crisp at rest. Proper on/off,
+                                    // default OFF: when disabled no
+                                    // observers, no layer, no shader.
+                                    val mbSettings =
+                                        com.rifsxd.ksunext.ui.customize.CustomizeRuntime.motionBlur
+                                    val mbScope = rememberCoroutineScope()
+                                    // AmbaSU36: plain snapshot state,
+                                    // NOT Animatable. v33-v35 stored
+                                    // velocity in Animatable and set
+                                    // it via snapTo() inside a job
+                                    // that every new scroll event
+                                    // cancelled; snapTo queues on
+                                    // the Animatable mutator lock
+                                    // (held by the decay animateTo),
+                                    // so during continuous scroll
+                                    // each snap was cancelled before
+                                    // it landed and velocity stayed
+                                    // ~0 mid-scroll = no blur on
+                                    // device despite correct math.
+                                    // Plain state sets synchronously
+                                    // in the scroll callback itself.
+                                    var mbVelX by remember {
+                                        mutableFloatStateOf(0f)
+                                    }
+                                    var mbVelY by remember {
+                                        mutableFloatStateOf(0f)
+                                    }
+                                    val mbDensity =
+                                        androidx.compose.ui.platform
+                                            .LocalDensity.current.density
+                                    var mbVelJob by remember {
+                                        mutableStateOf<kotlinx.coroutines.Job?>(null)
+                                    }
+                                    // AmbaSU35 anti-flicker hysteresis:
+                                    // engage at full threshold, stay
+                                    // engaged until motion settles, so
+                                    // velocity hovering at the threshold
+                                    // cannot chatter the effect on/off.
+                                    val mbHysteresis = remember {
+                                        com.rifsxd.ksunext.ui.customize
+                                            .MotionBlurHysteresis()
+                                    }
+                                    var mbEngaged by remember { mutableStateOf(false) }
+                                    fun pushMotionVelocity(
+                                        vx: Float, vy: Float, source: String,
+                                    ) {
+                                        val speed = kotlin.math.hypot(vx, vy)
+                                        val engagedNow = mbHysteresis.update(
+                                            speed,
+                                            com.rifsxd.ksunext.ui.customize
+                                                .motionBlurThresholdPx(
+                                                    mbSettings.sensitivity
+                                                ),
+                                        )
+                                        // AmbaSU36 debug proof: raw
+                                        // velocity recorded even below
+                                        // threshold, trail computed
+                                        // with the same math + density
+                                        // scale the layer uses.
+                                        if (mbSettings.debugReadout) {
+                                            val (tx, ty) =
+                                                com.rifsxd.ksunext.ui.customize
+                                                    .motionBlurScreenVector(
+                                                        settings = mbSettings,
+                                                        velocityX = vx,
+                                                        velocityY = vy,
+                                                        frameScale =
+                                                            MotionBlurGuard.frameScale,
+                                                        lowRamScale =
+                                                            MotionBlurGuard.lowRamScale,
+                                                        thresholdScale =
+                                                            if (engagedNow) 0.55f else 1f,
+                                                        densityScale =
+                                                            com.rifsxd.ksunext.ui.customize
+                                                                .motionBlurDensityScale(mbDensity),
+                                                    )
+                                            com.rifsxd.ksunext.ui.customize
+                                                .MotionBlurDebug.update(
+                                                    vx, vy,
+                                                    kotlin.math.hypot(tx, ty),
+                                                    source, engagedNow,
+                                                )
+                                        }
+                                        if (!engagedNow) return
+                                        if (!mbEngaged) mbEngaged = true
+                                        // Synchronous set: velocity is
+                                        // live this frame, no coroutine
+                                        // or mutator lock in between.
+                                        mbVelX = vx
+                                        mbVelY = vy
+                                        mbVelJob?.cancel()
+                                        mbVelJob = mbScope.launch {
+                                            // Hold full velocity while
+                                            // motion continues (each
+                                            // scroll event restarts
+                                            // this job); decay only
+                                            // after motion stops, so
+                                            // trails stay at full
+                                            // length mid-scroll.
+                                            kotlinx.coroutines.delay(110)
+                                            val settle = com.rifsxd.ksunext.ui.customize
+                                                .motionBlurSettleMs(mbSettings.shutter)
+                                            val startX = mbVelX
+                                            val startY = mbVelY
+                                            var startMs = -1L
+                                            while (true) {
+                                                var done = false
+                                                androidx.compose.runtime
+                                                    .withFrameMillis { frame ->
+                                                        if (startMs < 0L) startMs = frame
+                                                        val t = ((frame - startMs)
+                                                            .toFloat() / settle)
+                                                            .coerceIn(0f, 1f)
+                                                        val eased = 1f -
+                                                            FastOutSlowInEasing
+                                                                .transform(t)
+                                                        mbVelX = startX * eased
+                                                        mbVelY = startY * eased
+                                                        done = t >= 1f
+                                                    }
+                                                if (done) break
+                                            }
+                                            mbVelX = 0f
+                                            mbVelY = 0f
+                                            // Settled at rest: disengage.
+                                            // Vector is already identity,
+                                            // so this cannot pop/flicker.
+                                            mbHysteresis.reset()
+                                            mbEngaged = false
+                                        }
+                                    }
+                                    // Page swipe / route change = camera turn.
+                                    var mbPrevRoute by remember { mutableStateOf<String?>(null) }
+                                    LaunchedEffect(currentRoute) {
+                                        val prev = mbPrevRoute
+                                        if (prev != null && prev != currentRoute &&
+                                            mbSettings.enabled && mbSettings.transitions
+                                        ) {
+                                            val targetIdx = BottomBarDestination.entries
+                                                .indexOfFirst { it.direction.route == currentRoute }
+                                            val prevIdx = BottomBarDestination.entries
+                                                .indexOfFirst { it.direction.route == prev }
+                                            val sign = when {
+                                                targetIdx != -1 && prevIdx != -1 ->
+                                                    (if (targetIdx > prevIdx) 1f else -1f) *
+                                                        animationDirection
+                                                currentRoute in bottomBarRoutes &&
+                                                    prev !in bottomBarRoutes ->
+                                                    -animationDirection.toFloat()
+                                                else -> animationDirection.toFloat()
+                                            }
+                                            // AmbaSU38 tab-switch fix: clear stale
+                                            // scroll velocity from previous tab first
+                                            // (smeared stuck frame), then gentle streak.
+                                            mbVelJob?.cancel()
+                                            mbVelX = 0f; mbVelY = 0f
+                                            mbHysteresis.reset(); mbEngaged = false
+                                            pushMotionVelocity(sign * 800f, 0f, "route")
+                                        }
+                                        mbPrevRoute = currentRoute
+                                    }
+                                    // AmbaSU37 test pulse: toggle-on /
+                                    // Test blur injects a synthetic
+                                    // fast pan so activation streaks
+                                    // the screen once, undeniably.
+                                    val mbPulse =
+                                        com.rifsxd.ksunext.ui.customize.MotionBlurPulse.trigger
+                                    LaunchedEffect(mbPulse) {
+                                        if (mbPulse > 0 && mbSettings.enabled) {
+                                            pushMotionVelocity(1700f, 450f, "test")
+                                        }
+                                    }
+                                    val mbScrollConnection = remember(
+                                        mbSettings.enabled, mbSettings.scroll,
+                                        mbSettings.sensitivity,
+                                        mbSettings.debugReadout,
+                                        mbSettings.intensity,
+                                        mbSettings.shutter,
+                                    ) {
+                                        object : NestedScrollConnection {
+                                            private var lastNs = 0L
+                                            override fun onPostScroll(
+                                                consumed: Offset,
+                                                available: Offset,
+                                                source: NestedScrollSource,
+                                            ): Offset {
+                                                val now = System.nanoTime()
+                                                if (lastNs != 0L &&
+                                                    (consumed.x != 0f || consumed.y != 0f)
+                                                ) {
+                                                    val dtMs = ((now - lastNs) / 1_000_000f)
+                                                        .coerceIn(4f, 50f)
+                                                    pushMotionVelocity(
+                                                        consumed.x / dtMs * 1000f,
+                                                        consumed.y / dtMs * 1000f,
+                                                        "scroll",
+                                                    )
+                                                }
+                                                lastNs = now
+                                                return Offset.Zero
+                                            }
+                                            override suspend fun onPreFling(
+                                                available: Velocity,
+                                            ): Velocity {
+                                                pushMotionVelocity(
+                                                    available.x, available.y, "prefling",
+                                                )
+                                                return Velocity.Zero
+                                            }
+                                            // AmbaSU36: fling velocity
+                                            // AFTER the list consumes it
+                                            // too (some lists swallow
+                                            // pre-fling); consumed is
+                                            // what actually moved.
+                                            override suspend fun onPostFling(
+                                                consumed: Velocity,
+                                                available: Velocity,
+                                            ): Velocity {
+                                                pushMotionVelocity(
+                                                    consumed.x, consumed.y, "postfling",
+                                                )
+                                                return Velocity.Zero
+                                            }
+                                        }
+                                    }
+
                                     val hostModifier = Modifier
                                         .padding(innerPadding)
                                         .fillMaxSize()
                                         .then(
-                                            if (hostBlur.value > 0.01f) {
-                                                Modifier.blur(hostBlur.value.dp)
+                                            if (mbSettings.enabled && mbSettings.scroll) {
+                                                Modifier
+                                                    .nestedScroll(mbScrollConnection)
+                                                    .pointerInput(mbSettings.enabled) {
+                                                        // Observe pan velocity
+                                                        // without consuming:
+                                                        // Initial pass only.
+                                                        awaitPointerEventScope {
+                                                            var lastPos: Offset? = null
+                                                            var lastTime = 0L
+                                                            var emaX = 0f
+                                                            var emaY = 0f
+                                                            while (true) {
+                                                                val event = awaitPointerEvent(
+                                                                    androidx.compose.ui.input.pointer
+                                                                        .PointerEventPass.Initial,
+                                                                )
+                                                                val change = event.changes
+                                                                    .firstOrNull { it.pressed }
+                                                                if (change == null) {
+                                                                    lastPos = null
+                                                                    emaX = 0f
+                                                                    emaY = 0f
+                                                                } else {
+                                                                    val pos = change.position
+                                                                    val t = change.uptimeMillis
+                                                                    val prev = lastPos
+                                                                    if (prev != null && t > lastTime) {
+                                                                        val dt = (t - lastTime)
+                                                                            .coerceIn(4L, 50L)
+                                                                        val vx = (pos.x - prev.x) /
+                                                                            dt * 1000f
+                                                                        val vy = (pos.y - prev.y) /
+                                                                            dt * 1000f
+                                                                        emaX = emaX * 0.45f + vx * 0.55f
+                                                                        emaY = emaY * 0.45f + vy * 0.55f
+                                                                        pushMotionVelocity(-emaX, -emaY, "pointer")
+                                                                    }
+                                                                    lastPos = pos
+                                                                    lastTime = t
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                            } else {
+                                                Modifier
+                                            }
+                                        )
+                                        .motionBlur(MotionBlurSurface.SCROLL, edge = true) {
+                                            com.rifsxd.ksunext.ui.customize
+                                                .motionBlurScreenVector(
+                                                    settings = mbSettings,
+                                                    velocityX = mbVelX,
+                                                    velocityY = mbVelY,
+                                                    frameScale = MotionBlurGuard.frameScale,
+                                                    lowRamScale = MotionBlurGuard.lowRamScale,
+                                                    thresholdScale =
+                                                        if (mbEngaged) 0.55f else 1f,
+                                                    densityScale =
+                                                        com.rifsxd.ksunext.ui.customize
+                                                            .motionBlurDensityScale(mbDensity),
+                                                )
+                                        }
+                                        .then(
+                                            if (blurStyleActive) {
+                                                // AmbaSU35: stable layer,
+                                                // radius read inside the
+                                                // layer block (no per-frame
+                                                // recomposition, no modifier
+                                                // chain change at zero -
+                                                // both flickered content).
+                                                // Min radius is visually
+                                                // identity; effect never
+                                                // detaches while style active.
+                                                Modifier.graphicsLayer {
+                                                    val radiusPx = hostBlur.value *
+                                                        density
+                                                    renderEffect =
+                                                        androidx.compose.ui.graphics
+                                                            .BlurEffect(
+                                                                radiusPx.coerceAtLeast(0.1f),
+                                                                radiusPx.coerceAtLeast(0.1f),
+                                                                androidx.compose.ui.graphics
+                                                                    .TileMode.Clamp,
+                                                            )
+                                                }
                                             } else {
                                                 Modifier
                                             }
@@ -750,6 +1085,13 @@ class MainActivity : FragmentActivity() {
                                 // sharp over the animated blur.
                                 com.rifsxd.ksunext.ui.customize.AmbaPopupScrim()
 
+                                // AmbaSU36: motion blur debug readout
+                                // pill (only when enabled in adjuster;
+                                // outside the blurred host so the
+                                // numbers stay sharp in screenshots).
+                                com.rifsxd.ksunext.ui.customize
+                                    .MotionBlurDebugOverlay()
+
                                 // AmbaSU10: single merged glass bar — the
                                 // mini-player row lives inside the nav bar
                                 // surface (one blur layer, no stacking).
@@ -757,6 +1099,29 @@ class MainActivity : FragmentActivity() {
                                     currentDestination?.route == MusicScreenDestination.route
                                 val onNowPlayingScreen =
                                     currentDestination?.route == NowPlayingScreenDestination.route
+                                // AmbaSU39: swipe-up-from-bottom-edge
+                                // strip to reveal the nav over Terminal.
+                                if (terminalActive && !navRevealed) {
+                                    var swipeAcc by remember { mutableFloatStateOf(0f) }
+                                    Box(
+                                        modifier = Modifier
+                                            .align(Alignment.BottomCenter)
+                                            .fillMaxWidth()
+                                            .height(36.dp)
+                                            .pointerInput(Unit) {
+                                                detectVerticalDragGestures(
+                                                    onDragStart = { swipeAcc = 0f },
+                                                    onVerticalDrag = { change, dragAmount ->
+                                                        change.consume()
+                                                        swipeAcc += dragAmount
+                                                        if (swipeAcc < -48f) {
+                                                            com.rifsxd.ksunext.ui.screen.UtilitiesState.navRevealed = true
+                                                        }
+                                                    },
+                                                )
+                                            }
+                                    )
+                                }
                                 AnimatedVisibility(
                                     visible = showBottomBar,
                                     modifier = Modifier.align(Alignment.BottomCenter),
@@ -807,6 +1172,8 @@ class MainActivity : FragmentActivity() {
             AppLockOverlay(amoledModeState.value)
             if (!appLockState.value) {
                 com.rifsxd.ksunext.ui.customize.OnboardingOverlay()
+                // AmbaSU30: bootloop conclusion wizard after a rescue.
+                com.rifsxd.ksunext.ui.screen.BootConclusionHost()
             }
         } } // Box & setContent
     } // onCreate
@@ -993,3 +1360,5 @@ class MainActivity : FragmentActivity() {
         }
     }
 }
+
+

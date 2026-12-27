@@ -66,6 +66,11 @@ pub fn on_post_fs_data() -> Result<()> {
         return Ok(());
     }
 
+    // AmbaSU29: bootloop protector marker/rescue runs before common and
+    // module scripts and before mounting, so a rescue boot never executes
+    // the modules it just disabled. Fail-open: it only logs on error.
+    crate::boot_protector::on_post_fs_data();
+
     let safe_mode = crate::utils::is_safe_mode();
     let wait = ScriptWait::Until(Instant::now() + defs::BOOT_STAGE_TIMEOUT);
 
@@ -226,6 +231,9 @@ pub fn on_boot_completed() {
     if let Err(e) = crate::manager_crown::crown_manager_if_needed("boot-completed") {
         warn!("manager crown failed: {e:#}");
     }
+
+    // AmbaSU29: boot reached completion, clear the protector marker.
+    crate::boot_protector::on_boot_completed();
 
     crate::preinit::on_boot_completed();
 

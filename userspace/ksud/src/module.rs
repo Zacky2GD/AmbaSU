@@ -212,12 +212,21 @@ impl SigchldBlock {
         Ok(Self { set, previous })
     }
 
-    fn wait_until(&self, pid: libc::pid_t, deadline: Instant) -> std::io::Result<bool> {
+    /// Ok(Some(status)) = exited (code, or -signal), Ok(None) = deadline hit.
+    fn wait_until(&self, pid: libc::pid_t, deadline: Instant) -> std::io::Result<Option<i32>> {
         loop {
             // Only reap the script being waited for. Other children can also send SIGCHLD.
-            let result = unsafe { libc::waitpid(pid, std::ptr::null_mut(), libc::WNOHANG) };
+            let mut status: libc::c_int = 0;
+            let result = unsafe { libc::waitpid(pid, &raw mut status, libc::WNOHANG) };
             if result == pid {
-                return Ok(true);
+                let code = if libc::WIFEXITED(status) {
+                    libc::WEXITSTATUS(status)
+                } else if libc::WIFSIGNALED(status) {
+                    -libc::WTERMSIG(status)
+                } else {
+                    -1
+                };
+                return Ok(Some(code));
             }
             if result < 0 {
                 let error = std::io::Error::last_os_error();
@@ -229,7 +238,7 @@ impl SigchldBlock {
 
             let remaining = deadline.saturating_duration_since(Instant::now());
             if remaining.is_zero() {
-                return Ok(false);
+                return Ok(None);
             }
             let timeout = libc::timespec {
                 tv_sec: remaining.as_secs() as libc::time_t,
@@ -246,7 +255,7 @@ impl SigchldBlock {
             {
                 let error = std::io::Error::last_os_error();
                 match error.raw_os_error() {
-                    Some(libc::EAGAIN) => return Ok(false),
+                    Some(libc::EAGAIN) => return Ok(None),
                     Some(libc::EINTR) => {}
                     _ => return Err(error),
                 }
@@ -349,15 +358,87 @@ pub fn exec_script_with<T: AsRef<Path>>(
         .envs(get_common_script_envs(validated_module_id));
     configure(&mut command);
 
+    // AmbaSU31: per-module boot evidence. Trace start/end/timeout and
+    // capture stderr so the bootloop diagnosis can blame from the log.
+    // Fail-open: tracing never blocks or fails the script.
+    let trace_stage = path
+        .as_ref()
+        .file_stem()
+        .and_then(|n| n.to_str())
+        .filter(|stage| {
+            matches!(
+                *stage,
+                "post-fs-data" | "post-mount" | "service" | "boot-completed"
+            )
+        })
+        .map(ToString::to_string);
+    let trace = match (validated_module_id, trace_stage) {
+        (Some(id), Some(stage)) => Some((id.to_string(), stage)),
+        _ => None,
+    };
+    if let Some((id, stage)) = &trace {
+        if let Some(stderr) = crate::boot_protector::script_stderr_file(id, stage) {
+            command.stderr(stderr);
+        }
+        crate::boot_protector::trace_script_start(id, stage);
+    }
+    let started = Instant::now();
+    let elapsed = move || started.elapsed().as_secs();
+
     let result = match wait {
-        ScriptWait::NoWait => command.spawn().map(|_| ()),
-        ScriptWait::Forever => command.status().map(|_| ()),
+        ScriptWait::NoWait => command.spawn().map(|mut child| {
+            if let Some((id, stage)) = trace.clone() {
+                std::thread::spawn(move || {
+                    let status = child
+                        .wait()
+                        .map_or(-1, |st| st.code().unwrap_or(-1) as i64);
+                    crate::boot_protector::trace_script_end(
+                        &id,
+                        &stage,
+                        elapsed(),
+                        status,
+                    );
+                });
+            }
+        }),
+        ScriptWait::Forever => command.status().map(|status| {
+            if let Some((id, stage)) = &trace {
+                crate::boot_protector::trace_script_end(
+                    id,
+                    stage,
+                    elapsed(),
+                    i64::from(status.code().unwrap_or(-1)),
+                );
+            }
+        }),
         ScriptWait::Until(deadline) => command.spawn().and_then(|child| {
             // Once the shared deadline has passed, launch later scripts without waiting.
-            if deadline > Instant::now()
-                && !sigchld.wait_until(child.id() as libc::pid_t, deadline)?
-            {
-                warn!("Timed out waiting for script: {}", path.as_ref().display());
+            if deadline > Instant::now() {
+                match sigchld.wait_until(child.id() as libc::pid_t, deadline)? {
+                    Some(code) => {
+                        if let Some((id, stage)) = &trace {
+                            crate::boot_protector::trace_script_end(
+                                id,
+                                stage,
+                                elapsed(),
+                                i64::from(code),
+                            );
+                        }
+                    }
+                    None => {
+                        warn!(
+                            "Timed out waiting for script: {}",
+                            path.as_ref().display()
+                        );
+                        if let Some((id, stage)) = &trace {
+                            crate::boot_protector::trace_script_timeout(
+                                id,
+                                stage,
+                                elapsed(),
+                            );
+                        }
+                    }
+                }
             }
             Ok(())
         }),
@@ -941,10 +1022,13 @@ pub fn enable_module(id: &str) -> Result<()> {
 
     let disable_path = module_path.join(defs::DISABLE_FILE_NAME);
     if disable_path.exists() {
+        // AmbaSU30: restore point before a module change goes live.
+        crate::boot_protector::snapshot_now("pre-enable");
         std::fs::remove_file(&disable_path).with_context(|| {
             format!("Failed to remove disable file: {}", disable_path.display())
         })?;
         info!("Module {id} enabled");
+        crate::boot_protector::record_history(id, "enable");
     }
 
     if let Err(e) = regenerate_preinit() {
@@ -964,6 +1048,7 @@ pub fn disable_module(id: &str) -> Result<()> {
     ensure_file_exists(disable_path)?;
 
     info!("Module {id} disabled");
+    crate::boot_protector::record_history(id, "disable");
 
     if let Err(e) = regenerate_preinit() {
         warn!("regenerate preinit failed: {e:#}");

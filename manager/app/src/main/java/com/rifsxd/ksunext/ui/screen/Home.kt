@@ -65,6 +65,7 @@ import com.dergoogler.mmrl.ui.component.text.TextRow
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.generated.NavGraphs
+import com.ramcosta.composedestinations.generated.destinations.BootProtectorScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.InstallScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.ModuleScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.SettingScreenDestination
@@ -85,6 +86,7 @@ import com.rifsxd.ksunext.ui.trackScroll
 import com.rifsxd.ksunext.ui.rememberScrollConnection
 import java.util.*
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import top.yukonga.miuix.kmp.basic.Button
@@ -217,6 +219,22 @@ fun HomeScreen(navigator: DestinationsNavigator) {
                         navigator.navigate(InstallScreenDestination)
                     },
                     onRepaired = { homeRefresh++ },
+                )
+            }
+
+            // AmbaSU29: boot health + rescue card.
+            if (fullFeatured) {
+                BootHealthCard(
+                    onOpenProtector = { navigator.navigate(BootProtectorScreenDestination) },
+                    onOpenModules = {
+                        navigator.navigate(ModuleScreenDestination) {
+                            popUpTo(NavGraphs.root.startRoute) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
                 )
             }
 
@@ -997,6 +1015,142 @@ private fun StatusCard(
     }
 }
 
+/**
+ * AmbaSU29: boot health summary, and the rescue card after the bootloop
+ * protector saved a boot. Hidden until ksud answers, so a stale daemon
+ * never shows a fake status.
+ */
+@Composable
+private fun BootHealthCard(
+    onOpenProtector: () -> Unit,
+    onOpenModules: () -> Unit,
+) {
+    var status by remember { mutableStateOf<BootProtectorStatus?>(null) }
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(Unit) {
+        status = getBootProtectorStatus().takeIf { it.loaded }
+    }
+    val current = status ?: return
+    val scheme = MiuixTheme.colorScheme
+    val context = LocalContext.current
+    com.rifsxd.ksunext.ui.component.HyperOsCard(
+        modifier = Modifier.fillMaxWidth(),
+        onClick = onOpenProtector,
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                com.rifsxd.ksunext.ui.component.TonalIconChip(
+                    Icons.Filled.HealthAndSafety, null
+                )
+                Spacer(Modifier.width(12.dp))
+                Column {
+                    Text(
+                        text = stringResource(R.string.ambasu_protector_title),
+                        fontSize = 16.sp,
+                        color = scheme.onSurface,
+                    )
+                    Text(
+                        text = stringResource(
+                            if (current.enabled) R.string.ambasu_protector_on
+                            else R.string.ambasu_protector_off
+                        ),
+                        fontSize = 13.sp,
+                        color = scheme.onSurface.copy(alpha = 0.6f),
+                    )
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = stringResource(
+                    R.string.ambasu_protector_health,
+                    current.failed,
+                    current.threshold,
+                    if (current.lastGood > 0) {
+                        java.text.DateFormat
+                            .getDateTimeInstance(
+                                java.text.DateFormat.SHORT, java.text.DateFormat.SHORT
+                            )
+                            .format(java.util.Date(current.lastGood * 1000))
+                    } else {
+                        context.getString(R.string.ambasu_protector_never)
+                    },
+                ),
+                fontSize = 13.sp,
+                color = scheme.onSurface.copy(alpha = 0.75f),
+            )
+            if (current.guidedActive) {
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = stringResource(R.string.ambasu_protector_guided_active),
+                    fontSize = 15.sp,
+                    color = scheme.onSurface,
+                )
+                Text(
+                    text = stringResource(
+                        R.string.ambasu_protector_guided_active_summary,
+                        current.guidedQueue.size,
+                        current.guidedCurrent.ifBlank {
+                            context.getString(R.string.ambasu_protector_none)
+                        },
+                    ),
+                    fontSize = 13.sp,
+                    color = scheme.onSurface.copy(alpha = 0.75f),
+                )
+                Spacer(Modifier.height(8.dp))
+                Button(onClick = { ConclusionState.open() }) {
+                    Text(stringResource(R.string.ambasu_conclusion_continue))
+                }
+            }
+            if (current.rescuePending) {
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = stringResource(R.string.ambasu_protector_saved_you),
+                    fontSize = 15.sp,
+                    color = scheme.onSurface,
+                )
+                Text(
+                    text = stringResource(
+                        R.string.ambasu_protector_saved_you_summary,
+                        current.incidentDisabled.joinToString(", ")
+                            .ifBlank { context.getString(R.string.ambasu_protector_none) },
+                    ),
+                    fontSize = 13.sp,
+                    color = scheme.onSurface.copy(alpha = 0.75f),
+                )
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = { ConclusionState.open() }) {
+                        Text(stringResource(R.string.ambasu_conclusion_open))
+                    }
+                    Button(
+                        onClick = onOpenModules,
+                        colors = ButtonDefaults.buttonColors(
+                            color = scheme.surfaceContainerHighest,
+                            contentColor = scheme.onSurface,
+                        ),
+                    ) {
+                        Text(stringResource(R.string.ambasu_protector_reenable))
+                    }
+                    Button(
+                        onClick = {
+                            scope.launch {
+                                withContext(Dispatchers.IO) { ackBootProtectorRescue() }
+                                status = getBootProtectorStatus().takeIf { it.loaded }
+                            }
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                            color = scheme.surfaceContainerHighest,
+                            contentColor = scheme.onSurface,
+                        ),
+                    ) {
+                        Text(stringResource(R.string.ambasu_protector_dismiss))
+                    }
+                }
+            }
+        }
+    }
+}
+
 @Composable
 fun WarningCard(
     message: String,
@@ -1295,6 +1449,30 @@ data class Contributor(
 @Composable
 fun ContributorsCard() {
     val uriHandler = LocalUriHandler.current
+    val context = LocalContext.current
+    // AmbaSU40: tap zynx profile picture 10 times to toggle developer menu.
+    var zynxTaps by remember { mutableStateOf(0) }
+    val onZynxTap: () -> Unit = {
+        zynxTaps++
+        val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+        val unlocked = prefs.getBoolean("amba_dev_menu_unlocked", false)
+        when {
+            zynxTaps >= 10 -> {
+                zynxTaps = 0
+                prefs.edit().putBoolean("amba_dev_menu_unlocked", !unlocked).apply()
+                Toast.makeText(
+                    context,
+                    if (!unlocked) R.string.ambasu_dev_unlocked else R.string.ambasu_dev_locked,
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+            zynxTaps >= 7 -> Toast.makeText(
+                context,
+                context.getString(R.string.ambasu_dev_taps_remaining, 10 - zynxTaps),
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
 
     val contributors = listOf(
         Contributor(
@@ -1355,7 +1533,10 @@ fun ContributorsCard() {
             contributors.forEach { contributor ->
                 ContributorRow(
                     contributor = contributor,
-                    onProfileClick = { uriHandler.openUri(contributor.githubUrl) },
+                    onProfileClick = {
+                        if (contributor.login == "zynx") onZynxTap()
+                        else uriHandler.openUri(contributor.githubUrl)
+                    },
                     onDonateClick = { uriHandler.openUri(contributor.donationUrl) }
                 )
             }

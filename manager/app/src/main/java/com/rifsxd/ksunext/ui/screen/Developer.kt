@@ -20,6 +20,10 @@ import androidx.compose.material.icons.filled.DeveloperMode
 import androidx.compose.material.icons.filled.Web
 import androidx.compose.material.icons.filled.Coronavirus
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.VisibilityOff
+import android.widget.Toast
+import top.yukonga.miuix.kmp.preference.ArrowPreference
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
@@ -170,6 +174,41 @@ fun DeveloperScreen(navigator: DestinationsNavigator) {
                     isRiskEnabled = getRiskStatus() == true
                 }
             }
+            }
+          }
+
+          Spacer(Modifier.height(16.dp))
+
+          // AmbaSU40: hidden developer extras (welcome tour replay,
+          // conclusion preview, motion blur). Motion blur lives here now;
+          // its settings state is unchanged.
+          Card(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.padding(vertical = 4.dp)) {
+                val devContext = LocalContext.current
+                ArrowPreference(
+                    title = stringResource(R.string.ambasu_dev_welcome_tour),
+                    summary = stringResource(R.string.ambasu_dev_welcome_tour_summary),
+                    startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.PlayArrow, null) },
+                    onClick = { com.rifsxd.ksunext.ui.customize.OnboardingState.show = true }
+                )
+                ArrowPreference(
+                    title = stringResource(R.string.ambasu_dev_preview_conclusion),
+                    summary = stringResource(R.string.ambasu_dev_preview_conclusion_summary),
+                    startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.DeveloperMode, null) },
+                    onClick = { ConclusionState.openPreview() }
+                )
+                com.rifsxd.ksunext.ui.customize.MotionBlurSection()
+                ArrowPreference(
+                    title = stringResource(R.string.ambasu_dev_hide),
+                    summary = stringResource(R.string.ambasu_dev_hide_summary),
+                    startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.VisibilityOff, null) },
+                    onClick = {
+                        devContext.getSharedPreferences("settings", Context.MODE_PRIVATE)
+                            .edit { putBoolean("amba_dev_menu_unlocked", false) }
+                        Toast.makeText(devContext, R.string.ambasu_dev_locked, Toast.LENGTH_SHORT).show()
+                        navigator.popBackStack()
+                    }
+                )
             }
           }
         }

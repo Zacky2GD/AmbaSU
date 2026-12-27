@@ -210,6 +210,21 @@ fun SettingScreen(navigator: DestinationsNavigator) {
                     loadingDialog = loadingDialog
                 )
                 MountModeCard()
+                // AmbaSU29: built-in bootloop protector settings.
+                com.rifsxd.ksunext.ui.component.HyperOsCard(modifier = Modifier.fillMaxWidth()) {
+                    Column(modifier = Modifier.padding(vertical = 4.dp)) {
+                        ArrowPreference(
+                            title = stringResource(R.string.ambasu_protector_title),
+                            summary = stringResource(R.string.ambasu_protector_summary),
+                            startAction = {
+                                com.rifsxd.ksunext.ui.component.TonalIconChip(
+                                    Icons.Filled.HealthAndSafety, null
+                                )
+                            },
+                            onClick = { navigator.navigate(BootProtectorScreenDestination) }
+                        )
+                    }
+                }
             }
 
             AppSettingsCard(
@@ -756,11 +771,17 @@ private fun SecurityCard(
                 onClick = { navigator.navigate(BackupRestoreScreenDestination) }
             )
 
-            ArrowPreference(
-                title = stringResource(R.string.developer),
-                startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.DeveloperBoard, null) },
-                onClick = { navigator.navigate(DeveloperScreenDestination) }
-            )
+            // AmbaSU40: developer menu hidden by default; unlock by tapping
+            // the zynx profile picture in Contributions 10 times.
+            if (LocalContext.current.getSharedPreferences("settings", Context.MODE_PRIVATE)
+                    .getBoolean("amba_dev_menu_unlocked", false)
+            ) {
+                ArrowPreference(
+                    title = stringResource(R.string.developer),
+                    startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.DeveloperBoard, null) },
+                    onClick = { navigator.navigate(DeveloperScreenDestination) }
+                )
+            }
 
             if (Natives.isLkmMode && !Natives.isLateLoadMode) {
                 UninstallItem(
@@ -1049,13 +1070,6 @@ private fun AppSettingsCard(
                 summary = stringResource(R.string.ambasu_telegram_summary),
                 startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.Send, null) },
                 onClick = { openAmbaUrl(context, AMBASU_TELEGRAM_URL) }
-            )
-
-            ArrowPreference(
-                title = stringResource(R.string.ambasu_onboard_reopen),
-                summary = stringResource(R.string.ambasu_onboard_reopen_summary),
-                startAction = { com.rifsxd.ksunext.ui.component.TonalIconChip(Icons.Filled.Palette, null) },
-                onClick = { com.rifsxd.ksunext.ui.customize.OnboardingState.show = true }
             )
 
             var showBottomsheet by remember { mutableStateOf(false) }

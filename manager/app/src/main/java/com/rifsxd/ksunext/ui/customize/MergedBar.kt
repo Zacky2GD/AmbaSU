@@ -240,7 +240,34 @@ fun MergedNavBar(
         // v25 render. Both variants below use only proven paths:
         // glassPanel over the screen backdrop (v22-v24) and plain
         // layout/animation for the indicator.
-        Box(modifier = Modifier.ambaGlassPress { barPress = it }) {
+        // AmbaSU32 motion blur: the whole glass bar smears along the
+        // slider's travel while the indicator springs to the new tab,
+        // then settles crisp. Gate inside Modifier.motionBlur keeps
+        // the layer uncomposed when off / nav surface unchecked.
+        val mbSettings = CustomizeRuntime.motionBlur
+        val mbDecay = rememberMotionBlurDecay(selectedIndex, durationMs = 380)
+        var mbPrevIndex by remember { mutableStateOf(selectedIndex) }
+        var mbSign by remember { mutableStateOf(1f) }
+        LaunchedEffect(selectedIndex) {
+            if (selectedIndex != mbPrevIndex) {
+                mbSign = if (selectedIndex > mbPrevIndex) 1f else -1f
+                mbPrevIndex = selectedIndex
+            }
+        }
+        Box(
+            modifier = Modifier
+                .motionBlur(MotionBlurSurface.NAV) {
+                    motionBlurDecayVector(
+                        settings = mbSettings,
+                        progress = mbDecay.value,
+                        signX = mbSign,
+                        signY = 0f,
+                        frameScale = MotionBlurGuard.frameScale,
+                        lowRamScale = MotionBlurGuard.lowRamScale,
+                    )
+                }
+                .ambaGlassPress { barPress = it }
+        ) {
             if (ThemeVariant.isV22) {
                 V22NavBar(
                     destinations = destinations,
@@ -301,7 +328,7 @@ private fun V22NavBar(
             label = stringResource(destination.label),
             contentDescription = stringResource(destination.label),
             badge = when {
-                destination == BottomBarDestination.Module && moduleCount > 0 -> {
+                destination == BottomBarDestination.Utilities && moduleCount > 0 -> {
                     {
                         Badge {
                             Text(moduleCount.toString(), fontSize = 9.sp)
@@ -378,7 +405,7 @@ private fun LsposedNavBar(
             label = stringResource(destination.label),
             contentDescription = stringResource(destination.label),
             badge = when {
-                destination == BottomBarDestination.Module && moduleCount > 0 -> {
+                destination == BottomBarDestination.Utilities && moduleCount > 0 -> {
                     {
                         Badge {
                             Text(moduleCount.toString(), fontSize = 9.sp)

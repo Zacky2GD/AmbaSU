@@ -14,6 +14,7 @@
 mod apk_sign;
 mod assets;
 mod boot_patch;
+mod boot_protector;
 #[cfg(target_os = "android")]
 mod cli;
 #[cfg(not(target_os = "android"))]
